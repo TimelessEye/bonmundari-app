@@ -40,7 +40,7 @@
 <body>
   <header><p class="eyebrow">본문다리</p><h1>답보다 먼저, 본문을 세웁니다.</h1><p>붙여넣고, 구간을 나누고, 궁금증을 질문으로 바꿉니다.</p><nav aria-label="진행 단계"><span class="on">0 본문 세우기</span><span>1 문자 분석</span><span>2 배경지식 구축</span><span>3 이차 독자 적용</span><span>4 결론</span></nav></header>
   <main>
-    <div class="toolbar" aria-label="저장 도구"><a id="download" class="button secondary" href="#">JSON 다운로드</a><a id="download-markdown" class="button secondary" href="#">Markdown 다운로드</a><label class="button" for="import-file">JSON 불러오기</label><input id="import-file" class="hidden" type="file" accept="application/json"><span id="save-status" class="status" aria-live="polite">브라우저에 자동 저장됩니다.</span><span id="import-status" class="status" aria-live="polite"></span></div>
+    <div class="toolbar" aria-label="저장 도구"><a id="download" class="button secondary" href="#">JSON 다운로드</a><a id="download-markdown" class="button secondary" href="#">Markdown 다운로드</a><label class="button" for="import-file">JSON 불러오기</label><input id="import-file" class="hidden" type="file" accept="application/json"><button id="reset-session" class="secondary" type="button">새로 시작</button><span id="save-status" class="status" aria-live="polite">브라우저에 자동 저장됩니다.</span><span id="import-status" class="status" aria-live="polite"></span></div>
 
     <section class="screen" id="screen-0"><p class="eyebrow">화면 0</p><h2>본문 세우기</h2>
       <p>두 번역을 나란히 놓고 오늘 살펴볼 대목을 정합니다.<br>번역이 갈린 자리는 앱이 찾아 주고, 무엇을 파고들지는 직접 고릅니다.</p>
@@ -2298,6 +2298,7 @@ const elements = {
   analogyDifference: byId("app-analogy-difference"), cardGradesNotice: byId("card-grades-notice"),
   applicationTransfer: byId("application-transfer"),
   importFile: byId("import-file"), importStatus: byId("import-status"), saveStatus: byId("save-status"),
+  resetSession: byId("reset-session"),
   screen4: byId("screen-4"), openConclusion: byId("open-conclusion"), conclusionMessage: byId("conclusion-open-message"),
   conclusionFromText: byId("conclusion-from-text"), conclusionFromBackground: byId("conclusion-from-background"),
   conclusionInferred: byId("conclusion-inferred"), conclusionWarning: byId("conclusion-background-warning"),
@@ -3657,6 +3658,120 @@ function restoreFromStore(store) {
   if (hasScreenFourContent()) openConclusion();
 }
 
+// 새로 시작 — 적힌 것을 전부 비우고 화면 0으로 돌아간다.
+// 지운 것은 되돌릴 수 없으므로 먼저 묻는다. 취소하면 아무것도 건드리지 않는다.
+const RESET_CONFIRM_MESSAGE = "지금 적힌 내용을 비우고 새 본문을 시작할까요?";
+
+function resetSessionState() {
+  state.documents = null;
+  state.candidateChoices = {};
+  state.start = null;
+  state.end = null;
+  state.rangeReason = "";
+  state.segments = [];
+  state.curiosities = [];
+  state.cards = [];
+  state.sortOrder = "verse";
+  state.expandedVerses = [];
+  state.passage = { testament: "nt", book: "", chapter: null };
+  state.frame = createFrame();
+  state.readings = [];
+  state.application = createApplication();
+  state.conclusion = createConclusion();
+  state.closing = "";
+  state.comparison = null;
+  state.store = createEmptyStore();
+}
+
+function clearScreenZeroInputs() {
+  elements.textA.value = "";
+  elements.textB.value = "";
+  elements.reason.value = "";
+  setSelectOptions(elements.start, []);
+  setSelectOptions(elements.end, []);
+  elements.candidates.replaceChildren();
+  elements.candidateHeading.textContent = "본문 외 후보";
+  elements.candidateArea.classList.add("hidden");
+  elements.rangeArea.classList.add("hidden");
+  elements.contexts.replaceChildren();
+  elements.rangeMessage.textContent = "";
+  elements.parseMessage.className = "status";
+  elements.parseMessage.textContent = "";
+  elements.buildMessage.textContent = "";
+}
+
+// 화면 1~4는 숨기기만 하면 옛 글이 그대로 남는다. 다음에 열 때 다시 그려지도록 비운다.
+function clearScreenAreas() {
+  elements.segments.replaceChildren();
+  elements.verseCuriosities.replaceChildren();
+  verseRows.clear();
+  elements.sticky.replaceChildren();
+  elements.readingTexts.replaceChildren();
+  elements.readingSummary.replaceChildren();
+  elements.conclusionParagraphArea.replaceChildren();
+  elements.conclusionParagraphArea.classList.add("hidden");
+  renderQuestionList();
+  renderReadings();
+  renderCards();
+}
+
+function hideScreensOneToFour() {
+  for (const screen of [elements.screen1, elements.screen2, elements.screen3, elements.screen4]) {
+    screen.classList.add("hidden");
+  }
+}
+
+function resetNavHighlight() {
+  [...document.querySelectorAll("nav span")].forEach((step, index) => {
+    step.classList.toggle("on", index === 0);
+  });
+}
+
+function resetStatuses() {
+  elements.importStatus.textContent = "";
+  elements.importFile.value = "";
+  elements.questionCopyStatus.textContent = "";
+  elements.framePromptStatus.textContent = "";
+  elements.researchMessage.textContent = "";
+  elements.applicationMessage.textContent = "";
+  elements.conclusionMessage.textContent = "";
+  elements.conclusionParagraphStatus.textContent = "";
+  elements.critiqueStatus.textContent = "";
+  elements.readingTransfer.textContent = "";
+  elements.applicationTransfer.textContent = "";
+}
+
+function handleResetSession() {
+  if (!globalThis.confirm(RESET_CONFIRM_MESSAGE)) return;
+  resetSessionState();
+  clearScreenZeroInputs();
+  clearScreenAreas();
+  elements.nameA.value = "개역개정";
+  elements.nameB.value = "새번역";
+  updateNames();
+  renderPassagePicker();
+  renderFrameFields();
+  renderApplication();
+  renderConclusionFields();
+  for (const radio of document.querySelectorAll('[name="has-code"]')) radio.checked = false;
+  elements.usedAnalogy.checked = false;
+  elements.analogyField.classList.add("hidden");
+  elements.cardGradesNotice.classList.add("hidden");
+  elements.cardGradesNotice.textContent = "";
+  hideScreensOneToFour();
+  resetNavHighlight();
+  resetStatuses();
+  stickyReferenceState = createStickyReferenceState();
+  renderStickyReferenceVisibility();
+  // 브라우저 저장소에서도 지운다. 빈 저장을 써 두어 다음에 열 때 옛 초안이 되살아나지 않게 한다.
+  try {
+    state.store = saveToLocalStorage(state.store);
+    elements.saveStatus.textContent = "새 본문을 시작합니다.";
+  } catch (error) {
+    elements.saveStatus.textContent = `비우지 못했습니다: ${error.message}`;
+  }
+}
+
 function hasScreenTwoContent() {
   return state.readings.some(hasWrittenReading)
     || state.cards.some(cardHasContent)
@@ -3721,6 +3836,7 @@ for (const input of applicationInputs()) {
   input.addEventListener("input", () => { state.application[input.dataset.application] = input.value; saveState(); });
   blockTransfer(input, elements.applicationTransfer);
 }
+elements.resetSession.addEventListener("click", handleResetSession);
 byId("download").addEventListener("click", (event) => { event.preventDefault(); if (state.documents) saveState(); downloadStoreJson(state.store); });
 byId("download-markdown").addEventListener("click", (event) => { event.preventDefault(); downloadMarkdown(); });
 elements.importFile.addEventListener("change", async () => {

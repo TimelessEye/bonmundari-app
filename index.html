@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>본문다리 — 본문 세우기</title>
   <style>
-    :root{--paper:#f7f3e9;--card:#fffdf7;--ink:#202923;--muted:#667168;--line:#ccd4c9;--green:#315c48;--soft:#e7eee8;--warn:#8b5b22;--error:#9c2f25;--accent:#dc6f2e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Malgun Gothic",system-ui,sans-serif;line-height:1.55}header,main{width:min(1180px,calc(100% - 32px));margin:auto}header{padding:30px 0 18px;border-bottom:1px solid var(--line)}h1{margin:0;font-family:Georgia,"Batang",serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:500}header p{margin:.3rem 0;color:var(--muted)}nav{display:flex;gap:8px;margin-top:18px}nav span{padding:6px 12px;border:1px solid var(--line);border-radius:999px}nav .on{background:var(--green);color:#fff}main{padding:26px 0 80px}.screen{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,34px);margin:18px 0}.eyebrow{color:var(--green);font-weight:700;letter-spacing:.06em}h2,h3,h4{font-family:Georgia,"Batang",serif}h2{margin:.15rem 0 1.2rem;font-size:1.8rem}h3{margin:1.7rem 0 .7rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:grid;gap:6px;margin:12px 0}label,legend{font-weight:700}textarea,input,select,button{font:inherit}textarea,input,select{width:100%;border:1px solid #aeb9ae;border-radius:8px;background:#fff;padding:10px;color:var(--ink)}textarea{min-height:110px;resize:vertical}input[type=checkbox],input[type=radio]{width:auto}button,.button{border:0;border-radius:8px;padding:10px 16px;background:var(--green);color:#fff;font-weight:700;cursor:pointer}.secondary{background:#fff;color:var(--green);border:1px solid var(--green)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.status,.muted,.optional{color:var(--muted);font-size:.92rem}.notice{border-left:4px solid var(--warn);background:#fff5e7;padding:11px 13px;margin:12px 0}.guide{border:1px solid var(--line);background:#f5f7f2;border-radius:10px;padding:14px;margin:12px 0}.guide p{margin:0}.hidden{display:none!important}.error{color:var(--error);font-weight:700}.candidate{display:flex;gap:10px;align-items:start;border-bottom:1px solid var(--line);padding:9px 0}.candidate label{font-weight:400}.range-heading{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-top:2px solid var(--green);padding-top:16px}.range-heading h3{margin:0}.range-controls{display:flex;align-items:end;gap:8px;flex-wrap:nowrap}.compact-field{display:grid;gap:3px;min-width:112px}.compact-field select{padding:7px 9px}.context-columns{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}.context-column{min-width:0}.context-column+section{border-left:1px solid var(--line)}.context-column>h4{margin:0;padding:9px 12px;background:#f1f3ee}.context-group{padding:10px 12px;border-top:1px solid var(--line)}.context-group h5{margin:0 0 6px;font-size:.95rem;color:var(--green)}.context-group p{margin:.25rem 0}.context-group.focus{background:var(--soft);border-left:4px solid var(--green)}.sticky-texts,.research-reference{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);box-shadow:0 5px 14px #2029231a;padding:10px 14px;margin:-8px 0 18px;height:33vh;min-height:8rem;max-height:50vh;overflow:auto;resize:vertical}.sticky-texts h3,.research-reference h3{margin:.15rem 0 .5rem}.sticky-texts p{margin:.25rem 0}.segment{position:relative;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0}.segment h4{margin:0 0 9px;font-family:inherit}.segment-remove{position:absolute;top:7px;right:9px;width:30px;height:30px;padding:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.25rem;line-height:1}.segment-remove:hover,.segment-remove:focus-visible{background:var(--soft);color:var(--ink)}.segment-fields{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:stretch}.segment-range{display:grid;grid-template-rows:1fr 1fr;gap:8px}.segment-range select{height:100%;min-height:48px;font-weight:700}.segment textarea{height:104px;min-height:104px}.segment-insert-row{display:flex;justify-content:center;height:32px;align-items:center}.segment-insert{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--green);font-size:1.55rem;font-weight:400;line-height:1}.segment-insert:hover,.segment-insert:focus-visible{background:var(--soft)}.sorter{display:flex;gap:14px;align-items:center;margin:14px 0}.sorter label{font-weight:400}.verse-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:28px;border-top:1px solid var(--line);padding:22px 0;align-items:start}.verse-left{min-width:0}.verse-title{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.verse-written{color:var(--green);font-size:.92rem;font-weight:700;white-space:nowrap;margin-left:2px}.verse-title label{display:flex;gap:2px;align-items:center;font-size:1.05rem}.verse-check{display:grid;place-items:center;width:26px;height:26px;flex:none}.verse-texts{display:grid;grid-template-columns:1fr 1fr;gap:18px}.verse-text{padding:0;min-width:0}.verse-text strong{display:block;color:var(--ink);font-size:.95rem;margin-bottom:4px}.verse-right{align-self:start}.verse-right h4{margin:0 0 3px;font-family:inherit;font-size:1.03rem}.verse-prompt{margin:0 0 8px;color:var(--muted);font-size:.9rem;font-weight:400}.verse-right textarea{min-height:146px}.no-clue{display:flex;gap:7px;align-items:start;margin-top:8px;font-weight:400}.passage-picker{margin:14px 0 18px}.passage-picker p{margin:0 0 6px;font-weight:700}.picker-row{display:flex;align-items:end;gap:14px;flex-wrap:wrap}.testament{display:flex;gap:12px;align-items:center;padding-bottom:9px}.testament label{font-weight:400}.question-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}.question-card-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.question-card-head strong{font-size:1.02rem}.question-card p{margin:.3rem 0}.question-verses{background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;padding:9px 12px;margin:.5rem 0 .7rem}.question-verses p{margin:.15rem 0;color:var(--muted);font-size:.95rem}.question-verses strong{color:var(--green);margin-right:7px}.question-card .written{white-space:pre-wrap;border-left:3px solid var(--green);padding-left:11px;margin:.5rem 0}.question-card .ai-guide{margin-top:.9rem;padding-top:.7rem;border-top:1px dashed var(--line)}.ai-question-list{margin-top:10px}.ai-question{display:flex;justify-content:space-between;align-items:start;gap:12px;border-top:1px solid var(--line);padding:8px 0}.ai-question-actions{display:flex;gap:6px;align-items:start;flex:none}.ai-question-actions button{padding:5px 12px;white-space:nowrap}.ai-question-remove{padding:5px 12px;background:transparent;color:var(--muted);border:1px solid var(--line);white-space:nowrap}.ai-question-remove:hover,.ai-question-remove:focus-visible{background:var(--soft);color:var(--ink)}.ai-question.is-removed span{color:var(--muted);text-decoration:line-through}.card-question{font-size:1.05rem;font-weight:700;margin:.2rem 0 .4rem}.card-observation{color:var(--muted);border-left:3px solid var(--line);padding-left:11px;margin:.2rem 0 .8rem;white-space:pre-wrap}.zone{border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,24px);margin:20px 0}.zone>h3{margin-top:0}.zone-source{background:#fbf7ef;border-left:5px solid var(--warn)}.zone-mine{background:#f4f8f4;border-left:5px solid var(--green)}.frame-table{display:grid;grid-template-columns:minmax(120px,auto) minmax(0,2fr) auto minmax(0,1fr);gap:8px 10px;align-items:center;margin:10px 0}.frame-table label{font-weight:700}.frame-table .ref-label{color:var(--muted);font-weight:400;justify-self:end}.frame-hint{display:block;color:var(--muted);font-size:.86rem;font-weight:400}.scene-toggle{display:flex;gap:8px;align-items:center;font-weight:400;margin:10px 0}.reading-texts{margin:10px 0 18px}.reading-texts article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px}.reading-texts strong{display:block;color:var(--green);margin-bottom:5px}.reading-texts p{margin:.2rem 0}.reading-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:12px 0}.reading-card h4{margin:0 0 6px;font-family:inherit}.reading-range{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:10px}.reading-range .compact-field{min-width:104px}.reading-remove{position:absolute;top:9px;right:11px;width:30px;height:30px;padding:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.2rem;line-height:1}.reading-remove:hover,.reading-remove:focus-visible{background:var(--soft);color:var(--ink)}.grade-choice{display:grid;gap:4px;margin:10px 0}.grade-choice label{font-weight:400;display:flex;gap:8px;align-items:start}.grade-choice legend{font-weight:700}.card-group{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:12px 0}.card-group>h4{margin:0 0 4px;font-family:inherit;font-size:1.05rem}.card-group .group-observation{white-space:pre-wrap;border-left:3px solid var(--green);padding-left:11px;margin:.3rem 0 .9rem;color:var(--muted)}.next-screen{background:var(--soft);border-color:var(--green)}.code-question{font-weight:700;margin-right:6px}.research-card{border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin:9px 0}.research-card h3{margin:0 0 4px;font-size:1rem;font-family:inherit}.research-card .card-question{font-size:1.02rem}.research-card textarea{min-height:96px}.verse-pair{background:var(--soft);padding:10px;margin:8px 0 14px}.context-table{display:grid;grid-template-columns:minmax(150px,1.2fr) 2fr 1fr;gap:8px;align-items:center}.context-table .head{font-weight:700}.grade-options{display:flex;flex-wrap:wrap;gap:14px}.grade-options label{font-weight:400}.reference-list{margin:0;padding-left:20px}.transfer-message{min-height:1.5em;color:var(--error)}@media(max-width:760px){.grid,.context-columns,.verse-row,.verse-texts,.context-table,.frame-table{grid-template-columns:1fr}.frame-table .ref-label{justify-self:start}.range-heading{align-items:stretch;flex-direction:column}.range-controls{flex-wrap:wrap}.segment-fields{grid-template-columns:82px minmax(0,1fr)}.sticky-texts,.research-reference{position:static;height:auto;min-height:0;max-height:33vh;overflow:auto;resize:none}.context-column+section{border-left:0;border-top:1px solid var(--line)}.context-table .head{display:none}}
+    :root{--paper:#f7f3e9;--card:#fffdf7;--ink:#202923;--muted:#667168;--line:#ccd4c9;--green:#315c48;--soft:#e7eee8;--warn:#8b5b22;--error:#9c2f25;--accent:#dc6f2e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Malgun Gothic",system-ui,sans-serif;line-height:1.55}header,main{width:min(1180px,calc(100% - 32px));margin:auto}header{padding:30px 0 18px;border-bottom:1px solid var(--line)}h1{margin:0;font-family:Georgia,"Batang",serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:500}header p{margin:.3rem 0;color:var(--muted)}nav{display:flex;gap:8px;margin-top:18px}nav span{padding:6px 12px;border:1px solid var(--line);border-radius:999px}nav .on{background:var(--green);color:#fff}main{padding:26px 0 80px}.screen{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,34px);margin:18px 0}.eyebrow{color:var(--green);font-weight:700;letter-spacing:.06em}h2,h3,h4{font-family:Georgia,"Batang",serif}h2{margin:.15rem 0 1.2rem;font-size:1.8rem}h3{margin:1.7rem 0 .7rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:grid;gap:6px;margin:12px 0}label,legend{font-weight:700}textarea,input,select,button{font:inherit}textarea,input,select{width:100%;border:1px solid #aeb9ae;border-radius:8px;background:#fff;padding:10px;color:var(--ink)}textarea{min-height:110px;resize:vertical}input[type=checkbox],input[type=radio]{width:auto}button,.button{border:0;border-radius:8px;padding:10px 16px;background:var(--green);color:#fff;font-weight:700;cursor:pointer}.secondary{background:#fff;color:var(--green);border:1px solid var(--green)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.status,.muted,.optional{color:var(--muted);font-size:.92rem}.notice{border-left:4px solid var(--warn);background:#fff5e7;padding:11px 13px;margin:12px 0}.guide{border:1px solid var(--line);background:#f5f7f2;border-radius:10px;padding:14px;margin:12px 0}.guide p{margin:0}.hidden{display:none!important}.error{color:var(--error);font-weight:700}.candidate{display:flex;gap:10px;align-items:start;border-bottom:1px solid var(--line);padding:9px 0}.candidate label{font-weight:400}.range-heading{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-top:2px solid var(--green);padding-top:16px}.range-heading h3{margin:0}.range-controls{display:flex;align-items:end;gap:8px;flex-wrap:nowrap}.compact-field{display:grid;gap:3px;min-width:112px}.compact-field select{padding:7px 9px}.context-columns{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}.context-column{min-width:0}.context-column+section{border-left:1px solid var(--line)}.context-column>h4{margin:0;padding:9px 12px;background:#f1f3ee}.context-group{padding:10px 12px;border-top:1px solid var(--line)}.context-group h5{margin:0 0 6px;font-size:.95rem;color:var(--green)}.context-group p{margin:.25rem 0}.context-group.focus{background:var(--soft);border-left:4px solid var(--green)}.sticky-texts,.research-reference{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);box-shadow:0 5px 14px #2029231a;padding:10px 14px;margin:-8px 0 18px;height:33vh;min-height:8rem;max-height:50vh;overflow:auto;resize:vertical}.sticky-texts h3,.research-reference h3{margin:.15rem 0 .5rem}.sticky-texts p{margin:.25rem 0}.segment{position:relative;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0}.segment h4{margin:0 0 9px;font-family:inherit}.segment-remove{position:absolute;top:7px;right:9px;width:30px;height:30px;padding:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.25rem;line-height:1}.segment-remove:hover,.segment-remove:focus-visible{background:var(--soft);color:var(--ink)}.segment-fields{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:stretch}.segment-range{display:grid;grid-template-rows:1fr 1fr;gap:8px}.segment-range select{height:100%;min-height:48px;font-weight:700}.segment textarea{height:104px;min-height:104px}.segment-insert-row{display:flex;justify-content:center;height:32px;align-items:center}.segment-insert{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--green);font-size:1.55rem;font-weight:400;line-height:1}.segment-insert:hover,.segment-insert:focus-visible{background:var(--soft)}.sorter{display:flex;gap:14px;align-items:center;margin:14px 0}.sorter label{font-weight:400}.verse-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:28px;border-top:1px solid var(--line);padding:22px 0;align-items:start}.verse-left{min-width:0}.verse-title{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.verse-written{color:var(--green);font-size:.92rem;font-weight:700;white-space:nowrap;margin-left:2px}.verse-title label{display:flex;gap:2px;align-items:center;font-size:1.05rem}.verse-check{display:grid;place-items:center;width:26px;height:26px;flex:none}.verse-texts{display:grid;grid-template-columns:1fr 1fr;gap:18px}.verse-text{padding:0;min-width:0}.verse-text strong{display:block;color:var(--ink);font-size:.95rem;margin-bottom:4px}.verse-right{align-self:start}.verse-right h4{margin:0 0 3px;font-family:inherit;font-size:1.03rem}.verse-prompt{margin:0 0 8px;color:var(--muted);font-size:.9rem;font-weight:400}.verse-right textarea{min-height:146px}.no-clue{display:flex;gap:7px;align-items:start;margin-top:8px;font-weight:400}.passage-picker{margin:14px 0 18px}.passage-picker p{margin:0 0 6px;font-weight:700}.picker-row{display:flex;align-items:end;gap:14px;flex-wrap:wrap}.testament{display:flex;gap:12px;align-items:center;padding-bottom:9px}.testament label{font-weight:400}.question-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}.question-card-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.question-card-head strong{font-size:1.02rem}.question-card p{margin:.3rem 0}.question-verses{background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;padding:9px 12px;margin:.5rem 0 .7rem}.question-verses p{margin:.15rem 0;color:var(--muted);font-size:.95rem}.question-verses strong{color:var(--green);margin-right:7px}.question-card .written{white-space:pre-wrap;border-left:3px solid var(--green);padding-left:11px;margin:.5rem 0}.question-card .ai-guide{margin-top:.9rem;padding-top:.7rem;border-top:1px dashed var(--line)}.ai-question-list{margin-top:10px}.ai-question{display:flex;justify-content:space-between;align-items:start;gap:12px;border-top:1px solid var(--line);padding:8px 0}.ai-question-actions{display:flex;gap:6px;align-items:start;flex:none}.ai-question-actions button{padding:5px 12px;white-space:nowrap}.ai-question-remove{padding:5px 12px;background:transparent;color:var(--muted);border:1px solid var(--line);white-space:nowrap}.ai-question-remove:hover,.ai-question-remove:focus-visible{background:var(--soft);color:var(--ink)}.ai-question.is-removed span{color:var(--muted);text-decoration:line-through}.card-question{font-size:1.05rem;font-weight:700;margin:.2rem 0 .4rem}.card-observation{color:var(--muted);border-left:3px solid var(--line);padding-left:11px;margin:.2rem 0 .8rem;white-space:pre-wrap}.zone{border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,24px);margin:20px 0}.zone>h3{margin-top:0}.zone-source{background:#fbf7ef;border-left:5px solid var(--warn)}.zone-mine{background:#f4f8f4;border-left:5px solid var(--green)}.scene-toggle{display:flex;gap:8px;align-items:center;font-weight:400;margin:10px 0}.reading-texts{margin:10px 0 18px}.reading-texts article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px}.reading-texts strong{display:block;color:var(--green);margin-bottom:5px}.reading-texts p{margin:.2rem 0}.reading-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:12px 0}.reading-card h4{margin:0 0 6px;font-family:inherit}.reading-range{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:10px}.reading-range .compact-field{min-width:104px}.reading-remove{position:absolute;top:9px;right:11px;width:30px;height:30px;padding:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.2rem;line-height:1}.reading-remove:hover,.reading-remove:focus-visible{background:var(--soft);color:var(--ink)}.grade-choice{display:grid;gap:4px;margin:10px 0}.grade-choice label{font-weight:400;display:flex;gap:8px;align-items:start}.grade-choice legend{font-weight:700}.card-group{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:12px 0}.card-group>h4{margin:0 0 4px;font-family:inherit;font-size:1.05rem}.card-group .group-observation{white-space:pre-wrap;border-left:3px solid var(--green);padding-left:11px;margin:.3rem 0 .9rem;color:var(--muted)}.next-screen{background:var(--soft);border-color:var(--green)}.code-question{font-weight:700;margin-right:6px}.research-card{border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin:9px 0}.research-card h3{margin:0 0 4px;font-size:1rem;font-family:inherit}.research-card .card-question{font-size:1.02rem}.research-card textarea{min-height:96px}.verse-pair{background:var(--soft);padding:10px;margin:8px 0 14px}.context-table{display:grid;grid-template-columns:minmax(150px,1.2fr) 2fr 1fr;gap:8px;align-items:center}.context-table .head{font-weight:700}.grade-options{display:flex;flex-wrap:wrap;gap:14px}.grade-options label{font-weight:400}.reference-list{margin:0;padding-left:20px}.transfer-message{min-height:1.5em;color:var(--error)}@media(max-width:760px){.grid,.context-columns,.verse-row,.verse-texts,.context-table{grid-template-columns:1fr}.range-heading{align-items:stretch;flex-direction:column}.range-controls{flex-wrap:wrap}.segment-fields{grid-template-columns:82px minmax(0,1fr)}.sticky-texts,.research-reference{position:static;height:auto;min-height:0;max-height:33vh;overflow:auto;resize:none}.context-column+section{border-left:0;border-top:1px solid var(--line)}.context-table .head{display:none}}
     .verse-right textarea{height:92px;min-height:92px}
     textarea[data-auto-grow]{overflow-y:hidden}
     .sticky-shell{position:sticky;top:0;z-index:5;margin:-8px 0 18px}
@@ -77,13 +77,14 @@
         <p id="research-empty" class="muted"></p>
         <div id="research-cards"></div>
         <div class="field"><label for="frame-new-questions">자료를 읽고 나서 새로 생긴 물음이 있으면 <span class="optional">비워도 넘어갑니다</span></label><textarea data-auto-grow id="frame-new-questions"></textarea></div>
-        <div class="toolbar"><button id="copy-frame-prompt" type="button">저자·수신자·정황을 자료에 물어보기</button><span id="frame-prompt-status" class="status" aria-live="polite"></span></div>
+        <div class="toolbar"><button id="copy-frame-prompt" type="button">저자·첫 독자를 자료에 물어보기</button><span id="frame-prompt-status" class="status" aria-live="polite"></span></div>
         <p class="muted">↑ 위에 적은 새 물음이 함께 나갑니다</p>
-        <h4>본문 속 관계와 상황</h4>
-        <p class="muted">내용과 본문 근거를 함께 적으세요. 근거를 못 대면 억지로 채우지 말고 “미상”으로 둡니다.</p>
-        <div id="frame-rows" class="frame-table"></div>
-        <label class="scene-toggle"><input id="frame-has-scene" type="checkbox"> 장면 속 화자·청중이 따로 있다 <span class="optional">서사·대화 본문일 때</span></label>
-        <div id="frame-scene" class="frame-table hidden"></div>
+        <h4>저자와 첫 독자</h4>
+        <p class="muted">이 책을 쓴 사람과 그 책을 처음 받아 읽은 사람입니다. 모르면 “미상”으로 두세요.</p>
+        <div class="field"><label for="frame-author">성경을 쓴 저자</label><textarea data-auto-grow id="frame-author" placeholder="누가, 바울 등 (모르면 미상)"></textarea></div>
+        <div class="field"><label for="frame-first-reader">첫 독자</label><textarea data-auto-grow id="frame-first-reader" placeholder="데오빌로, 갈라디아 교회 등 (모르면 미상)"></textarea></div>
+        <div class="field"><label for="frame-shared-situation">본문에 드러난 둘의 상황 (없으면 비워 두기)</label><textarea data-auto-grow id="frame-shared-situation"></textarea></div>
+        <p id="frame-legacy-note" class="muted hidden"></p>
         <div class="field"><label for="frame-unconfirmed">아직 본문 근거로 확인되지 않은 부분 <span class="optional">비워도 넘어갑니다</span></label><textarea data-auto-grow id="frame-unconfirmed"></textarea></div>
       </section>
 
@@ -95,7 +96,7 @@
         <div id="readings"></div>
         <p id="readings-empty" class="muted"></p>
         <div class="segment-insert-row"><button id="add-reading" class="segment-insert" type="button" aria-label="나눈 부분 추가">+</button></div>
-        <div class="guide next-screen"><p>↓ 다음은 화면 3입니다.<br>저자가 첫 독자에게 요구한 것이 무엇이고, 그것이 오늘 나에게 무엇에 해당하는지 봅니다.</p></div>
+        <div class="guide next-screen"><p>↓ 다음은 화면 3입니다.<br>저자가 첫 독자에게 바란 것이 무엇이고, 그것이 오늘 우리에게 어떤 말씀인지 봅니다.</p></div>
         <div class="toolbar"><button id="open-application" type="button">오늘로 옮기기</button><span id="application-open-message" class="status" aria-live="polite"></span></div>
       </section>
     </section>
@@ -103,27 +104,25 @@
     <section class="screen hidden" id="screen-3"><p class="eyebrow">화면 3</p><h2>이차 독자 적용</h2>
       <p id="application-transfer" class="transfer-message" aria-live="polite"></p>
       <section class="zone zone-mine" aria-labelledby="demand-heading">
-        <h3 id="demand-heading">저자가 요구한 것</h3>
-        <p class="muted">화면 2에서 구간마다 적은 “첫 독자에게 무슨 뜻이었을까”입니다.</p>
+        <h3 id="demand-heading">저자가 첫 독자에게 바란 것</h3>
+        <p class="muted">화면 2에서 나눠 적은 “첫 독자에게 무슨 뜻이었을까”입니다.</p>
         <ul id="reading-summary" class="reference-list"></ul>
-        <div class="guide"><p>명령문이 없어도 요구는 있습니다.<br>저자가 독자보다 위에 있거나, 둘이 같은 상황에 처해 있으면<br>평서문·의문문·감탄문도 명령과 같은 무게를 갖습니다.</p></div>
-        <div class="field"><label for="app-demand">저자는 첫 독자에게 무엇을 요구하는가</label><textarea data-auto-grow id="app-demand" data-application="demand"></textarea></div>
-        <div class="field"><label for="app-demand-by-state">첫 독자의 상태에 따라 요구가 갈리면 나눠 적으세요. 안 갈려도 됩니다.</label><textarea data-auto-grow id="app-demand-by-state" data-application="demandByState"></textarea></div>
+        <div class="guide"><p>명령문이 없어도 누가 누구에게 어떤 상황에서 말했는지 보면 저자가 바란 것이 보입니다.</p></div>
+        <div class="field"><label for="app-demand">저자가 첫 독자에게 바란 것</label><textarea data-auto-grow id="app-demand" data-application="demand"></textarea></div>
+        <div class="field"><label for="app-demand-by-state">첫 독자의 형편에 따라 바란 것이 갈리면 나눠 적으세요 (안 갈려도 됩니다)</label><textarea data-auto-grow id="app-demand-by-state" data-application="demandByState"></textarea></div>
       </section>
 
       <section class="zone zone-mine" aria-labelledby="today-heading">
-        <h3 id="today-heading">오늘로 옮기기</h3>
+        <h3 id="today-heading">오늘 우리에게 옮기기</h3>
         <div class="sorter" role="radiogroup" aria-label="본문에 첫 독자가 행한 관습·행위가 있나요?"><span class="code-question">본문에 첫 독자가 행한 관습·행위가 있나요?</span><label><input type="radio" name="has-code" value="yes"> 있다</label><label><input type="radio" name="has-code" value="no"> 없다</label></div>
         <div id="code-fields" class="hidden">
-          <div class="field"><label for="app-code-then">그 행위가 당시에 무엇을 뜻했나</label><textarea data-auto-grow id="app-code-then" data-application="codeMeantThen"></textarea></div>
-          <div class="field"><label for="app-code-today">그 뜻을 오늘 무엇이 담을 수 있나</label><p class="muted">같은 것이 없으면 새로 만들어도 됩니다.<br>행위가 아니어도 됩니다 — 제도, 규칙, 이야기, 예식, 공간, 관행</p><textarea data-auto-grow id="app-code-today" data-application="codeToday"></textarea></div>
+          <div class="field"><label for="app-code-then">그 행위가 당시엔 무슨 뜻이었나</label><textarea data-auto-grow id="app-code-then" data-application="codeMeantThen"></textarea></div>
+          <div class="field"><label for="app-code-today">그 뜻을 오늘 우리는 어떤 모습으로 살려낼 수 있나</label><p class="muted">겉모양새를 그대로 따르기보다 본래 뜻이 살아나야 합니다.<br>그 뜻을 살리는 제도·규칙·이야기·예식·습관이면 됩니다 — 같은 것이 없으면 새로 만들어도 됩니다</p><textarea data-auto-grow id="app-code-today" data-application="codeToday"></textarea></div>
         </div>
-        <div class="field"><label for="app-today-for-me">오늘 나에게는 무엇에 해당하는가</label><textarea data-auto-grow id="app-today-for-me" data-application="todayForMe"></textarea></div>
-        <div class="field"><label for="app-timeless">이것이 시대를 넘어 통용된다는 근거는 어디에 있는가</label><input id="app-timeless" data-application="timelessBasis"></div>
-        <div class="field"><label for="app-response-basis">이 응답을 가능하게 하는 근거는 무엇인가</label><p class="muted">내 결단인가, 본문이 먼저 말한 하나님의 행동인가</p><input id="app-response-basis" data-application="responseBasis"></div>
-        <div class="field"><label for="app-meaning-check">모양새가 아니라 의미가 구현되고 있는가</label><p class="muted">조덕삼은 이자익에게 입맞춤으로 인사하지 않았지만 그 행위에 담긴 본질적 의미를 삶으로 실천했다</p><input id="app-meaning-check" data-application="meaningCheck"></div>
+        <div class="field"><label for="app-today-for-me">오늘 우리에게는 어떤 말씀인가?</label><textarea data-auto-grow id="app-today-for-me" data-application="todayForMe"></textarea></div>
+        <div class="field"><label for="app-timeless">왜 지금도 그대로 유효할까?</label><input id="app-timeless" data-application="timelessBasis"></div>
         <label class="scene-toggle"><input id="app-used-analogy" type="checkbox"> 오늘 익숙한 개념에 빗대어 설명했다</label>
-        <div id="analogy-field" class="field hidden"><label for="app-analogy-difference">그 개념과 본문의 것은 어떻게 다른가</label><input id="app-analogy-difference" data-application="analogyDifference"></div>
+        <div id="analogy-field" class="field hidden"><label for="app-analogy-difference">그 비유와 성경 본문은 어디가 다른가?</label><input id="app-analogy-difference" data-application="analogyDifference"></div>
       </section>
     </section>
   </main>
@@ -1672,43 +1671,87 @@ function visibleCards(curiosities, cards = []) {
 }
 
 // §6.1-B CommunicationFrame — 추측이 아니라 본문에서 복구한다. 못 대면 "미상".
+// 화면 2는 책 층위의 세 칸을 묻는다 — 이 책을 쓴 사람, 그 책을 처음 받은 사람,
+// 그리고 그 둘이 이 본문 안에서 놓인 상황. 장면 속 화자·청중과 옛 계기·예전 상황 칸은
+// 화면에서 묻지 않는다. 저장 파일에 남아 있으면 지우지 않는다.
 const FRAME_UNKNOWN = "미상";
 
-const FRAME_ROWS = [
-  { key: "author", ref: "authorRef", label: "저자", hint: "이 책을 쓴 사람" },
-  { key: "firstReader", ref: "firstReaderRef", label: "첫 독자", hint: "이 책을 받은 사람" },
-  { key: "sharedSituation", ref: "situationRef", label: "둘이 공유한 상황", hint: "" },
-  { key: "occasion", ref: "occasionRef", label: "이 글이 생긴 계기", hint: "" },
-];
+// 화면에 있는 칸.
+const FRAME_FIELDS = ["author", "authorRef", "firstReader", "firstReaderRef", "sharedSituation", "unconfirmed", "newQuestions"];
+
+// 화면에서 뺀 옛 칸. 값이 있으면 그대로 들고 있다가 저장할 때 다시 쓴다(스키마 3 파일 호환).
+const RETIRED_FRAME_DEFAULTS = {
+  sceneSpeaker: "", sceneAudience: "",
+  situationRef: FRAME_UNKNOWN,
+  occasion: "", occasionRef: FRAME_UNKNOWN,
+  context: "", contextRef: FRAME_UNKNOWN,
+};
 
 function createFrame(saved = {}) {
   const frame = {
     author: "", authorRef: FRAME_UNKNOWN,
     firstReader: "", firstReaderRef: FRAME_UNKNOWN,
-    sceneSpeaker: "", sceneAudience: "",
-    sharedSituation: "", situationRef: FRAME_UNKNOWN,
-    occasion: "", occasionRef: FRAME_UNKNOWN,
-    unconfirmed: "",
-    newQuestions: "",
+    sharedSituation: "",
+    unconfirmed: "", newQuestions: "",
   };
+  for (const key of Object.keys(RETIRED_FRAME_DEFAULTS)) frame[key] = RETIRED_FRAME_DEFAULTS[key];
   for (const key of Object.keys(frame)) {
     if (saved[key] !== undefined && saved[key] !== null) frame[key] = String(saved[key]);
+  }
+  // 이 앱이 모르는 칸도 파일에서 잃지 않는다.
+  for (const [key, value] of Object.entries(saved)) {
+    if (!(key in frame) && value !== undefined && value !== null) frame[key] = String(value);
   }
   return frame;
 }
 
-// 장면 속 화자·청중은 서사·대화 본문에만 있다. 적은 것이 있으면 그 칸이 열려 있던 것이다.
-function hasSceneParticipants(frame) {
-  return Boolean(String(frame?.sceneSpeaker ?? "").trim() || String(frame?.sceneAudience ?? "").trim());
+const filled = (value) => String(value ?? "").trim();
+
+// 옛 칸에 적어 둔 값은 화면에 다시 나오지 않지만 파일에는 남아 있다. 지운 것과 헷갈리지 않게 한 줄로 알린다.
+function legacyFrameNote(frame) {
+  const kept = [];
+  const scene = [filled(frame?.sceneSpeaker), filled(frame?.sceneAudience)].filter(Boolean);
+  if (scene.length) kept.push(`장면 속 화자·청중: ${scene.join(" / ")}`);
+  for (const [key, label] of [["occasion", "생긴 계기"], ["context", "예전 상황 칸"]]) {
+    const value = filled(frame?.[key]);
+    if (value) kept.push(`${label}: ${value}`);
+  }
+  if (!kept.length) return "";
+  return `예전 칸에 적어 둔 값은 저장 파일에 그대로 남아 있습니다 — ${kept.join(" · ")}. 화면에서는 다시 묻지 않습니다.`;
+}
+
+// 화면 1에서 고른 절 범위. 답이 책 전체 서론으로 흐르지 않게 질문에 그대로 넣는다.
+function verseSpan(range = {}, passage = {}) {
+  const first = Number(range?.startVerse ?? passage?.startVerse);
+  const last = Number(range?.endVerse ?? passage?.endVerse ?? first);
+  if (!Number.isInteger(first) || first < 1) return "";
+  if (!Number.isInteger(last) || last < first) return `${first}절`;
+  return last === first ? `${first}절` : `${first}\u2013${last}절`;
+}
+
+// `누가복음 1장 26–33절` → `누가복음 1장` → `이 본문`.
+function framePlaceLabel(passage = {}, range = {}) {
+  const book = String(passage?.book ?? "").trim();
+  const chapter = Number(passage?.chapter);
+  if (!book || !Number.isInteger(chapter) || chapter < 1) return "이 본문";
+  const span = verseSpan(range, passage);
+  return span ? `${book} ${chapter}장 ${span}` : `${book} ${chapter}장`;
 }
 
 // §6.1-A — 일반 질문만 던지면 평이한 답이 온다. 방금 정리한 물음이 얹혀야 한다.
-function buildFramePrompt(frame, passage = {}) {
-  const place = passage?.book && passage?.chapter ? `${passage.book} ${Number(passage.chapter)}장의` : "이 본문의";
+// 답은 화면 2의 네 칸 순서 그대로 나와야 해서 항목을 못 박고, 항목마다 3~5문장으로 자른다.
+// 절 범위를 빼면 "이 본문 안의 상황"을 1:1~4 서문으로 답해 온다(2026-12-15 확인).
+function buildFramePrompt(frame, passage = {}, range = {}) {
+  const place = framePlaceLabel(passage, range);
+  const span = verseSpan(range, passage);
+  const scope = span ? `이 구간(${span})` : "이 구간";
   const lines = [
-    `${place} 저자·수신자·기록 정황에 대해 자료가 말하는 것을 정리해줘.`,
-    "학자들 사이 이견이 있으면 이견을 그대로 두고, 근거 구절을 함께.",
-    '출처 쪽수 포함. 자료에 없으면 "없음".',
+    `${place}을 자료 근거로 아래 네 항목으로 1)~4) 번호를 붙여 나눠 정리해줘. 항목마다 3~5문장으로 간결하게.`,
+    "1) 성경을 쓴 저자: 이 본문이 들어 있는 책을 쓴 사람이 누구인지.",
+    "2) 첫 독자: 그 책을 처음 받아 읽은 사람이 누구인지.",
+    `3) 이 본문 안에서 그 둘이 놓인 상황: 책 전체 서론이 아니라 ${scope} 안에서 저자와 첫 독자가 놓인 상황이 드러나면 짚어주고, 드러나지 않으면 "드러나지 않음"이라고만 써줘.`,
+    "4) 아직 본문 근거로 확인되지 않은 부분: 자료에 없거나 본문 근거로 확정되지 않는 부분.",
+    "학자들 사이 이견이 있으면 이견을 그대로 두고, 근거 구절과 출처 책 이름을 함께. 쪽수는 자료에 있으면 포함하고, 없으면 쪽수 표시는 붙이지 마.",
   ];
   const questions = String(frame?.newQuestions ?? "").trim();
   if (questions) {
@@ -1781,6 +1824,7 @@ function hasWrittenReading(reading) {
 }
 
 // §8 Application — 구간 단위가 아니라 본문 전체 하나. 전부 타이핑만 받는다(§6.2).
+// 화면에 있는 칸.
 const APPLICATION_FIELDS = [
   "demand",
   "demandByState",
@@ -1788,14 +1832,20 @@ const APPLICATION_FIELDS = [
   "codeToday",
   "todayForMe",
   "timelessBasis",
-  "responseBasis",
-  "meaningCheck",
   "analogyDifference",
 ];
+
+// 화면에서 뺀 칸(근거문서 §4 — 원문 밖에서 추가했던 원칙). 저장 파일에 값이 있으면 지우지 않는다.
+const RETIRED_APPLICATION_FIELDS = ["responseBasis", "meaningCheck"];
 
 function createApplication(saved = {}) {
   const application = { hasCode: null, usedAnalogy: false };
   for (const field of APPLICATION_FIELDS) application[field] = String(saved?.[field] ?? "");
+  for (const field of RETIRED_APPLICATION_FIELDS) application[field] = String(saved?.[field] ?? "");
+  // 이 앱이 모르는 칸도 파일에서 잃지 않는다.
+  for (const [key, value] of Object.entries(saved ?? {})) {
+    if (!(key in application) && value !== undefined && value !== null) application[key] = String(value);
+  }
   if (saved?.hasCode === true || saved?.hasCode === false) application.hasCode = saved.hasCode;
   application.usedAnalogy = saved?.usedAnalogy === true;
   return application;
@@ -1969,7 +2019,8 @@ const elements = {
   questionPassageNotice: byId("question-passage-notice"), questionCopyStatus: byId("question-copy-status"),
   openResearch: byId("open-research"), researchMessage: byId("research-open-message"), researchCards: byId("research-cards"),
   researchEmpty: byId("research-empty"), screen3: byId("screen-3"),
-  frameRows: byId("frame-rows"), frameScene: byId("frame-scene"), frameHasScene: byId("frame-has-scene"),
+  frameAuthor: byId("frame-author"), frameFirstReader: byId("frame-first-reader"), frameLegacyNote: byId("frame-legacy-note"),
+  frameSharedSituation: byId("frame-shared-situation"),
   frameNewQuestions: byId("frame-new-questions"), frameUnconfirmed: byId("frame-unconfirmed"),
   framePromptStatus: byId("frame-prompt-status"), readingTexts: byId("reading-texts"), readings: byId("readings"),
   readingSummary: byId("reading-summary"), codeFields: byId("code-fields"),
@@ -2864,55 +2915,34 @@ function renderCardGroup(group) {
   return section;
 }
 
-function frameInput(key, label) {
-  const input = document.createElement("input");
-  input.setAttribute("aria-label", label);
-  input.dataset.frame = key;
-  input.value = state.frame[key] ?? "";
-  input.addEventListener("input", () => { state.frame[key] = input.value; saveState(); });
-  return input;
+function renderFrameFields() {
+  elements.frameAuthor.value = state.frame.author;
+  elements.frameFirstReader.value = state.frame.firstReader;
+  elements.frameSharedSituation.value = state.frame.sharedSituation;
+  elements.frameNewQuestions.value = state.frame.newQuestions;
+  elements.frameUnconfirmed.value = state.frame.unconfirmed;
+  renderFrameLegacyNote();
 }
 
-function renderFrameRows() {
-  elements.frameRows.replaceChildren();
-  for (const row of FRAME_ROWS) {
-    const label = document.createElement("label");
-    label.textContent = row.label;
-    if (row.hint) {
-      const hint = document.createElement("span");
-      hint.className = "frame-hint";
-      hint.textContent = row.hint;
-      label.appendChild(hint);
-    }
-    const refLabel = document.createElement("span");
-    refLabel.className = "ref-label";
-    refLabel.textContent = "근거";
-    elements.frameRows.append(label, frameInput(row.key, row.label), refLabel, frameInput(row.ref, `${row.label} 근거 구절`));
-  }
+// 옛 칸에 적어 둔 값은 화면에 다시 나오지 않지만 파일에는 남아 있다. 지운 것과 헷갈리지 않게 한 줄로 알린다.
+function renderFrameLegacyNote() {
+  const note = legacyFrameNote(state.frame);
+  elements.frameLegacyNote.textContent = note;
+  elements.frameLegacyNote.classList.toggle("hidden", !note);
 }
 
-function renderFrameScene() {
-  const shows = elements.frameHasScene.checked;
-  elements.frameScene.classList.toggle("hidden", !shows);
-  elements.frameScene.replaceChildren();
-  if (!shows) return;
-  for (const [key, label] of [["sceneSpeaker", "장면 속 화자"], ["sceneAudience", "장면 속 청중"]]) {
-    const cell = document.createElement("label");
-    cell.textContent = label;
-    elements.frameScene.append(cell, frameInput(key, label));
-  }
+function handleFrameAuthorInput() {
+  state.frame.author = elements.frameAuthor.value;
+  saveState();
 }
 
-function handleSceneToggle() {
-  if (!elements.frameHasScene.checked && hasSceneParticipants(state.frame)) {
-    if (!globalThis.confirm("장면 속 화자·청중에 적어 둔 것이 있습니다. 함께 지울까요?")) {
-      elements.frameHasScene.checked = true;
-      return;
-    }
-    state.frame.sceneSpeaker = "";
-    state.frame.sceneAudience = "";
-  }
-  renderFrameScene();
+function handleFrameFirstReaderInput() {
+  state.frame.firstReader = elements.frameFirstReader.value;
+  saveState();
+}
+
+function handleFrameSharedSituationInput() {
+  state.frame.sharedSituation = elements.frameSharedSituation.value;
   saveState();
 }
 
@@ -3075,7 +3105,7 @@ function syncResearchCards() {
 // 화면 2·3의 긴 글 칸이 쓴 만큼 늘어나게 한다(사용자 요청). 화면 1의 칸은 격자가 정해져 있어 두지 않는다.
 // 화면이 열려야 잴 수 있으므로, 칸을 만들 때와 화면을 열 때 둘 다 높이를 다시 잰다.
 function setupAutoGrowFields() {
-  for (const textarea of [elements.frameNewQuestions, elements.frameUnconfirmed]) enableAutoGrow(textarea);
+  for (const textarea of [elements.frameAuthor, elements.frameFirstReader, elements.frameSharedSituation, elements.frameNewQuestions, elements.frameUnconfirmed]) enableAutoGrow(textarea);
   for (const input of applicationInputs()) enableAutoGrow(input);
   // 창 너비가 바뀌면 같은 글도 줄 수가 달라진다. 그대로 두면 글이 잘린다.
   const view = document.defaultView;
@@ -3175,7 +3205,7 @@ function openApplication() {
   renderApplication();
   elements.screen3.classList.remove("hidden");
   fitAutoGrowTextareas(document);
-  elements.applicationMessage.textContent = "이차 독자 적용 영역을 열었습니다. 저자가 첫 독자에게 요구한 것부터 잡으세요.";
+  elements.applicationMessage.textContent = "이차 독자 적용 영역을 열었습니다. 저자가 첫 독자에게 바란 것부터 잡으세요.";
   saveState();
 }
 
@@ -3231,11 +3261,7 @@ function restoreFromStore(store) {
   state.frame = createFrame(session.frame);
   state.readings = normalizeReadings(Array.isArray(session.readings) ? session.readings : []);
   state.application = createApplication(session.application);
-  elements.frameNewQuestions.value = state.frame.newQuestions;
-  elements.frameUnconfirmed.value = state.frame.unconfirmed;
-  elements.frameHasScene.checked = hasSceneParticipants(state.frame);
-  renderFrameRows();
-  renderFrameScene();
+  renderFrameFields();
   updateNames();
   if (elements.textA.value.trim() && elements.textB.value.trim()) {
     parsePastedTexts({ preserveSaved: true });
@@ -3288,10 +3314,12 @@ elements.bookSelect.addEventListener("change", handleBookChange);
 elements.chapterSelect.addEventListener("change", handleChapterChange);
 elements.openResearch.addEventListener("click", openResearch);
 elements.stickyToggle.addEventListener("click", handleStickyReferenceToggle);
+elements.frameAuthor.addEventListener("input", handleFrameAuthorInput);
+elements.frameFirstReader.addEventListener("input", handleFrameFirstReaderInput);
+elements.frameSharedSituation.addEventListener("input", handleFrameSharedSituationInput);
 elements.frameNewQuestions.addEventListener("input", () => { state.frame.newQuestions = elements.frameNewQuestions.value; saveState(); });
 elements.frameUnconfirmed.addEventListener("input", () => { state.frame.unconfirmed = elements.frameUnconfirmed.value; saveState(); });
-elements.frameHasScene.addEventListener("change", handleSceneToggle);
-byId("copy-frame-prompt").addEventListener("click", () => copyText(buildFramePrompt(state.frame, state.passage), elements.framePromptStatus));
+byId("copy-frame-prompt").addEventListener("click", () => copyText(buildFramePrompt(state.frame, state.passage, { startVerse: state.start, endVerse: state.end }), elements.framePromptStatus));
 elements.openApplication.addEventListener("click", openApplication);
 elements.addReading.addEventListener("click", handleAddReading);
 elements.usedAnalogy.addEventListener("change", handleUsedAnalogyToggle);
@@ -3320,8 +3348,7 @@ globalThis.__bonmundariReady = true;
 setupStickyReferenceObserver();
 setupAutoGrowFields();
 renderPassagePicker();
-renderFrameRows();
-renderFrameScene();
+renderFrameFields();
 try {
   const restored = loadFromLocalStorage();
   if (restored.found) restoreFromStore(restored.data);

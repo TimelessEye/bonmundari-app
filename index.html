@@ -8,6 +8,9 @@
     :root{--paper:#f7f3e9;--card:#fffdf7;--ink:#202923;--muted:#667168;--line:#ccd4c9;--green:#315c48;--soft:#e7eee8;--warn:#8b5b22;--error:#9c2f25;--accent:#dc6f2e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Malgun Gothic",system-ui,sans-serif;line-height:1.55}header,main{width:min(1180px,calc(100% - 32px));margin:auto}header{padding:30px 0 18px;border-bottom:1px solid var(--line)}h1{margin:0;font-family:Georgia,"Batang",serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:500}header p{margin:.3rem 0;color:var(--muted)}nav{display:flex;gap:8px;margin-top:18px}nav span{padding:6px 12px;border:1px solid var(--line);border-radius:999px}nav .on{background:var(--green);color:#fff}main{padding:26px 0 80px}.screen{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,34px);margin:18px 0}.eyebrow{color:var(--green);font-weight:700;letter-spacing:.06em}h2,h3,h4{font-family:Georgia,"Batang",serif}h2{margin:.15rem 0 1.2rem;font-size:1.8rem}h3{margin:1.7rem 0 .7rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:grid;gap:6px;margin:12px 0}label,legend{font-weight:700}textarea,input,select,button{font:inherit}textarea,input,select{width:100%;border:1px solid #aeb9ae;border-radius:8px;background:#fff;padding:10px;color:var(--ink)}textarea{min-height:110px;resize:vertical}input[type=checkbox],input[type=radio]{width:auto}button,.button{border:0;border-radius:8px;padding:10px 16px;background:var(--green);color:#fff;font-weight:700;cursor:pointer}.secondary{background:#fff;color:var(--green);border:1px solid var(--green)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.status,.muted,.optional{color:var(--muted);font-size:.92rem}.notice{border-left:4px solid var(--warn);background:#fff5e7;padding:11px 13px;margin:12px 0}.guide{border:1px solid var(--line);background:#f5f7f2;border-radius:10px;padding:14px;margin:12px 0}.guide p{margin:0}.hidden{display:none!important}.error{color:var(--error);font-weight:700}.candidate{display:flex;gap:10px;align-items:start;border-bottom:1px solid var(--line);padding:9px 0}.candidate label{font-weight:400}.range-heading{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-top:2px solid var(--green);padding-top:16px}.range-heading h3{margin:0}.range-controls{display:flex;align-items:end;gap:8px;flex-wrap:nowrap}.compact-field{display:grid;gap:3px;min-width:112px}.compact-field select{padding:7px 9px}.context-columns{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}.context-column{min-width:0}.context-column+section{border-left:1px solid var(--line)}.context-column>h4{margin:0;padding:9px 12px;background:#f1f3ee}.context-group{padding:10px 12px;border-top:1px solid var(--line)}.context-group h5{margin:0 0 6px;font-size:.95rem;color:var(--green)}.context-group p{margin:.25rem 0}.context-group.focus{background:var(--soft);border-left:4px solid var(--green)}.sticky-texts,.research-reference{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);box-shadow:0 5px 14px #2029231a;padding:10px 14px;margin:-8px 0 18px;height:33vh;min-height:8rem;max-height:50vh;overflow:auto;resize:vertical}.sticky-texts h3,.research-reference h3{margin:.15rem 0 .5rem}.sticky-texts p{margin:.25rem 0}.segment{position:relative;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0}.segment h4{margin:0 0 9px;font-family:inherit}.segment-remove{position:absolute;top:7px;right:9px;width:30px;height:30px;padding:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.25rem;line-height:1}.segment-remove:hover,.segment-remove:focus-visible{background:var(--soft);color:var(--ink)}.segment-fields{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:stretch}.segment-range{display:grid;grid-template-rows:1fr 1fr;gap:8px}.segment-range select{height:100%;min-height:48px;font-weight:700}.segment textarea{height:104px;min-height:104px}.segment-insert-row{display:flex;justify-content:center;height:32px;align-items:center}.segment-insert{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--green);font-size:1.55rem;font-weight:400;line-height:1}.segment-insert:hover,.segment-insert:focus-visible{background:var(--soft)}.sorter{display:flex;gap:14px;align-items:center;margin:14px 0}.sorter label{font-weight:400}.verse-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:28px;border-top:1px solid var(--line);padding:22px 0;align-items:start}.verse-left{min-width:0}.verse-title{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.verse-written{color:var(--green);font-size:.92rem;font-weight:700;white-space:nowrap;margin-left:2px}.verse-title label{display:flex;gap:2px;align-items:center;font-size:1.05rem}.verse-check{display:grid;place-items:center;width:26px;height:26px;flex:none}.verse-texts{display:grid;grid-template-columns:1fr 1fr;gap:18px}.verse-text{padding:0;min-width:0}.verse-text strong{display:block;color:var(--ink);font-size:.95rem;margin-bottom:4px}.verse-right{align-self:start}.verse-right h4{margin:0 0 3px;font-family:inherit;font-size:1.03rem}.verse-prompt{margin:0 0 8px;color:var(--muted);font-size:.9rem;font-weight:400}.verse-right textarea{min-height:146px}.no-clue{display:flex;gap:7px;align-items:start;margin-top:8px;font-weight:400}.passage-picker{margin:14px 0 18px}.passage-picker p{margin:0 0 6px;font-weight:700}.picker-row{display:flex;align-items:end;gap:14px;flex-wrap:wrap}.testament{display:flex;gap:12px;align-items:center;padding-bottom:9px}.testament label{font-weight:400}.question-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}.question-card-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.question-card-head strong{font-size:1.02rem}.question-card p{margin:.3rem 0}.question-verses{background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;padding:9px 12px;margin:.5rem 0 .7rem}.question-verses p{margin:.15rem 0;color:var(--muted);font-size:.95rem}.question-verses strong{color:var(--green);margin-right:7px}.question-card .written{white-space:pre-wrap;border-left:3px solid var(--green);padding-left:11px;margin:.5rem 0}.question-card .ai-guide{margin-top:.9rem;padding-top:.7rem;border-top:1px dashed var(--line)}.ai-question-list{margin-top:10px}.ai-question{display:flex;justify-content:space-between;align-items:start;gap:12px;border-top:1px solid var(--line);padding:8px 0}.ai-question-actions{display:flex;gap:6px;align-items:start;flex:none}.ai-question-actions button{padding:5px 12px;white-space:nowrap}.ai-question-remove{padding:5px 12px;background:transparent;color:var(--muted);border:1px solid var(--line);white-space:nowrap}.ai-question-remove:hover,.ai-question-remove:focus-visible{background:var(--soft);color:var(--ink)}.ai-question.is-removed span{color:var(--muted);text-decoration:line-through}.card-question{font-size:1.05rem;font-weight:700;margin:.2rem 0 .4rem}.card-observation{color:var(--muted);border-left:3px solid var(--line);padding-left:11px;margin:.2rem 0 .8rem;white-space:pre-wrap}.zone{border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,24px);margin:20px 0}.zone>h3{margin-top:0}.zone-source{background:#fbf7ef;border-left:5px solid var(--warn)}.zone-mine{background:#f4f8f4;border-left:5px solid var(--green)}.scene-toggle{display:flex;gap:8px;align-items:center;font-weight:400;margin:10px 0}.reading-texts{margin:10px 0 18px}.reading-texts article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px}.reading-texts strong{display:block;color:var(--green);margin-bottom:5px}.reading-texts p{margin:.2rem 0}.reading-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:12px 0}.reading-card h4{margin:0 0 6px;font-family:inherit}.reading-range{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:10px}.reading-range .compact-field{min-width:104px}.reading-remove{position:absolute;top:9px;right:11px;width:30px;height:30px;padding:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.2rem;line-height:1}.reading-remove:hover,.reading-remove:focus-visible{background:var(--soft);color:var(--ink)}.grade-choice{display:grid;gap:4px;margin:10px 0}.grade-choice label{font-weight:400;display:flex;gap:8px;align-items:start}.grade-choice legend{font-weight:700}.card-group{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:12px 0}.card-group>h4{margin:0 0 4px;font-family:inherit;font-size:1.05rem}.card-group .group-observation{white-space:pre-wrap;border-left:3px solid var(--green);padding-left:11px;margin:.3rem 0 .9rem;color:var(--muted)}.next-screen{background:var(--soft);border-color:var(--green)}.code-question{font-weight:700;margin-right:6px}.research-card{border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin:9px 0}.research-card h3{margin:0 0 4px;font-size:1rem;font-family:inherit}.research-card .card-question{font-size:1.02rem}.research-card textarea{min-height:96px}.verse-pair{background:var(--soft);padding:10px;margin:8px 0 14px}.context-table{display:grid;grid-template-columns:minmax(150px,1.2fr) 2fr 1fr;gap:8px;align-items:center}.context-table .head{font-weight:700}.grade-options{display:flex;flex-wrap:wrap;gap:14px}.grade-options label{font-weight:400}.reference-list{margin:0;padding-left:20px}.transfer-message{min-height:1.5em;color:var(--error)}@media(max-width:760px){.grid,.context-columns,.verse-row,.verse-texts,.context-table{grid-template-columns:1fr}.range-heading{align-items:stretch;flex-direction:column}.range-controls{flex-wrap:wrap}.segment-fields{grid-template-columns:82px minmax(0,1fr)}.sticky-texts,.research-reference{position:static;height:auto;min-height:0;max-height:33vh;overflow:auto;resize:none}.context-column+section{border-left:0;border-top:1px solid var(--line)}.context-table .head{display:none}}
     .verse-right textarea{height:92px;min-height:92px}
     textarea[data-auto-grow]{overflow-y:hidden}
+    .conclusion-paragraph{border:1px solid var(--line);background:#f5f7f2;border-radius:10px;padding:14px;margin:12px 0}
+    .conclusion-paragraph p{margin:.45rem 0}
+    .layer-tag{display:inline-block;margin-right:7px;padding:1px 8px;border-radius:999px;background:var(--green);color:#fff;font-size:.78rem;font-weight:700;white-space:nowrap}
     .sticky-shell{position:sticky;top:0;z-index:5;margin:-8px 0 18px}
     .sticky-shell .sticky-texts{position:relative;top:auto;z-index:auto;margin:0}
     .sticky-content{padding-right:34px}
@@ -35,7 +38,7 @@
   </style>
 </head>
 <body>
-  <header><p class="eyebrow">본문다리</p><h1>답보다 먼저, 본문을 세웁니다.</h1><p>붙여넣고, 구간을 나누고, 궁금증을 질문으로 바꿉니다.</p><nav aria-label="진행 단계"><span class="on">0 본문 세우기</span><span>1 문자 분석</span><span>2 배경지식 구축</span><span>3 이차 독자 적용</span></nav></header>
+  <header><p class="eyebrow">본문다리</p><h1>답보다 먼저, 본문을 세웁니다.</h1><p>붙여넣고, 구간을 나누고, 궁금증을 질문으로 바꿉니다.</p><nav aria-label="진행 단계"><span class="on">0 본문 세우기</span><span>1 문자 분석</span><span>2 배경지식 구축</span><span>3 이차 독자 적용</span><span>4 결론</span></nav></header>
   <main>
     <div class="toolbar" aria-label="저장 도구"><a id="download" class="button secondary" href="#">JSON 다운로드</a><a id="download-markdown" class="button secondary" href="#">Markdown 다운로드</a><label class="button" for="import-file">JSON 불러오기</label><input id="import-file" class="hidden" type="file" accept="application/json"><span id="save-status" class="status" aria-live="polite">브라우저에 자동 저장됩니다.</span><span id="import-status" class="status" aria-live="polite"></span></div>
 
@@ -123,6 +126,35 @@
         <div class="field"><label for="app-timeless">왜 지금도 그대로 유효할까?</label><input id="app-timeless" data-application="timelessBasis"></div>
         <label class="scene-toggle"><input id="app-used-analogy" type="checkbox"> 오늘 익숙한 개념에 빗대어 설명했다</label>
         <div id="analogy-field" class="field hidden"><label for="app-analogy-difference">그 비유와 성경 본문은 어디가 다른가?</label><input id="app-analogy-difference" data-application="analogyDifference"></div>
+      </section>
+      <div class="toolbar"><button id="open-conclusion" type="button">결론 정리하기</button><span id="conclusion-open-message" class="status" aria-live="polite"></span></div>
+    </section>
+
+    <section class="screen hidden" id="screen-4"><p class="eyebrow">화면 4</p><h2>결론</h2>
+      <p>본문에서 확인한 것, 자료로 판단한 것, 내가 추론한 것을 갈라 적고 한 문단으로 이어 봅니다.</p>
+
+      <section class="zone zone-mine" aria-labelledby="conclusion-reading-heading">
+        <h3 id="conclusion-reading-heading">나의 읽기</h3>
+        <div class="guide"><p>세 층을 갈라 적으세요. 합쳐 보면 어디서 무엇을 판단했는지 드러납니다. 한 층에 여러 문장을 적어도 됩니다.</p></div>
+        <div class="field"><label for="conclusion-from-text">본문에서 직접 확인한 것</label><textarea data-auto-grow id="conclusion-from-text" data-conclusion="fromText"></textarea></div>
+        <div class="field"><label for="conclusion-from-background">배경자료를 통해 판단한 것</label><textarea data-auto-grow id="conclusion-from-background" data-conclusion="fromBackground"></textarea></div>
+        <p id="conclusion-background-warning" class="notice hidden" aria-live="polite"></p>
+        <div class="field"><label for="conclusion-inferred">내가 여기서 추론한 것</label><textarea data-auto-grow id="conclusion-inferred" data-conclusion="inferred"></textarea></div>
+        <div class="toolbar"><button id="show-conclusion-paragraph" type="button" class="secondary">결론 문단으로 보기</button><span id="conclusion-paragraph-status" class="status" aria-live="polite"></span></div>
+        <div id="conclusion-paragraph" class="conclusion-paragraph hidden"></div>
+      </section>
+
+      <section class="zone" aria-labelledby="conclusion-closing-heading">
+        <h3 id="conclusion-closing-heading">마무리</h3>
+        <div class="field"><label for="conclusion-basis">이 결론에 도달하기까지 무엇이 근거가 되었는가</label><input id="conclusion-basis" data-conclusion="basis"></div>
+        <div class="field"><label for="closing">오늘 하나님께 무엇을 말하고 싶은가 <span class="optional">비워도 됩니다</span></label><input id="closing"></div>
+      </section>
+
+      <section class="zone" aria-labelledby="critique-heading">
+        <h3 id="critique-heading">외부 비판 검토</h3>
+        <div class="guide"><p>결론이 완성되면 이 질문을 다른 AI에 붙여넣으세요. 넘기면 본문·골격·틀·카드·읽은 것·적용·결론 세 층이 함께 나갑니다.</p></div>
+        <p id="critique-empty" class="muted">세 층에 적은 것이 아직 없습니다. 위에 결론을 적으면 여기서 외부 비판 검토 질문을 복사할 수 있습니다.</p>
+        <div class="toolbar"><button id="copy-critique-prompt" type="button" class="hidden">외부 비판 검토 질문 복사</button><span id="critique-status" class="status" aria-live="polite"></span></div>
       </section>
     </section>
   </main>
@@ -1524,6 +1556,8 @@ function keptAiQuestions(list = []) {
   return list.filter((item) => item && !item.removed);
 }
 
+
+
 function createTranslationText(versionName, verses = []) {
   return {
     versionName: String(versionName ?? ""),
@@ -1531,7 +1565,17 @@ function createTranslationText(versionName, verses = []) {
   };
 }
 
-function buildPassageMarkdown({ translationTexts, start, end, segments = [], curiosities = [], version = 1, date = new Date() }) {
+function buildPassageMarkdown({
+  translationTexts,
+  start,
+  end,
+  segments = [],
+  curiosities = [],
+  conclusion = null,
+  closing = "",
+  version = 1,
+  date = new Date(),
+}) {
   const day = date instanceof Date ? date.toISOString().slice(0, 10) : String(date);
   const lines = [`# 본문 — 나의 해석 v${version} (${day})`, ""];
   for (const translation of translationTexts) {
@@ -1553,6 +1597,19 @@ function buildPassageMarkdown({ translationTexts, start, end, segments = [], cur
       const place = item.origin === "verse" ? `${item.verse}절` : "흐름에서 발견";
       lines.push(`- ${place}: ${item.text.trim()}${item.noClue ? " (무엇을 물어야 할지 모름)" : ""}`);
     }
+    lines.push("");
+  }
+  // §9.1 — 세 층을 층마다 소제목으로 내보낸다.
+  if (conclusion && (hasWrittenConclusion(conclusion) || hasWrittenClosing(closing))) {
+    lines.push("## 결론", "");
+    for (const layer of CONCLUSION_LAYERS) {
+      const text = String(conclusion?.[layer.key] ?? "").trim();
+      if (!text) continue;
+      lines.push(`### ${layer.heading}`, "", text, "");
+    }
+    // §9.2 — 근거 한 줄 다음에 마무리 한 줄이 소제목 없이 맨 끝에 온다.
+    const tail = conclusionMarkdownLines(conclusion, closing);
+    if (tail.length) lines.push(...tail, "");
   }
   return `${lines.join("\n").trimEnd()}\n`;
 }
@@ -1823,6 +1880,216 @@ function hasWrittenReading(reading) {
   return written.some((key) => String(reading?.[key] ?? "").trim()) || Boolean(reading?.grade);
 }
 
+// §9 결론 — 세 층을 따로 적고 합쳐서 본다. 마무리 두 줄은 검증하지 않는다(§9.2).
+// 층 이름은 화면과 합쳐 보기에 쓰는 짧은 말이고, heading은 화면의 라벨과 내보내기 소제목이다.
+
+
+
+
+const CONCLUSION_LAYERS = [
+  { key: "fromText", label: "본문 직접", heading: "본문에서 직접 확인한 것" },
+  { key: "fromBackground", label: "배경 판단", heading: "배경자료를 통해 판단한 것" },
+  { key: "inferred", label: "내 추론", heading: "내가 여기서 추론한 것" },
+];
+
+// §9.1 — 배경 카드가 하나도 없는데 둘째 칸이 채워져 있으면 지어낸 것이다. 막지 않고 보여준다.
+const BACKGROUND_WITHOUT_CARDS_MESSAGE =
+  "배경 자료가 제시한 것이 아직 하나도 없는데 이 칸이 채워져 있습니다. 자료 없이 내린 판단은 지어낸 것일 수 있습니다.";
+
+// 저장 파일에 있는 칸은 그대로 들고 온다. 이 앱이 모르는 칸도 잃지 않는다.
+function createConclusion(saved = {}) {
+  const source = saved !== null && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+  const conclusion = { ...source };
+  for (const layer of CONCLUSION_LAYERS) conclusion[layer.key] = String(source[layer.key] ?? "");
+  conclusion.basis = String(source.basis ?? "");
+  return conclusion;
+}
+
+function hasWrittenConclusion(conclusion) {
+  const keys = [...CONCLUSION_LAYERS.map((layer) => layer.key), "basis"];
+  return keys.some((key) => String(conclusion?.[key] ?? "").trim());
+}
+
+function conclusionHasBackgroundWithoutCards(conclusion, cards = []) {
+  if (!String(conclusion?.fromBackground ?? "").trim()) return false;
+  return !(Array.isArray(cards) ? cards : []).some(cardHasContent);
+}
+
+// 한 칸에 여러 문장을 적어도 층 표시는 문장마다 붙는다(§9.1). 줄바꿈과 문장 끝 부호로 가른다.
+function splitConclusionSentences(text) {
+  return String(text ?? "")
+    .split(/\r?\n/u)
+    .flatMap((line) => line.split(/(?<=[.!?。？！])\s+/u))
+    .map((sentence) => sentence.trim())
+    .filter(Boolean);
+}
+
+// 합쳐 보기 — 세 층이 순서대로 이어지고 각 문장 앞에 어느 층인지 붙는다.
+function conclusionParagraph(conclusion) {
+  return CONCLUSION_LAYERS.flatMap((layer) => splitConclusionSentences(conclusion?.[layer.key]).map((text) => ({
+    key: layer.key,
+    label: layer.label,
+    heading: layer.heading,
+    text,
+  })));
+}
+
+function critiqueText(value) {
+  return String(value ?? "").trim();
+}
+
+function critiqueField(label, value) {
+  return `${label}: ${critiqueText(value) || "미상"}`;
+}
+
+// §9.3 — 결론만 넘기면 "문자가 말하지 않은 것"을 판단할 본문이 없다. 재료를 통째로 함께 보낸다.
+function buildCritiquePrompt({
+  passage = {},
+  start = null,
+  end = null,
+  versions = [],
+  rangeReason = "",
+  segments = [],
+  frame = {},
+  cards = [],
+  readings = [],
+  application = {},
+  conclusion = {},
+} = {}) {
+  const lines = [
+    "아래는 내가 성경 한 본문을 주해한 결과다.",
+    "다음 5가지 축으로 검증해줘. 내 결론에 동의해 줄 필요 없다.",
+    "",
+    "1) 문자가 말하지 않는 것을 말한 지점이 있는가",
+    "   — 본문에 없는데 결론에 들어간 내용",
+    "2) 배경지식이 문자를 덮은 지점이 있는가",
+    "   — 자료가 본문의 명시적 의미를 밀어낸 곳",
+    "3) 누락된 학파·전통의 독법",
+    "   — 이 본문을 다르게 읽는 진영이 있는가",
+    "4) 첫 독자에게 전달된 의미와 오늘의 적용 사이에 논리 비약이 있는가",
+    "5) 후대 정경 전체에서 종합한 함의를,",
+    "   첫 독자에게 전달된 의미인 것처럼 제시한 곳이 있는가",
+    "",
+    "3번 조건: 실제로 확인 가능한 출처만 제시하라.",
+    "출처 확인이 불가능하면 '검토 후보'라고 표시하고 단정하지 마라.",
+    "",
+    "출력 (항목마다):",
+    "축 / 문제가 된 정확한 문장 / 비판 이유 / 근거 / 확신도 / 보완 방법",
+  ];
+
+  const reference = verseReference(passage, start, end);
+  const versionName = (version) => critiqueText(version?.name ?? version?.versionName);
+  const names = (Array.isArray(versions) ? versions : []).map(versionName).filter(Boolean);
+  lines.push("", "[집중 본문]", names.length ? `${reference} · ${names.join(" / ")}` : reference);
+  for (const version of Array.isArray(versions) ? versions : []) {
+    const name = versionName(version);
+    const verses = (Array.isArray(version?.verses) ? version.verses : [])
+      .filter((item) => critiqueText(item?.text))
+      .map((item) => `${item.verse} ${critiqueText(item.text)}`);
+    if (!verses.length) continue;
+    if (name) lines.push("", name);
+    lines.push(...verses);
+  }
+
+  const reason = critiqueText(rangeReason);
+  if (reason) lines.push("", "[이 대목을 고른 이유]", reason);
+
+  lines.push("", "[본문 골격]");
+  const skeleton = (Array.isArray(segments) ? segments : [])
+    .filter((segment) => critiqueText(segment?.text))
+    .map((segment) => `- ${verseReference(passage, segment.startVerse, segment.endVerse)}: ${critiqueText(segment.text)}`);
+  lines.push(...(skeleton.length ? skeleton : ["(없음)"]));
+
+  // 근거 구절을 못 댔으면 미상으로 둔 그대로 넘긴다(§6.1-B).
+  lines.push("", "[의사소통 틀]");
+  lines.push(critiqueField("저자", frame.author));
+  lines.push(critiqueField("저자 근거 구절", frame.authorRef));
+  lines.push(critiqueField("첫 독자", frame.firstReader));
+  lines.push(critiqueField("첫 독자 근거 구절", frame.firstReaderRef));
+  lines.push(critiqueField("본문에 드러난 둘의 상황", frame.sharedSituation));
+  lines.push(critiqueField("아직 본문 근거로 확인되지 않은 부분", frame.unconfirmed));
+  lines.push(critiqueField("자료를 읽고 새로 생긴 물음", frame.newQuestions));
+
+  lines.push("", "[배경 카드]");
+  const cardLines = (Array.isArray(cards) ? cards : []).map((card) => {
+    const where = card?.verse === undefined || card?.verse === null ? "구간에서 나온 궁금증" : verseReference(passage, card.verse);
+    const entry = [`- ${where} · 질문: ${critiqueText(card?.question)}`];
+    const says = critiqueText(card?.sourceSays);
+    entry.push(`  자료가 제시한 것: ${says || "(아직 없음)"}`);
+    return entry;
+  });
+  lines.push(...(cardLines.length ? cardLines.flat() : ["(없음)"]));
+
+  lines.push("", "[내가 읽은 것]");
+  const writtenReadings = (Array.isArray(readings) ? readings : []).filter((reading) => (
+    critiqueText(reading?.meantToFirstReader)
+    || critiqueText(reading?.certainInAnyCase)
+    || critiqueText(reading?.counterEvidence)
+    || critiqueText(reading?.falsifier)
+    || critiqueText(reading?.grade)
+  ));
+  const readingLines = writtenReadings.map((reading) => {
+    const where = verseReference(passage, reading.startVerse, reading.endVerse);
+    const grade = gradeLabel(reading.grade);
+    const entry = [`- ${where}${grade ? ` · 확실도: ${grade}` : ""}`];
+    const fields = [
+      ["본문의 해당 부분은 무슨 뜻이었을까", reading.meantToFirstReader],
+      ["가장 강한 반대 근거", reading.counterEvidence],
+      ["어떤 증거가 나오면 철회하겠는가", reading.falsifier],
+      ["확정하지 못해도 본문이 확실히 말하는 것", reading.certainInAnyCase],
+    ];
+    for (const [label, value] of fields) {
+      const text = critiqueText(value);
+      if (text) entry.push(`  ${label}: ${text}`);
+    }
+    return entry;
+  });
+  lines.push(...(readingLines.length ? readingLines.flat() : ["(없음)"]));
+
+  lines.push("", "[적용]");
+  const applicationFields = [
+    ["저자가 첫 독자에게 바란 것", application.demand],
+    ["첫 독자의 형편에 따라 갈리는 바람", application.demandByState],
+    ["그 행위가 당시엔 무슨 뜻이었나", application.codeMeantThen],
+    ["그 뜻을 오늘 우리는 어떤 모습으로 살려낼 수 있나", application.codeToday],
+    ["오늘 우리에게는 어떤 말씀인가", application.todayForMe],
+    ["왜 지금도 그대로 유효할까", application.timelessBasis],
+    ["오늘 익숙한 개념에 빗댄 것과 본문의 차이", application.analogyDifference],
+  ];
+  const applicationLines = [];
+  for (const [label, value] of applicationFields) {
+    const text = critiqueText(value);
+    if (text) applicationLines.push(`${label}: ${text}`);
+  }
+  if (application.hasCode === true) applicationLines.push("본문에 첫 독자가 행한 관습·행위: 있다");
+  if (application.hasCode === false) applicationLines.push("본문에 첫 독자가 행한 관습·행위: 없다");
+  lines.push(...(applicationLines.length ? applicationLines : ["(없음)"]));
+
+  lines.push("", "[결론 세 층]");
+  for (const layer of CONCLUSION_LAYERS) {
+    const text = critiqueText(conclusion?.[layer.key]);
+    lines.push(`${layer.heading}: ${text || "(아직 비어 있음)"}`);
+  }
+  const basis = critiqueText(conclusion?.basis);
+  if (basis) lines.push(`이 결론에 도달하기까지 근거: ${basis}`);
+
+  return lines.join("\n");
+}
+
+// §9.2 — 마무리 둘째 줄은 검증하지 않는다. 내보내기에서도 소제목 없이 마지막 줄로만 나간다.
+function conclusionMarkdownLines(conclusion, closing = "") {
+  const lines = [];
+  const basis = critiqueText(conclusion?.basis);
+  if (basis) lines.push(`근거: ${basis}`, "");
+  const closingText = critiqueText(closing);
+  if (closingText) lines.push(closingText);
+  return lines;
+}
+
+function hasWrittenClosing(closing) {
+  return Boolean(critiqueText(closing));
+}
+
 // §8 Application — 구간 단위가 아니라 본문 전체 하나. 전부 타이핑만 받는다(§6.2).
 // 화면에 있는 칸.
 const APPLICATION_FIELDS = [
@@ -2001,6 +2268,7 @@ function enableAutoGrow(textarea) {
 
 
 
+
 const byId = (id) => document.getElementById(id);
 const DRAFT_ID = "screen-01-draft";
 const PASSAGE_KEY = "draft-passage";
@@ -2030,6 +2298,13 @@ const elements = {
   analogyDifference: byId("app-analogy-difference"), cardGradesNotice: byId("card-grades-notice"),
   applicationTransfer: byId("application-transfer"),
   importFile: byId("import-file"), importStatus: byId("import-status"), saveStatus: byId("save-status"),
+  screen4: byId("screen-4"), openConclusion: byId("open-conclusion"), conclusionMessage: byId("conclusion-open-message"),
+  conclusionFromText: byId("conclusion-from-text"), conclusionFromBackground: byId("conclusion-from-background"),
+  conclusionInferred: byId("conclusion-inferred"), conclusionWarning: byId("conclusion-background-warning"),
+  conclusionBasis: byId("conclusion-basis"), closing: byId("closing"),
+  showConclusionParagraph: byId("show-conclusion-paragraph"), conclusionParagraphArea: byId("conclusion-paragraph"),
+  conclusionParagraphStatus: byId("conclusion-paragraph-status"), copyCritiquePrompt: byId("copy-critique-prompt"),
+  critiqueEmpty: byId("critique-empty"), critiqueStatus: byId("critique-status"),
 };
 
 const state = {
@@ -2048,6 +2323,8 @@ const state = {
   frame: createFrame(),
   readings: [],
   application: createApplication(),
+  conclusion: createConclusion(),
+  closing: "",
   comparison: null,
 };
 
@@ -2171,6 +2448,8 @@ function saveState() {
     elements.applicationTransfer.textContent = SAVE_BLOCK_MESSAGE;
     return;
   }
+  // 결론 화면을 열어 둔 채로 화면 2의 카드를 고치면 “자료 없이 쓴 판단” 표시도 따라 바뀐다.
+  if (!elements.screen4.classList.contains("hidden")) renderBackgroundWarning();
   const [nameA, nameB] = currentNames();
   const translationTexts = [
     createTranslationText(nameA, state.documents.a.verses),
@@ -2189,7 +2468,7 @@ function saveState() {
     readings: state.readings.map((item) => ({ ...item })),
     application: { ...state.application },
     cards: state.cards.map((item) => ({ ...item })),
-    conclusion: {}, closing: "", status: "작성 중", retraction: null,
+    conclusion: { ...state.conclusion }, closing: state.closing, status: "작성 중", retraction: null,
     translationTexts,
     uiState: {
       rawTextA: elements.textA.value,
@@ -3107,6 +3386,7 @@ function syncResearchCards() {
 function setupAutoGrowFields() {
   for (const textarea of [elements.frameAuthor, elements.frameFirstReader, elements.frameSharedSituation, elements.frameNewQuestions, elements.frameUnconfirmed]) enableAutoGrow(textarea);
   for (const input of applicationInputs()) enableAutoGrow(input);
+  for (const [, input] of conclusionLayerInputs()) enableAutoGrow(input);
   // 창 너비가 바뀌면 같은 글도 줄 수가 달라진다. 그대로 두면 글이 잘린다.
   const view = document.defaultView;
   if (view && typeof view.addEventListener === "function") {
@@ -3209,6 +3489,107 @@ function openApplication() {
   saveState();
 }
 
+// §9.1 — 세 층은 따로 적고, 합쳐 보기는 적힌 것을 순서대로 이어 보여 준다.
+function conclusionLayerInputs() {
+  return [
+    ["fromText", elements.conclusionFromText],
+    ["fromBackground", elements.conclusionFromBackground],
+    ["inferred", elements.conclusionInferred],
+  ];
+}
+
+function renderBackgroundWarning() {
+  const warned = conclusionHasBackgroundWithoutCards(state.conclusion, state.cards);
+  elements.conclusionWarning.classList.toggle("hidden", !warned);
+  elements.conclusionWarning.textContent = warned ? BACKGROUND_WITHOUT_CARDS_MESSAGE : "";
+}
+
+function renderConclusionFields() {
+  for (const [key, input] of conclusionLayerInputs()) input.value = state.conclusion[key] ?? "";
+  elements.conclusionBasis.value = state.conclusion.basis ?? "";
+  elements.closing.value = state.closing ?? "";
+  renderBackgroundWarning();
+  renderCritiqueAvailability();
+  fitAutoGrowTextareas(document);
+}
+
+// §9.3 — 결론이 완성되어야 넘길 것이 생긴다. 아직이면 왜 아직인지 화면에 적는다.
+function renderCritiqueAvailability() {
+  const ready = hasWrittenConclusion(state.conclusion);
+  elements.copyCritiquePrompt.classList.toggle("hidden", !ready);
+  elements.critiqueEmpty.classList.toggle("hidden", ready);
+  if (!ready) elements.critiqueStatus.textContent = "";
+}
+
+function renderConclusionParagraph() {
+  const lines = conclusionParagraph(state.conclusion);
+  elements.conclusionParagraphArea.replaceChildren();
+  if (!lines.length) {
+    elements.conclusionParagraphArea.classList.add("hidden");
+    elements.conclusionParagraphStatus.textContent = "세 칸이 모두 비어 있습니다. 먼저 위에 적으세요.";
+    return;
+  }
+  for (const line of lines) {
+    const paragraph = document.createElement("p");
+    const tag = document.createElement("span");
+    tag.className = "layer-tag";
+    tag.textContent = line.label;
+    paragraph.append(tag, document.createTextNode(line.text));
+    elements.conclusionParagraphArea.appendChild(paragraph);
+  }
+  elements.conclusionParagraphArea.classList.remove("hidden");
+  elements.conclusionParagraphStatus.textContent = "세 층이 순서대로 이어졌습니다. 문장마다 어느 층인지 붙였습니다.";
+}
+
+function handleConclusionInput(key, input) {
+  if (!key) return;
+  state.conclusion[key] = input.value;
+  if (key === "fromBackground") renderBackgroundWarning();
+  renderCritiqueAvailability();
+  // 합쳐 보기를 열어 둔 채로 고치면 보이는 문단도 따라간다.
+  if (!elements.conclusionParagraphArea.classList.contains("hidden")) renderConclusionParagraph();
+  saveState();
+}
+
+// §9.2 — 이 줄은 검증하지 않는다. 저장 차단도, 필수도, 글자 수 제한도 없다.
+function handleClosingInput() {
+  state.closing = elements.closing.value;
+  saveState();
+}
+
+function openConclusion() {
+  renderConclusionFields();
+  elements.screen4.classList.remove("hidden");
+  fitAutoGrowTextareas(document);
+  elements.conclusionMessage.textContent = "결론 영역을 열었습니다. 본문에서 확인한 것부터 갈라 적으세요.";
+  saveState();
+}
+
+function hasScreenFourContent() {
+  return hasWrittenConclusion(state.conclusion) || hasWrittenClosing(state.closing);
+}
+
+// §9.3 — 결론만 넘기지 않는다. 본문·골격·틀·카드·읽은 것·적용을 함께 넘긴다.
+function copyCritiquePrompt() {
+  const [nameA, nameB] = currentNames();
+  const prompt = buildCritiquePrompt({
+    passage: state.passage,
+    start: state.start,
+    end: state.end,
+    versions: state.documents
+      ? [{ name: nameA, verses: state.documents.a.verses }, { name: nameB, verses: state.documents.b.verses }]
+      : [],
+    rangeReason: elements.reason.value,
+    segments: state.segments,
+    frame: state.frame,
+    cards: state.cards,
+    readings: state.readings,
+    application: state.application,
+    conclusion: state.conclusion,
+  });
+  copyText(prompt, elements.critiqueStatus);
+}
+
 function updateNames() {
   const [nameA, nameB] = currentNames();
   elements.labelA.textContent = `${nameA} 본문`;
@@ -3261,7 +3642,10 @@ function restoreFromStore(store) {
   state.frame = createFrame(session.frame);
   state.readings = normalizeReadings(Array.isArray(session.readings) ? session.readings : []);
   state.application = createApplication(session.application);
+  state.conclusion = createConclusion(session.conclusion);
+  state.closing = String(session.closing ?? "");
   renderFrameFields();
+  renderConclusionFields();
   updateNames();
   if (elements.textA.value.trim() && elements.textB.value.trim()) {
     parsePastedTexts({ preserveSaved: true });
@@ -3270,6 +3654,7 @@ function restoreFromStore(store) {
   // 적어 둔 것이 있는 화면은 다시 열어 둔다. 안 그러면 저장된 글이 화면에서 사라진 것처럼 보인다.
   if (hasScreenTwoContent()) openResearch();
   if (hasScreenThreeContent()) openApplication();
+  if (hasScreenFourContent()) openConclusion();
 }
 
 function hasScreenTwoContent() {
@@ -3291,6 +3676,8 @@ function downloadMarkdown() {
     end: state.end,
     segments: state.segments,
     curiosities: curiositiesForCards(),
+    conclusion: state.conclusion,
+    closing: state.closing,
   });
   const url = URL.createObjectURL(new Blob([markdown], { type: "text/markdown;charset=utf-8" }));
   const anchor = document.createElement("a");
@@ -3323,6 +3710,12 @@ byId("copy-frame-prompt").addEventListener("click", () => copyText(buildFramePro
 elements.openApplication.addEventListener("click", openApplication);
 elements.addReading.addEventListener("click", handleAddReading);
 elements.usedAnalogy.addEventListener("change", handleUsedAnalogyToggle);
+elements.openConclusion.addEventListener("click", openConclusion);
+for (const [key, input] of conclusionLayerInputs()) input.addEventListener("input", () => handleConclusionInput(key, input));
+elements.conclusionBasis.addEventListener("input", () => { state.conclusion.basis = elements.conclusionBasis.value; renderCritiqueAvailability(); saveState(); });
+elements.closing.addEventListener("input", handleClosingInput);
+elements.showConclusionParagraph.addEventListener("click", renderConclusionParagraph);
+elements.copyCritiquePrompt.addEventListener("click", copyCritiquePrompt);
 document.querySelectorAll('[name="has-code"]').forEach((radio) => radio.addEventListener("change", handleHasCodeChange));
 for (const input of applicationInputs()) {
   input.addEventListener("input", () => { state.application[input.dataset.application] = input.value; saveState(); });

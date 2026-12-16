@@ -30,7 +30,10 @@
     .sticky-shell.is-collapsed .sticky-toggle{top:0;right:0;pointer-events:auto}
     /* 화면 5는 고정하지 않는다. 본문 전체를 그대로 펼쳐 두고, 다 읽은 뒤 손으로 접는다. */
     /* 본문은 종이 성경책처럼: 명조(Batang·Noto Serif) · 종이 톤 바탕 · 넉넉한 페이지 여백. 외부 웹폰트 없이 시스템 글꼴만 쓴다. */
-    .sermon-passage{border:1px solid #e3dac8;border-radius:14px;background:radial-gradient(ellipse at 18% 0%,#fdfbf5 0%,rgba(253,251,245,0) 58%),radial-gradient(ellipse at 86% 100%,#f1ebdd 0%,rgba(241,235,221,0) 55%),linear-gradient(180deg,#faf7f0 0%,#f4efe4 100%);box-shadow:inset 0 0 46px rgba(140,116,72,.06);padding:12px 15px 16px;margin:0 0 18px}
+    /* 종이: 따뜻한 코튼 미색 · 책상 스탠드 빛(좌상단) · 오른아래로 잦아드는 그늘 · 가장자리 비네트 · 제본선 쪽 안쪽 굴곡 */
+    .sermon-passage{position:relative;isolation:isolate;border:1px solid #d9cbac;border-radius:14px;background-image:linear-gradient(90deg,rgba(112,86,48,.20) 0,rgba(112,86,48,.09) 12px,rgba(255,255,255,.34) 34px,rgba(255,255,255,0) 88px),radial-gradient(58% 38% at 6% -12%,#fffdf7 0%,#faf7f0 16%,rgba(250,247,240,.5) 44%,rgba(250,247,240,0) 72%),radial-gradient(94% 82% at 103% 105%,#d5c4a3 0%,rgba(213,196,163,0) 60%),linear-gradient(178deg,#f5efe1 0%,#f4efe4 24%,#efe7d5 66%,#ede4d0 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 1px rgba(120,96,58,.35),inset 0 0 70px rgba(126,98,52,.2),0 1px 2px rgba(90,70,40,.1);padding:12px 15px 16px;margin:0 0 18px}
+    /* 종이 섬유결·입자: 종이에 배어 있게 얇게 얹고, 클릭·선택·스크롤은 그대로 지나가게 둔다. 외부 파일 없이 인라인 SVG 노이즈만 쓴다. */
+    .sermon-passage::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;mix-blend-mode:multiply;background-repeat:repeat;background-size:200px 200px,280px 200px,440px 440px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='200'%3E%3Cfilter%20id='g'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.82'%20numOctaves='4'%20seed='0'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type='linear'%20slope='0.75'%20intercept='0.503'/%3E%3CfeFuncG%20type='linear'%20slope='0.75'%20intercept='0.503'/%3E%3CfeFuncB%20type='linear'%20slope='0.8'%20intercept='0.47'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width='200'%20height='200'%20filter='url(%23g)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='280'%20height='200'%3E%3Cfilter%20id='g'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.008%200.42'%20numOctaves='2'%20seed='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type='linear'%20slope='0.35'%20intercept='0.754'/%3E%3CfeFuncG%20type='linear'%20slope='0.35'%20intercept='0.754'/%3E%3CfeFuncB%20type='linear'%20slope='0.38'%20intercept='0.735'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width='280'%20height='200'%20filter='url(%23g)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='440'%20height='440'%3E%3Cfilter%20id='g'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.011'%20numOctaves='5'%20seed='7'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type='linear'%20slope='0.18'%20intercept='0.861'/%3E%3CfeFuncG%20type='linear'%20slope='0.18'%20intercept='0.861'/%3E%3CfeFuncB%20type='linear'%20slope='0.2'%20intercept='0.848'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width='440'%20height='440'%20filter='url(%23g)'/%3E%3C/svg%3E")}
     .sermon-passage-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 2px}
     .sermon-tabs{display:flex;gap:5px;flex-wrap:wrap;border-left:1px solid #ded2b8;padding-left:8px}
     .sermon-tab{padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font-weight:700;font-size:.88rem;line-height:1.3}
@@ -39,16 +42,16 @@
     .sermon-passage-body{margin-top:2px;padding:clamp(4px,1vw,10px) 0 clamp(6px,1.2vw,12px)}
     .sermon-passage-columns{display:grid;gap:26px;justify-items:center}
     .sermon-passage-columns.is-both{grid-template-columns:1fr 1fr;align-items:start}
-    .sermon-passage-text{width:100%;max-width:720px;min-width:0;padding:clamp(14px,2.2vw,26px) clamp(14px,2.2vw,28px) clamp(12px,1.8vw,22px);font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang","AppleMyungjo",Georgia,serif;font-size:1.1rem;line-height:1.88;color:#26221c;word-break:keep-all;overflow-wrap:break-word}
-    .sermon-passage-columns.is-both .sermon-passage-text{max-width:620px;padding:clamp(12px,1.6vw,20px) clamp(12px,1.6vw,20px) clamp(10px,1.4vw,18px);background:rgba(255,253,247,.55);border:1px solid #e7dfcd;border-radius:10px}
-    .sermon-passage-title{margin:0 0 clamp(8px,1.4vw,16px);text-align:center;line-height:1.45}
-    .sermon-passage-version{display:none;font-size:.86rem;font-weight:600;letter-spacing:.1em;color:#6c6150;margin-bottom:.45rem}
+    .sermon-passage-text{width:100%;max-width:720px;min-width:0;padding:clamp(14px,2.2vw,26px) clamp(14px,2.2vw,28px) clamp(12px,1.8vw,22px);font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang","AppleMyungjo",Georgia,serif;font-size:1.1rem;line-height:1.88;color:#2b251e;word-break:keep-all;overflow-wrap:break-word;text-shadow:0 .4px 0 rgba(72,58,40,.14)}
+    .sermon-passage-columns.is-both .sermon-passage-text{max-width:620px;padding:clamp(12px,1.6vw,20px) clamp(12px,1.6vw,20px) clamp(10px,1.4vw,18px);background:rgba(255,252,243,.5);border:1px solid #ded0b4;border-radius:10px;box-shadow:inset 0 0 24px rgba(137,110,64,.07)}
+    .sermon-passage-title{margin:0 0 clamp(8px,1.4vw,16px);text-align:center;line-height:1.45;text-shadow:0 .4px 0 rgba(72,58,40,.12)}
+    .sermon-passage-version{display:none;font-size:.86rem;font-weight:600;letter-spacing:.1em;color:#6a5c48;margin-bottom:.45rem}
     .sermon-passage-columns.is-both .sermon-passage-version{display:block}
-    .sermon-passage-book{display:block;font-size:1rem;font-weight:500;letter-spacing:.14em;color:#5d5445;margin-bottom:.12rem}
-    .sermon-passage-ref{display:block;font-size:1.55rem;font-weight:500;letter-spacing:.04em;color:#332d24}
+    .sermon-passage-book{display:block;font-size:1rem;font-weight:500;letter-spacing:.14em;color:#5c503e;margin-bottom:.12rem}
+    .sermon-passage-ref{display:block;font-size:1.55rem;font-weight:500;letter-spacing:.04em;color:#2c261d}
     .sermon-verse{display:grid;grid-template-columns:1.6em minmax(0,1fr);column-gap:.1em;margin:0 0 1.05em}
     .sermon-verse:last-child{margin-bottom:0}
-    .sermon-verse-num{font-size:.72em;line-height:1.2;font-weight:500;color:#9b8d76;text-align:right;padding:.2em .34em 0 0;font-variant-numeric:tabular-nums}
+    .sermon-verse-num{font-size:.72em;line-height:1.2;font-weight:500;color:#83704f;text-align:right;padding:.2em .34em 0 0;font-variant-numeric:tabular-nums}
     .sermon-verse-text{display:block;min-width:0}
     .sermon-passage.is-collapsed .sermon-passage-body{display:none}
     .sorter{display:inline-flex;width:auto;border:0;padding:0;margin:14px 0;gap:18px}
@@ -65,10 +68,10 @@
     .sermon-splitter{display:none}
     body.is-sermon-resizing{user-select:none;-webkit-user-select:none;cursor:col-resize}
     /* 성경책: 제본선(왼쪽 그늘) · 겹친 페이지 모서리(오른쪽·아래) · 책등 하이라이트 */
-    .sermon-book{position:relative;border:1px solid #dcd1b9;border-radius:5px 12px 12px 5px;background:linear-gradient(90deg,#e3d7bd 0,#efe7d5 8px,#f9f4e9 18px,#f9f4e9 100%);box-shadow:0 20px 34px -26px rgba(58,44,20,.55),inset 0 1px 0 #fff,3px 0 0 #ece3d1,6px 0 0 #f4eddd,9px 0 0 #e2d7c0,12px 0 0 #f1e9d7;padding:0 6px 8px 14px;margin:0 12px 6px 0}
+    .sermon-book{position:relative;border:1px solid #d6c9ab;border-radius:5px 12px 12px 5px;background:linear-gradient(90deg,#d8c9a5 0,#e8ddc6 8px,#f3ebd9 18px,#f3ebd9 100%);box-shadow:0 20px 34px -26px rgba(58,44,20,.55),inset 0 1px 0 #fff,3px 0 0 #e9dfc9,6px 0 0 #f2ead8,9px 0 0 #dccfae,12px 0 0 #efe6d2;padding:0 6px 8px 14px;margin:0 12px 6px 0}
     .sermon-book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:13px;border-radius:5px 0 0 5px;background:linear-gradient(90deg,rgba(92,71,38,.34),rgba(92,71,38,.1) 42%,rgba(255,255,255,.7) 78%,rgba(200,185,156,.4));box-shadow:inset -1px 0 0 rgba(255,255,255,.6)}
     .sermon-book::after{content:"";position:absolute;right:0;bottom:-4px;left:12px;height:5px;border-radius:0 0 3px 3px;background:repeating-linear-gradient(90deg,#e5dbc5 0 2px,#f8f2e4 2px 4px);box-shadow:0 1px 2px rgba(90,70,40,.18)}
-    .sermon-book .sermon-passage{margin:0;border-radius:7px;position:relative;box-shadow:inset 14px 0 16px -14px rgba(96,74,42,.45),0 1px 3px rgba(90,70,40,.12)}
+    .sermon-book .sermon-passage{margin:0;border-radius:7px;position:relative;box-shadow:inset 20px 0 26px -20px rgba(74,54,24,.62),inset 30px 0 20px -34px rgba(255,255,255,.85),inset -14px 0 20px -18px rgba(120,96,58,.26),inset 0 -18px 24px -20px rgba(120,96,58,.26),0 1px 3px rgba(90,70,40,.14)}
     .sermon-book .sermon-passage::before{content:"";position:absolute;top:12px;bottom:12px;left:7px;width:3px;border-radius:2px;background:repeating-linear-gradient(180deg,rgba(122,100,66,.3) 0 2px,rgba(255,255,255,.6) 2px 7px)}
     .sermon-book .sermon-passage-text{padding:clamp(10px,1.5vw,18px) clamp(16px,1.5vw,22px)}
     .sermon-book .sermon-passage-columns.is-both .sermon-passage-text{padding:clamp(10px,1.4vw,16px) clamp(12px,1.4vw,18px)}
@@ -80,10 +83,10 @@
     .sermon-reference-tab+.sermon-reference-tab{border-left:1px solid #d8ceb7}
     .sermon-reference-tab.is-on{background:#fbf7ee;color:var(--green);box-shadow:inset 0 0 0 1px #c9bda2}
     .sermon-reference-tab[hidden]{display:none}
-    .sermon-focus-badge{margin:0 0 8px;border:1px solid #d8ceb8;border-left:3px solid var(--green);border-radius:6px;background:rgba(255,253,247,.9);padding:7px 10px 8px;font-size:.88rem}
+    .sermon-focus-badge{margin:0 0 8px;border:1px solid #d8ceb8;border-left:3px solid var(--green);border-radius:6px;background:rgba(252,248,238,.9);padding:7px 10px 8px;font-size:.88rem}
     .sermon-focus-badge p{margin:.15rem 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45}
     .sermon-focus-badge strong{color:var(--green);margin-right:6px;font-size:.84rem}
-    .sermon-prior{border:1px solid #e3dac8;border-radius:8px;background:rgba(255,253,247,.94);padding:14px 16px;margin:10px 0 0;font-size:.95rem}
+    .sermon-prior{border:1px solid #ddcfb3;border-radius:8px;background:rgba(252,247,236,.9);padding:14px 16px;margin:10px 0 0;font-size:.95rem}
     .sermon-prior>section+section{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
     .sermon-prior h4{margin:0;font-family:inherit;font-size:.96rem;color:var(--green)}
     .sermon-prior dl{margin:.4rem 0 0}

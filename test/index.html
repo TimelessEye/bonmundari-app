@@ -31,21 +31,20 @@
     /* 화면 5는 고정하지 않는다. 본문 전체를 그대로 펼쳐 두고, 다 읽은 뒤 손으로 접는다. */
     /* 본문은 종이 성경책처럼: 명조(Batang·Noto Serif) · 종이 톤 바탕 · 넉넉한 페이지 여백. 외부 웹폰트 없이 시스템 글꼴만 쓴다. */
     .sermon-passage{border:1px solid #e3dac8;border-radius:14px;background:radial-gradient(ellipse at 18% 0%,#fdfbf5 0%,rgba(253,251,245,0) 58%),radial-gradient(ellipse at 86% 100%,#f1ebdd 0%,rgba(241,235,221,0) 55%),linear-gradient(180deg,#faf7f0 0%,#f4efe4 100%);box-shadow:inset 0 0 46px rgba(140,116,72,.06);padding:12px 15px 16px;margin:0 0 18px}
-    .sermon-passage-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-    .sermon-passage-head h3{margin:0}
-    .sermon-tabs{display:flex;gap:6px;flex-wrap:wrap}
-    .sermon-tab{padding:5px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font-weight:700;line-height:1.3}
+    .sermon-passage-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 2px}
+    .sermon-tabs{display:flex;gap:5px;flex-wrap:wrap;border-left:1px solid #ded2b8;padding-left:8px}
+    .sermon-tab{padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font-weight:700;font-size:.88rem;line-height:1.3}
     .sermon-tab.is-on{background:var(--green);border-color:var(--green);color:#fff}
-    .sermon-passage-toggle{margin-left:auto;padding:6px 13px;font-weight:700}
-    .sermon-passage-body{margin-top:10px;padding:clamp(10px,2vw,26px) 0 clamp(8px,1.4vw,14px)}
+    .sermon-passage-toggle{margin-left:auto;padding:5px 12px;font-weight:700;font-size:.9rem}
+    .sermon-passage-body{margin-top:2px;padding:clamp(4px,1vw,10px) 0 clamp(6px,1.2vw,12px)}
     .sermon-passage-columns{display:grid;gap:26px;justify-items:center}
     .sermon-passage-columns.is-both{grid-template-columns:1fr 1fr;align-items:start}
-    .sermon-passage-text{width:100%;max-width:640px;min-width:0;padding:clamp(20px,3.4vw,42px) clamp(16px,3.6vw,44px) clamp(18px,2.8vw,34px);font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang","AppleMyungjo",Georgia,serif;font-size:1.1rem;line-height:1.88;color:#26221c;word-break:keep-all;overflow-wrap:break-word}
-    .sermon-passage-columns.is-both .sermon-passage-text{max-width:620px;padding:clamp(18px,2.4vw,30px) clamp(14px,2vw,28px) clamp(16px,2vw,26px);background:rgba(255,253,247,.55);border:1px solid #e7dfcd;border-radius:10px}
-    .sermon-passage-title{margin:0 0 clamp(20px,3.2vw,34px);text-align:center;line-height:1.5}
+    .sermon-passage-text{width:100%;max-width:720px;min-width:0;padding:clamp(14px,2.2vw,26px) clamp(14px,2.2vw,28px) clamp(12px,1.8vw,22px);font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang","AppleMyungjo",Georgia,serif;font-size:1.1rem;line-height:1.88;color:#26221c;word-break:keep-all;overflow-wrap:break-word}
+    .sermon-passage-columns.is-both .sermon-passage-text{max-width:620px;padding:clamp(12px,1.6vw,20px) clamp(12px,1.6vw,20px) clamp(10px,1.4vw,18px);background:rgba(255,253,247,.55);border:1px solid #e7dfcd;border-radius:10px}
+    .sermon-passage-title{margin:0 0 clamp(8px,1.4vw,16px);text-align:center;line-height:1.45}
     .sermon-passage-version{display:none;font-size:.86rem;font-weight:600;letter-spacing:.1em;color:#6c6150;margin-bottom:.45rem}
     .sermon-passage-columns.is-both .sermon-passage-version{display:block}
-    .sermon-passage-book{display:block;font-size:1.02rem;font-weight:500;letter-spacing:.14em;color:#5d5445;margin-bottom:.2rem}
+    .sermon-passage-book{display:block;font-size:1rem;font-weight:500;letter-spacing:.14em;color:#5d5445;margin-bottom:.12rem}
     .sermon-passage-ref{display:block;font-size:1.55rem;font-weight:500;letter-spacing:.04em;color:#332d24}
     .sermon-verse{display:grid;grid-template-columns:1.6em minmax(0,1fr);column-gap:.1em;margin:0 0 1.05em}
     .sermon-verse:last-child{margin-bottom:0}
@@ -57,23 +56,27 @@
     .verse-heading{display:flex;align-items:center;gap:5px}
     .verse-disclosure{display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;background:transparent;color:var(--green);font-size:1rem;line-height:1}
     .verse-disclosure:hover,.verse-disclosure:focus-visible{background:var(--soft)}
+    /* 화면 5는 성경책을 넓게 펴야 해서 이 화면에서만 바깥 여백을 줄이고 폭을 넓힌다. */
+    body.is-sermon main{width:min(1560px,calc(100% - 20px))}
     /* 화면 5 — 왼쪽은 참고(성경책), 오른쪽은 작업(한 번에 한 단계) */
     .sermon-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
     .sermon-left,.sermon-work{min-width:0}
     .sermon-work{display:flex;flex-direction:column;gap:12px}
     /* 성경책: 제본선(왼쪽 그늘) · 겹친 페이지 모서리(오른쪽·아래) · 책등 하이라이트 */
-    .sermon-book{position:relative;border:1px solid #dcd1b9;border-radius:5px 12px 12px 5px;background:linear-gradient(90deg,#e3d7bd 0,#efe7d5 10px,#f9f4e9 24px,#f9f4e9 100%);box-shadow:0 20px 34px -26px rgba(58,44,20,.55),inset 0 1px 0 #fff,3px 0 0 #ece3d1,6px 0 0 #f4eddd,9px 0 0 #e2d7c0,12px 0 0 #f1e9d7;padding:0 10px 10px 20px;margin:0 13px 6px 0}
-    .sermon-book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:17px;border-radius:5px 0 0 5px;background:linear-gradient(90deg,rgba(92,71,38,.34),rgba(92,71,38,.1) 42%,rgba(255,255,255,.7) 78%,rgba(200,185,156,.4));box-shadow:inset -1px 0 0 rgba(255,255,255,.6)}
+    .sermon-book{position:relative;border:1px solid #dcd1b9;border-radius:5px 12px 12px 5px;background:linear-gradient(90deg,#e3d7bd 0,#efe7d5 8px,#f9f4e9 18px,#f9f4e9 100%);box-shadow:0 20px 34px -26px rgba(58,44,20,.55),inset 0 1px 0 #fff,3px 0 0 #ece3d1,6px 0 0 #f4eddd,9px 0 0 #e2d7c0,12px 0 0 #f1e9d7;padding:0 6px 8px 14px;margin:0 12px 6px 0}
+    .sermon-book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:13px;border-radius:5px 0 0 5px;background:linear-gradient(90deg,rgba(92,71,38,.34),rgba(92,71,38,.1) 42%,rgba(255,255,255,.7) 78%,rgba(200,185,156,.4));box-shadow:inset -1px 0 0 rgba(255,255,255,.6)}
     .sermon-book::after{content:"";position:absolute;right:0;bottom:-4px;left:12px;height:5px;border-radius:0 0 3px 3px;background:repeating-linear-gradient(90deg,#e5dbc5 0 2px,#f8f2e4 2px 4px);box-shadow:0 1px 2px rgba(90,70,40,.18)}
     .sermon-book .sermon-passage{margin:0;border-radius:7px;position:relative;box-shadow:inset 14px 0 16px -14px rgba(96,74,42,.45),0 1px 3px rgba(90,70,40,.12)}
     .sermon-book .sermon-passage::before{content:"";position:absolute;top:12px;bottom:12px;left:7px;width:3px;border-radius:2px;background:repeating-linear-gradient(180deg,rgba(122,100,66,.3) 0 2px,rgba(255,255,255,.6) 2px 7px)}
-    .sermon-book .sermon-passage-text{padding:clamp(16px,2.4vw,30px) clamp(12px,1.9vw,26px)}
-    .sermon-book .sermon-passage-head .sermon-tabs{flex-basis:100%;order:3;margin-top:4px}
-    .sermon-book .sermon-passage-head .sermon-passage-toggle{order:2}
+    .sermon-book .sermon-passage-text{padding:clamp(10px,1.5vw,18px) clamp(16px,1.5vw,22px)}
+    .sermon-book .sermon-passage-columns.is-both .sermon-passage-text{padding:clamp(10px,1.4vw,16px) clamp(12px,1.4vw,18px)}
+    .sermon-passage.is-summary .sermon-tabs{display:none}
+    .sermon-passage.is-summary .sermon-passage-toggle{display:none}
     .sermon-leaf{min-width:0}
-    .sermon-reference-tabs{display:flex;gap:4px;flex-wrap:wrap;padding:9px 0 7px}
-    .sermon-reference-tab{padding:5px 13px;border:1px solid #d8ceb7;border-radius:8px 8px 0 0;background:#eee6d4;color:#5d5445;font-weight:700;font-size:.92rem;line-height:1.4}
-    .sermon-reference-tab.is-on{background:#fbf7ee;color:var(--green);box-shadow:inset 0 -2px 0 var(--green)}
+    .sermon-reference-tabs{display:flex;flex-wrap:wrap;border:1px solid #d8ceb7;border-radius:8px;overflow:hidden;background:#eee6d4}
+    .sermon-reference-tab{padding:4px 11px;border:0;border-radius:0;background:transparent;color:#5d5445;font-weight:700;font-size:.88rem;line-height:1.4}
+    .sermon-reference-tab+.sermon-reference-tab{border-left:1px solid #d8ceb7}
+    .sermon-reference-tab.is-on{background:#fbf7ee;color:var(--green);box-shadow:inset 0 0 0 1px #c9bda2}
     .sermon-reference-tab[hidden]{display:none}
     .sermon-focus-badge{margin:0 0 8px;border:1px solid #d8ceb8;border-left:3px solid var(--green);border-radius:6px;background:rgba(255,253,247,.9);padding:7px 10px 8px;font-size:.88rem}
     .sermon-focus-badge p{margin:.15rem 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45}
@@ -88,20 +91,20 @@
     .sermon-step-panel{min-width:0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:clamp(13px,2.2vw,20px)}
     .sermon-step-panel>h3{margin:0 0 .5rem}
     .sermon-step-panel .field textarea{min-height:92px}
-    .sermon-stepbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border:1px solid var(--line);border-radius:10px;background:#f1f3ee;padding:6px}
+    .sermon-stepbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;border:1px solid var(--line);border-radius:10px;background:#f1f3ee;padding:6px}
     .sermon-stepbar button{display:grid;gap:1px;padding:7px 6px;border-radius:7px;background:transparent;color:var(--green);font-weight:700;font-size:.92rem;line-height:1.3;white-space:nowrap}
     .sermon-stepbar button .n{font-size:.78rem;letter-spacing:.04em;color:var(--muted);font-weight:700}
     .sermon-stepbar button.is-on{background:var(--green);color:#fff}
     .sermon-stepbar button.is-on .n{color:rgba(255,255,255,.85)}
     .sermon-stepbar button:hover,.sermon-stepbar button:focus-visible{background:var(--soft);color:var(--ink)}
     .sermon-stepbar button.is-on:hover,.sermon-stepbar button.is-on:focus-visible{background:var(--green);color:#fff}
-    .sermon-step-status{margin:0;min-height:1.2em}
     .sermon-question-deck{border:1px solid var(--line);border-radius:10px;padding:11px 13px 13px;margin:10px 0 0;background:#fbfdfa}
-    .sermon-question-nav{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:0 0 9px}
-    .sermon-question-nav button{padding:6px 12px;font-size:.9rem;white-space:nowrap}
+    .sermon-question-nav{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:0 0 9px}
+    .sermon-question-nav button{padding:4px 10px;font-size:.95rem;line-height:1.2;white-space:nowrap}
     .sermon-question-nav button:disabled{opacity:.4;cursor:default}
-    .sermon-question-counter{margin:0;font-weight:700;color:var(--green);font-size:.95rem;text-align:center}
-    .sermon-question-indicator{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+    .sermon-question-arrow{flex:0 0 auto;min-width:36px;font-weight:700}
+    .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+    .sermon-question-indicator{display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:center;flex:1 1 auto;min-width:0;margin:0}
     .sermon-question-dot{width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--muted);font-weight:700;font-size:.84rem;line-height:1}
     .sermon-question-dot.is-written{border-color:var(--green);color:var(--green);background:#f2f7f3}
     .sermon-question-dot.is-on{background:var(--green);border-color:var(--green);color:#fff}
@@ -116,9 +119,12 @@
     .sermon-critique{margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px}
     .sermon-critique>h4{margin:0 0 6px;font-family:inherit;font-size:1rem}
     @media(min-width:761px){
-      .sermon-layout{grid-template-columns:minmax(300px,.82fr) minmax(0,1.18fr);gap:26px}
+      .sermon-layout{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:22px}
       .sermon-left{position:sticky;top:12px;align-self:start}
-      .sermon-leaf{max-height:calc(100vh - 190px);overflow-y:auto;overflow-x:hidden;padding-right:6px;scrollbar-width:thin}
+      .sermon-leaf{max-height:calc(100vh - 135px);overflow-y:auto;overflow-x:hidden;padding-right:6px;scrollbar-width:thin}
+      /* PC에서는 접기 버튼을 두지 않는다. 폰에서 접어 둔 채로 넓히면 그대로 펼쳐 보인다. */
+      .sermon-passage-toggle{display:none}
+      .sermon-book .sermon-passage.is-collapsed .sermon-passage-body{display:block}
     }
     @media(max-width:760px){
       .sticky-shell{max-height:33vh;margin:0 0 14px}
@@ -130,9 +136,10 @@
       .sermon-passage-columns.is-both .sermon-passage-text{padding:clamp(16px,4vw,24px) clamp(10px,3vw,18px) 20px}
       .sermon-passage-ref{font-size:1.42rem}
       .sermon-passage-head{gap:8px}
-      .sermon-tabs{flex-basis:100%;order:3}
-      .sermon-passage-toggle{order:2;min-height:44px}
-      .sermon-tab{min-height:44px}
+      .sermon-tabs{flex-basis:auto;order:0;gap:4px;padding-left:6px}
+      .sermon-tab{font-size:.82rem;padding:3px 8px}
+      .sermon-reference-tab{font-size:.82rem;padding:3px 9px}
+      .sermon-passage-toggle{order:0;min-height:38px}
       .verse-title label{min-height:44px;gap:4px}
       .verse-check{width:44px;height:44px}
       .verse-heading{gap:10px}
@@ -145,13 +152,11 @@
       .sermon-leaf{max-height:none;overflow:visible;padding-right:0}
       .sermon-book{padding:0 6px 8px 14px;margin:0 7px 6px 0}
       .sermon-book::before{width:13px}
-      .sermon-stepbar{grid-template-columns:repeat(2,minmax(0,1fr))}
       .sermon-stepbar button{min-height:44px;font-size:.9rem}
-      .sermon-question-nav{flex-wrap:wrap;gap:8px}
-      .sermon-question-nav button{min-height:44px;flex:1 1 0}
-      .sermon-question-counter{order:-1;flex-basis:100%}
-      .sermon-question-dot{width:38px;height:38px}
-      .sermon-question-dot.is-memo{width:auto;min-width:52px}
+      .sermon-question-nav{flex-wrap:nowrap;gap:6px}
+      .sermon-question-arrow{min-height:44px;min-width:44px;padding:4px 8px;font-size:1.1rem}
+      .sermon-question-dot{width:34px;height:34px;font-size:.8rem}
+      .sermon-question-dot.is-memo{width:auto;min-width:46px;padding:0 8px}
       .sermon-step-nav button{flex:1 1 0;min-width:0;min-height:46px}
       .sermon-reference-tab{min-height:42px}
     }
@@ -284,25 +289,21 @@
       <div class="sermon-layout">
         <aside class="sermon-left" id="sermon-left" aria-label="왼쪽 참고 영역">
           <div class="sermon-book">
-            <div id="sermon-reference-tabs" class="sermon-reference-tabs" role="tablist" aria-label="왼쪽 참고 영역 고르기"></div>
-            <div id="sermon-focus-badge" class="sermon-focus-badge hidden" aria-label="2단계 중심 생각 요약"></div>
             <div class="sermon-leaf" id="sermon-leaf">
-              <div id="sermon-sticky-shell" class="sermon-passage"><div class="sermon-passage-head"><h3>살펴볼 대목</h3><div id="sermon-translation-tabs" class="sermon-tabs" role="tablist" aria-label="번역본 고르기"></div><button id="sermon-sticky-toggle" class="sermon-passage-toggle secondary" type="button" aria-controls="sermon-sticky-texts" aria-expanded="true" title="본문 접기">본문 접기</button></div><section id="sermon-sticky-texts" class="sermon-passage-body"><div id="sermon-sticky-columns" class="sermon-passage-columns"></div></section></div>
-              <div id="sermon-prior-summary" class="sermon-prior hidden" aria-label="앞 단계 요약"></div>
+              <div id="sermon-sticky-shell" class="sermon-passage"><div class="sermon-passage-head"><div id="sermon-reference-tabs" class="sermon-reference-tabs" role="tablist" aria-label="왼쪽 참고 영역 고르기"></div><div id="sermon-translation-tabs" class="sermon-tabs" role="tablist" aria-label="번역본 고르기"></div><button id="sermon-sticky-toggle" class="sermon-passage-toggle secondary" type="button" aria-controls="sermon-sticky-texts" aria-expanded="true" title="본문 접기">본문 접기</button></div><div id="sermon-focus-badge" class="sermon-focus-badge hidden" aria-label="2단계 중심 생각 요약"></div><section id="sermon-sticky-texts" class="sermon-passage-body"><div id="sermon-sticky-columns" class="sermon-passage-columns"></div></section><div id="sermon-prior-summary" class="sermon-prior hidden" aria-label="앞 단계 요약"></div></div>
             </div>
           </div>
         </aside>
 
         <div class="sermon-work" id="sermon-work">
           <nav id="sermon-stepbar" class="sermon-stepbar" aria-label="설교 설계 네 단계"></nav>
-          <p id="sermon-step-status" class="sermon-step-status muted" aria-live="polite"></p>
 
           <section class="sermon-step-panel" id="sermon-panel-1" data-sermon-step="1">
             <h3 id="sermon-step1-heading">1단계 · 본문 질문과 묵상</h3>
             <p class="muted">본문을 여러 번 읽으며 여섯 질문을 붙드세요. 답은 한두 줄이면 됩니다. 답이 나오지 않는 질문은 그 자리가 아직 열리지 않은 것입니다.</p>
             <div class="sermon-question-deck">
-              <div class="sermon-question-nav"><button id="sermon-question-prev" class="secondary" type="button">← 이전 질문</button><p id="sermon-question-counter" class="sermon-question-counter" aria-live="polite">질문 1 / 6</p><button id="sermon-question-next" class="secondary" type="button">다음 질문 →</button></div>
-              <div id="sermon-question-indicator" class="sermon-question-indicator" role="tablist" aria-label="본문 질문 고르기"></div>
+              <div class="sermon-question-nav"><button id="sermon-question-prev" class="sermon-question-arrow secondary" type="button" aria-label="이전 질문" title="이전 질문">←</button><div id="sermon-question-indicator" class="sermon-question-indicator" role="tablist" aria-label="본문 질문 고르기"></div><button id="sermon-question-next" class="sermon-question-arrow secondary" type="button" aria-label="다음 질문" title="다음 질문">→</button></div>
+              <p id="sermon-question-counter" class="visually-hidden" aria-live="polite">질문 1 / 6</p>
               <div id="sermon-questions"></div>
               <div id="sermon-memo-panel" class="field sermon-memo-panel hidden"><label for="sermon-memo">묵상·기도 중 떠오른 메모</label><p class="muted">읽고 기도하는 동안 떠오른 것을 그대로 적으세요. 나중에 정리해도 됩니다.</p><textarea data-auto-grow id="sermon-memo"></textarea></div>
             </div>
@@ -3026,10 +3027,11 @@ const elements = {
   sermonForm: byId("sermon-form"), sermonFormGuide: byId("sermon-form-guide"), sermonStages: byId("sermon-stages"),
   addSermonMove: byId("sermon-add-move"),
   sermonSticky: byId("sermon-sticky-columns"), sermonStickyShell: byId("sermon-sticky-shell"),
+  sermonStickyTexts: byId("sermon-sticky-texts"),
   sermonStickyToggle: byId("sermon-sticky-toggle"), sermonTabs: byId("sermon-translation-tabs"),
   sermonReferenceTabs: byId("sermon-reference-tabs"), sermonFocusBadge: byId("sermon-focus-badge"),
   sermonPriorSummary: byId("sermon-prior-summary"),
-  sermonWork: byId("sermon-work"), sermonStepBar: byId("sermon-stepbar"), sermonStepStatus: byId("sermon-step-status"),
+  sermonWork: byId("sermon-work"), sermonStepBar: byId("sermon-stepbar"),
   sermonPrevStep: byId("sermon-prev-step"), sermonNextStep: byId("sermon-next-step"),
   sermonQuestionCounter: byId("sermon-question-counter"), sermonQuestionIndicator: byId("sermon-question-indicator"),
   sermonQuestionPrev: byId("sermon-question-prev"), sermonQuestionNext: byId("sermon-question-next"),
@@ -3128,10 +3130,6 @@ function handleSermonStickyToggle() {
 // 왼쪽은 참고(성경 본문 · 앞 단계 요약), 오른쪽은 작업(네 단계 중 하나 · 1단계는 질문 하나).
 // 어느 단계·질문을 보고 있는지는 화면 상태이므로 저장하지 않는다.
 
-function currentSermonStepTitle() {
-  return SERMON_STEPS.find((step) => step.number === sermonStep)?.title ?? SERMON_STEPS[0].title;
-}
-
 // 1단계의 카드 차례: 질문 1~6 다음에 메모. 질문 여섯을 한 화면에 늘어놓지 않는다.
 function sermonQuestionSlots() {
   return [
@@ -3158,7 +3156,6 @@ function renderSermonStepBar() {
     button.addEventListener("click", () => handleSermonStepSelect(step.number));
     elements.sermonStepBar.appendChild(button);
   }
-  elements.sermonStepStatus.textContent = currentSermonStepTitle();
 }
 
 // 한 번에 한 단계만 펼친다. 지워지지 않고 자리만 감춰진다 — 적은 것은 state에 그대로 있다.
@@ -3286,7 +3283,9 @@ function renderSermonLeftColumn() {
   renderSermonFocusBadge();
   const showSummary = sermonReferenceMode === SERMON_REFERENCE_SUMMARY && sermonStep > 1;
   if (showSummary) renderSermonPriorSummary();
-  elements.sermonStickyShell.classList.toggle("hidden", showSummary);
+  // 탭줄(성경 본문 / 앞 단계 요약)은 늘 남기고, 그 아래 내용만 바꿔 끼운다. 탭줄까지 감추면 돌아올 길이 없다.
+  elements.sermonStickyShell.classList.toggle("is-summary", showSummary);
+  elements.sermonStickyTexts.classList.toggle("hidden", showSummary);
   elements.sermonPriorSummary.classList.toggle("hidden", !showSummary);
   elements.sermonFocusBadge.classList.toggle("hidden", showSummary || !hasSermonFocusSummary());
 }
@@ -5034,6 +5033,8 @@ function openSermon() {
   renderSermonFields();
   renderSermonStickyTexts();
   elements.screen5.classList.remove("hidden");
+  // 성경책을 넓게 펴려고 이 화면에서만 바깥 틀을 넓힌다.
+  document.body.classList.add("is-sermon");
   fitAutoGrowTextareas(document);
   elements.sermonMessage.textContent = "설교 설계 영역을 열었습니다. 1단계 본문 질문부터 시작하세요.";
   // 화면이 실제로 펼쳐진 뒤에 한 번 더 잰다. 그 전에는 칸의 줄이 서지 않는다.
@@ -5199,6 +5200,7 @@ function hideScreensOneToFive() {
   for (const screen of [elements.screen1, elements.screen2, elements.screen3, elements.screen4, elements.screen5]) {
     screen.classList.add("hidden");
   }
+  document.body.classList.remove("is-sermon");
 }
 
 function resetNavHighlight() {

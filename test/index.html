@@ -39,16 +39,20 @@
     .sermon-tab{padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font-weight:700;font-size:.88rem;line-height:1.3}
     .sermon-tab.is-on{background:var(--green);border-color:var(--green);color:#fff}
     .sermon-passage-toggle{margin-left:auto;padding:5px 12px;font-weight:700;font-size:.9rem}
+    .sermon-font-controls{margin-left:auto;display:flex;align-items:center;gap:4px}
+    .sermon-font-btn{min-width:34px;padding:3px 9px;border:1px solid #cdbfa2;border-radius:999px;background:rgba(255,253,247,.86);color:#4b4030;font-weight:700;font-size:.84rem;line-height:1.4;cursor:pointer}
+    .sermon-font-btn:not(:disabled):hover,.sermon-font-btn:focus-visible{background:#fff;border-color:var(--green);color:var(--green)}
+    .sermon-font-btn:disabled{opacity:.38;cursor:default}
     .sermon-passage-body{margin-top:2px;padding:clamp(4px,1vw,10px) 0 clamp(6px,1.2vw,12px)}
     .sermon-passage-columns{display:grid;gap:26px;justify-items:center}
     .sermon-passage-columns.is-both{grid-template-columns:1fr 1fr;align-items:start}
-    .sermon-passage-text{width:100%;max-width:720px;min-width:0;padding:clamp(14px,2.2vw,26px) clamp(14px,2.2vw,28px) clamp(12px,1.8vw,22px);font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang","AppleMyungjo",Georgia,serif;font-size:1.1rem;line-height:1.88;color:#2b251e;word-break:keep-all;overflow-wrap:break-word;text-shadow:0 .4px 0 rgba(72,58,40,.14)}
+    .sermon-passage-text{width:100%;max-width:720px;min-width:0;padding:clamp(14px,2.2vw,26px) clamp(14px,2.2vw,28px) clamp(12px,1.8vw,22px);font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang","AppleMyungjo",Georgia,serif;font-size:var(--sermon-bible-size,1.1rem);line-height:1.88;color:#2b251e;word-break:keep-all;overflow-wrap:break-word;text-shadow:0 .4px 0 rgba(72,58,40,.14)}
     .sermon-passage-columns.is-both .sermon-passage-text{max-width:620px;padding:clamp(12px,1.6vw,20px) clamp(12px,1.6vw,20px) clamp(10px,1.4vw,18px);background:rgba(255,252,243,.5);border:1px solid #ded0b4;border-radius:10px;box-shadow:inset 0 0 24px rgba(137,110,64,.07)}
     .sermon-passage-title{margin:0 0 clamp(8px,1.4vw,16px);text-align:center;line-height:1.45;text-shadow:0 .4px 0 rgba(72,58,40,.12)}
-    .sermon-passage-version{display:none;font-size:.86rem;font-weight:600;letter-spacing:.1em;color:#6a5c48;margin-bottom:.45rem}
+    .sermon-passage-version{display:none;font-size:.78em;font-weight:600;letter-spacing:.1em;color:#6a5c48;margin-bottom:.45rem}
     .sermon-passage-columns.is-both .sermon-passage-version{display:block}
-    .sermon-passage-book{display:block;font-size:1rem;font-weight:500;letter-spacing:.14em;color:#5c503e;margin-bottom:.12rem}
-    .sermon-passage-ref{display:block;font-size:1.55rem;font-weight:500;letter-spacing:.04em;color:#2c261d}
+    .sermon-passage-book{display:block;font-size:.91em;font-weight:500;letter-spacing:.14em;color:#5c503e;margin-bottom:.12rem}
+    .sermon-passage-ref{display:block;font-size:1.41em;font-weight:500;letter-spacing:.04em;color:#2c261d}
     .sermon-verse{display:grid;grid-template-columns:1.6em minmax(0,1fr);column-gap:.1em;margin:0 0 1.05em}
     .sermon-verse:last-child{margin-bottom:0}
     .sermon-verse-num{font-size:.72em;line-height:1.2;font-weight:500;color:#83704f;text-align:right;padding:.2em .34em 0 0;font-variant-numeric:tabular-nums}
@@ -76,6 +80,7 @@
     .sermon-book .sermon-passage-text{padding:clamp(10px,1.5vw,18px) clamp(16px,1.5vw,22px)}
     .sermon-book .sermon-passage-columns.is-both .sermon-passage-text{padding:clamp(10px,1.4vw,16px) clamp(12px,1.4vw,18px)}
     .sermon-passage.is-summary .sermon-tabs{display:none}
+    .sermon-passage.is-summary .sermon-font-controls{display:none}
     .sermon-passage.is-summary .sermon-passage-toggle{display:none}
     .sermon-leaf{min-width:0}
     .sermon-reference-tabs{display:flex;flex-wrap:wrap;border:1px solid #d8ceb7;border-radius:8px;overflow:hidden;background:#eee6d4}
@@ -143,14 +148,15 @@
       .sticky-shell .sticky-texts{height:auto;min-height:0;max-height:33vh;overflow:auto}
       .sermon-passage{padding:10px 10px 12px}
       .sermon-passage-columns.is-both{grid-template-columns:1fr}
-      .sermon-passage-text{font-size:1.08rem;padding:clamp(18px,5vw,28px) clamp(8px,3.4vw,20px) 22px}
+      .sermon-passage-text{padding:clamp(18px,5vw,28px) clamp(8px,3.4vw,20px) 22px}
       .sermon-passage-columns.is-both .sermon-passage-text{padding:clamp(16px,4vw,24px) clamp(10px,3vw,18px) 20px}
-      .sermon-passage-ref{font-size:1.42rem}
+      .sermon-passage-ref{font-size:1.29em}
       .sermon-passage-head{gap:8px}
       .sermon-tabs{flex-basis:auto;order:0;gap:4px;padding-left:6px}
       .sermon-tab{font-size:.82rem;padding:3px 8px}
       .sermon-reference-tab{font-size:.82rem;padding:3px 9px}
       .sermon-passage-toggle{order:0;min-height:38px}
+      .sermon-font-btn{min-width:40px;min-height:38px;padding:3px 10px;font-size:.86rem}
       .verse-title label{min-height:44px;gap:4px}
       .verse-check{width:44px;height:44px}
       .verse-heading{gap:10px}
@@ -302,7 +308,7 @@
         <aside class="sermon-left" id="sermon-left" aria-label="왼쪽 참고 영역">
           <div class="sermon-book">
             <div class="sermon-leaf" id="sermon-leaf">
-              <div id="sermon-sticky-shell" class="sermon-passage"><div class="sermon-passage-head"><div id="sermon-reference-tabs" class="sermon-reference-tabs" role="tablist" aria-label="왼쪽 참고 영역 고르기"></div><div id="sermon-translation-tabs" class="sermon-tabs" role="tablist" aria-label="번역본 고르기"></div><button id="sermon-sticky-toggle" class="sermon-passage-toggle secondary" type="button" aria-controls="sermon-sticky-texts" aria-expanded="true" title="본문 접기">본문 접기</button></div><div id="sermon-focus-badge" class="sermon-focus-badge hidden" aria-label="2단계 중심 생각 요약"></div><section id="sermon-sticky-texts" class="sermon-passage-body"><div id="sermon-sticky-columns" class="sermon-passage-columns"></div></section><div id="sermon-prior-summary" class="sermon-prior hidden" aria-label="앞 단계 요약"></div></div>
+              <div id="sermon-sticky-shell" class="sermon-passage"><div class="sermon-passage-head"><div id="sermon-reference-tabs" class="sermon-reference-tabs" role="tablist" aria-label="왼쪽 참고 영역 고르기"></div><div id="sermon-translation-tabs" class="sermon-tabs" role="tablist" aria-label="번역본 고르기"></div><button id="sermon-sticky-toggle" class="sermon-passage-toggle secondary" type="button" aria-controls="sermon-sticky-texts" aria-expanded="true" title="본문 접기">본문 접기</button><div id="sermon-font-controls" class="sermon-font-controls" role="group" aria-label="성경 글씨 크기"><button id="sermon-font-decrease" class="sermon-font-btn" type="button" aria-label="성경 글씨 작게" title="성경 글씨 작게">가-</button><button id="sermon-font-increase" class="sermon-font-btn" type="button" aria-label="성경 글씨 크게" title="성경 글씨 크게">가+</button></div></div><div id="sermon-focus-badge" class="sermon-focus-badge hidden" aria-label="2단계 중심 생각 요약"></div><section id="sermon-sticky-texts" class="sermon-passage-body"><div id="sermon-sticky-columns" class="sermon-passage-columns"></div></section><div id="sermon-prior-summary" class="sermon-prior hidden" aria-label="앞 단계 요약"></div></div>
             </div>
           </div>
         </aside>
@@ -3018,6 +3024,37 @@ function clampSermonSplitPctForWidth(pct, layoutWidth = 0, handleWidth = SERMON_
   return Math.round(next * 10) / 10;
 }
 
+// 화면 5 성경책 글씨 크기 조절.
+// 글씨 크기는 사용자 데이터가 아니라 화면 설정이므로 스키마 3 저장 데이터와 분리해
+// localStorage의 별도 키에 둔다. 값은 px이고, 화면에서는 --sermon-bible-size로 반영한다.
+
+const SERMON_BIBLE_FONT_KEY = "bonmundari.s5BibleFontSize";
+const SERMON_BIBLE_FONT_MIN = 14;
+const SERMON_BIBLE_FONT_MAX = 24;
+const SERMON_BIBLE_FONT_STEP = 1.5;
+const SERMON_BIBLE_FONT_DEFAULT = 17.6;
+
+// 범위(14~24px) 안으로 자르고 소수 첫째 자리까지 둔다. 숫자가 아니면 기본값 17.6px.
+function clampSermonBibleFontSize(value) {
+  const number = typeof value === "number" ? value : Number.parseFloat(String(value ?? "").replace(/px$/iu, "").trim());
+  if (!Number.isFinite(number)) return SERMON_BIBLE_FONT_DEFAULT;
+  return Math.round(Math.min(SERMON_BIBLE_FONT_MAX, Math.max(SERMON_BIBLE_FONT_MIN, number)) * 10) / 10;
+}
+
+function parseSermonBibleFontSize(raw) {
+  if (raw === null || raw === undefined || String(raw).trim() === "") return SERMON_BIBLE_FONT_DEFAULT;
+  return clampSermonBibleFontSize(raw);
+}
+
+// direction이 양수면 크게, 음수면 작게. 한 번에 1.5px 옮기고 양끝에서 멈춘다.
+function stepSermonBibleFontSize(current, direction) {
+  const base = clampSermonBibleFontSize(current);
+  const amount = Number(direction);
+  if (!Number.isFinite(amount) || amount === 0) return base;
+  return clampSermonBibleFontSize(base + Math.sign(amount) * SERMON_BIBLE_FONT_STEP);
+}
+
+
 
 
 
@@ -3084,6 +3121,7 @@ const elements = {
   sermonSticky: byId("sermon-sticky-columns"), sermonStickyShell: byId("sermon-sticky-shell"),
   sermonStickyTexts: byId("sermon-sticky-texts"),
   sermonStickyToggle: byId("sermon-sticky-toggle"), sermonTabs: byId("sermon-translation-tabs"),
+  sermonFontDecrease: byId("sermon-font-decrease"), sermonFontIncrease: byId("sermon-font-increase"),
   sermonReferenceTabs: byId("sermon-reference-tabs"), sermonFocusBadge: byId("sermon-focus-badge"),
   sermonPriorSummary: byId("sermon-prior-summary"),
   sermonWork: byId("sermon-work"), sermonStepBar: byId("sermon-stepbar"),
@@ -3148,6 +3186,57 @@ function storeSermonSplitPct(pct) {
 let sermonSplitPreferred = loadSermonSplitPct();
 let sermonSplitEffective = sermonSplitPreferred;
 let sermonSplitDrag = null;
+
+// 화면 5 성경책 글씨 크기. 화면 설정이므로 스키마 3 저장 데이터가 아니라
+// localStorage의 별도 키에 둔다. 값은 px이고 --sermon-bible-size로 본문·머리말에 반영한다.
+function loadSermonBibleFontSize() {
+  try {
+    const storage = globalThis.localStorage;
+    if (!storage || typeof storage.getItem !== "function") return SERMON_BIBLE_FONT_DEFAULT;
+    return parseSermonBibleFontSize(storage.getItem(SERMON_BIBLE_FONT_KEY));
+  } catch {
+    return SERMON_BIBLE_FONT_DEFAULT;
+  }
+}
+
+function storeSermonBibleFontSize(size) {
+  try {
+    const storage = globalThis.localStorage;
+    if (storage && typeof storage.setItem === "function") storage.setItem(SERMON_BIBLE_FONT_KEY, String(size));
+  } catch {
+    // 저장소를 막아 둔 브라우저에서도 이번 화면에서는 그대로 동작한다.
+  }
+}
+
+let sermonBibleFontSize = loadSermonBibleFontSize();
+
+function renderSermonBibleFontSize() {
+  const shell = elements.sermonStickyShell;
+  if (shell?.style) {
+    const value = `${sermonBibleFontSize}px`;
+    if (typeof shell.style.setProperty === "function") shell.style.setProperty("--sermon-bible-size", value);
+    else shell.style["--sermon-bible-size"] = value;
+  }
+  const atMin = sermonBibleFontSize <= SERMON_BIBLE_FONT_MIN;
+  const atMax = sermonBibleFontSize >= SERMON_BIBLE_FONT_MAX;
+  for (const [button, disabled, label] of [
+    [elements.sermonFontDecrease, atMin, "성경 글씨 작게"],
+    [elements.sermonFontIncrease, atMax, "성경 글씨 크게"],
+  ]) {
+    if (!button) continue;
+    button.disabled = disabled;
+    button.setAttribute("aria-disabled", String(disabled));
+    button.title = `${label} (${sermonBibleFontSize}px)`;
+  }
+}
+
+function handleSermonBibleFontStep(direction) {
+  const next = stepSermonBibleFontSize(sermonBibleFontSize, direction);
+  if (next === sermonBibleFontSize) return;
+  sermonBibleFontSize = next;
+  storeSermonBibleFontSize(sermonBibleFontSize);
+  renderSermonBibleFontSize();
+}
 
 // 화면 5의 오른쪽 작업 영역과 1단계 질문은 한 번에 하나만 펼친다. 어느 단계·질문을 보고 있었는지도
 // 화면 상태이지 사용자 데이터가 아니므로 저장하지 않는다.
@@ -5557,6 +5646,8 @@ elements.sermonForm.addEventListener("change", handleSermonFormChange);
 elements.addSermonMove.addEventListener("click", handleAddSermonMove);
 elements.copySermonPrompt.addEventListener("click", copySermonPrompt);
 elements.sermonStickyToggle.addEventListener("click", handleSermonStickyToggle);
+elements.sermonFontDecrease.addEventListener("click", () => handleSermonBibleFontStep(-1));
+elements.sermonFontIncrease.addEventListener("click", () => handleSermonBibleFontStep(1));
 elements.sermonPrevStep.addEventListener("click", () => handleSermonStepSelect(sermonStep - 1));
 elements.sermonNextStep.addEventListener("click", () => handleSermonStepSelect(sermonStep + 1));
 elements.sermonQuestionPrev.addEventListener("click", () => handleSermonQuestionSelect(sermonQuestionIndex - 1));
@@ -5587,6 +5678,7 @@ globalThis.__bonmundariReady = true;
 setupStickyReferenceObserver();
 setupAutoGrowFields();
 setupSermonSplitter();
+renderSermonBibleFontSize();
 renderPassagePicker();
 renderFrameFields();
 try {

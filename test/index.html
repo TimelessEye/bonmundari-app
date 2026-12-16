@@ -16,6 +16,9 @@
     .sermon-example{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
     .sermon-example select{max-width:220px}
     .sermon-role{color:var(--green);font-weight:700;margin:0 0 6px}
+    .sermon-stage-example{margin:0 0 8px;color:var(--muted);font-size:.92rem;line-height:1.5}
+    .guide .sermon-form-when{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+    .guide .sermon-stage-example{margin:4px 0 0}
     .sermon-stage-remove:hover,.sermon-stage-remove:focus-visible{background:var(--soft);color:var(--ink)}
     .conclusion-paragraph{border:1px solid var(--line);background:#f5f7f2;border-radius:10px;padding:14px;margin:12px 0}
     .conclusion-paragraph p{margin:.45rem 0}
@@ -336,6 +339,8 @@
 
           <section class="sermon-step-panel hidden" id="sermon-panel-3" data-sermon-step="3">
             <div class="field"><label for="sermon-form">설교 형태</label><select id="sermon-form"></select></div>
+            <div class="toolbar"><button id="copy-sermon-form-prompt" type="button" class="secondary hidden">내 1·2단계 내용으로 형태 추천받기</button><span id="sermon-form-prompt-status" class="status" aria-live="polite"></span></div>
+            <p id="sermon-form-prompt-empty" class="muted">1단계 묵상이나 2단계 한 문장·한 가지·변화를 적으면 여기서 형태 추천 질문을 복사해 다른 AI에 물어볼 수 있습니다.</p>
             <div id="sermon-form-guide" class="guide"></div>
             <div id="sermon-stages"></div>
             <div class="toolbar"><button id="sermon-add-move" class="secondary" type="button">+ 걸음 추가</button></div>
@@ -2363,12 +2368,17 @@ const SERMON_MEMO_LABEL = "묵상·기도 중 떠오른 메모";
 const SERMON_MEMO_HINT = "읽고 기도하는 동안 떠오른 것을 그대로 적으세요. 나중에 정리해도 됩니다.";
 
 // 롱 5장의 다섯 형태. 단계 이름과 안내는 각 저자의 단계를 한국어로 옮긴 것이다.
+// `when`은 설교학 용어를 모르는 사람도 고를 수 있게 붙인 쉬운 안내이고,
+// `example`은 특정 본문의 답이 아니라 이 칸에 어떤 종류의 내용을 적는지 보여 주는 일반 예시다.
 const SERMON_FORMS = [
   {
     id: "moves",
     name: "움직임(Moves) 설교",
     source: "버트릭·롱",
     fixed: false,
+    when: "이야기처럼 사건이 차례로 흐르거나 논증이 이어지는 본문을 따라가며, 회중을 한 걸음씩 다음 자리로 옮기고 싶을 때 좋습니다. 걸음마다 회중이 다른 자리에 서게 해야 하는 변화에 맞습니다.",
+    example:
+      "회중이 늘 하는 말을 꺼낸다 → 본문이 그 말을 어떻게 바꾸는지 보여 준다 → 이번 주에 살아낼 한 가지를 남긴다, 처럼 걸음을 나눕니다.",
     description:
       "본문이 요구하는 만큼 걸음을 나눕니다. 걸음마다 한 가지 일을 하고, 그 일이 끝나면 회중이 다음 자리로 옮겨 갑니다. 걸음 하나는 대개 4분을 넘기지 않으므로 20분 설교면 대여섯 걸음을 넘지 않습니다.",
     stages: [],
@@ -2378,12 +2388,13 @@ const SERMON_FORMS = [
     name: "목적지형 3대지 설교",
     source: "전통적 개요",
     fixed: true,
+    when: "본문의 논점이 하나의 결론을 향해 차례로 쌓이는 논증 본문에 좋습니다. 설교의 큰 요점 셋(대지)이 서로를 받쳐 주면서 회중을 그 결론까지 데려갑니다.",
     description:
       "전통적인 개요입니다. 대지 셋이 하나의 목적지를 향해 차례로 움직여야 하고, 앞 대지가 뒤 대지를 받쳐 주어야 합니다. 서로를 받쳐 주지 않으면 설교 셋을 붙여 놓은 것이 됩니다.",
     stages: [
-      { title: "대지 1", hint: "회중을 문제 앞에 세우고 목적지를 향해 첫걸음을 뗍니다." },
-      { title: "대지 2", hint: "첫 대지를 받쳐 주면서 목적지에 더 가까이 데려갑니다." },
-      { title: "대지 3", hint: "중심 생각이 서는 자리입니다. 여기서 '변화'가 일어납니다." },
+      { title: "대지 1", hint: "회중을 문제 앞에 세우고 목적지를 향해 첫걸음을 뗍니다.", example: "회중이 늘 붙들고 사는 생각 하나를 꺼내 '오늘의 문제'로 세웁니다." },
+      { title: "대지 2", hint: "첫 대지를 받쳐 주면서 목적지에 더 가까이 데려갑니다.", example: "첫 대지의 문제를 본문의 다른 대목으로 이어서 풀어 봅니다." },
+      { title: "대지 3", hint: "중심 생각이 서는 자리입니다. 여기서 '변화'가 일어납니다.", example: "본문이 마지막에 서는 자리에서 회중이 받을 변화를 보여 줍니다." },
     ],
   },
   {
@@ -2391,12 +2402,13 @@ const SERMON_FORMS = [
     name: "귀납적 전개",
     source: "크래독",
     fixed: true,
+    when: "회중이 결론을 먼저 듣지 않고, 질문에서 출발해 본문의 단서를 따라가며 마지막에 스스로 결론을 붙들게 하고 싶을 때 좋습니다. 아는 답을 확인하는 데 그치지 않고 그 답을 자기 것으로 세우는 변화에 맞습니다.",
     description:
       "회중이 설교자가 본문에서 겪은 발견을 함께 겪게 합니다. 처음에 결론을 말하지 않고, 구체적인 질문과 경험에서 출발해 단서를 모아, 마지막에 회중이 중심 진리를 스스로 붙들게 합니다.",
     stages: [
-      { title: "출발", hint: "회중의 구체적인 질문·경험에서 시작합니다. 아직 결론을 말하지 않습니다." },
-      { title: "본문 탐색", hint: "단서를 하나씩 모읍니다. '그런데', '물론 … 그러나' 같은 말로 다음으로 넘깁니다." },
-      { title: "발견", hint: "회중이 스스로 중심 진리를 붙들게 합니다. 여기서 처음으로 한 문장이 섭니다." },
+      { title: "출발", hint: "회중의 구체적인 질문·경험에서 시작합니다. 아직 결론을 말하지 않습니다.", example: "'왜 착하게 살수록 손해를 보는 것 같을까요?'처럼 회중이 품은 질문에서 시작합니다." },
+      { title: "본문 탐색", hint: "단서를 하나씩 모읍니다. '그런데', '물론 … 그러나' 같은 말로 다음으로 넘깁니다.", example: "본문의 단서를 하나 꺼내고 '그런데', '그러나'로 다음 단서로 넘어갑니다." },
+      { title: "발견", hint: "회중이 스스로 중심 진리를 붙들게 합니다. 여기서 처음으로 한 문장이 섭니다.", example: "모아 둔 단서가 만나는 자리에서 본문의 중심 진리를 한 문장으로 내놓습니다." },
     ],
   },
   {
@@ -2404,14 +2416,15 @@ const SERMON_FORMS = [
     name: "구성(Plot) 설교",
     source: "라우리",
     fixed: true,
+    when: "회중이 당연하게 여기는 생각을 흔들어 놓고, 복음에서 예상 밖의 전환을 보여 주고 싶을 때 좋습니다. 회중이 자기 자리에서 불편함을 느끼고 마음을 돌이키는 변화에 잘 맞습니다.",
     description:
       "평정을 깨뜨려 갈등을 세우고, 모순을 분석하고, 복음에서 갑작스러운 전환을 보여 주고, 복음을 경험하게 하고, 결말을 열어 둡니다. 라우리는 뒤에 '복음 경험'을 어느 자리에나 둘 수 있는 네 단계로 줄였습니다. 여기서는 다섯 자리를 그대로 둡니다.",
     stages: [
-      { title: "평정 깨뜨리기 (갈등)", hint: "회중이 느끼는 문제를 세워 평정을 깨뜨립니다." },
-      { title: "복잡화·모순", hint: "문제를 자세히 들여다보며 왜 그런지 분석합니다." },
-      { title: "갑작스러운 전환 (복음의 단서)", hint: "복음에서 해결의 실마리를 줍니다. 회중의 예상이 뒤집히는 자리입니다." },
-      { title: "복음 경험", hint: "그 실마리가 회중의 마음과 삶에서 실제로 경험되게 합니다." },
-      { title: "열린 결말·기대", hint: "새로 발견한 복음을 앞날로 밀어 냅니다. 결말을 닫지 말고 기대를 남깁니다." },
+      { title: "평정 깨뜨리기 (갈등)", hint: "회중이 느끼는 문제를 세워 평정을 깨뜨립니다.", example: "'열심히 사는 사람에게는 늘 좋은 일이 생긴다'처럼 회중이 당연하게 여기는 말을 꺼내 흔들어 봅니다." },
+      { title: "복잡화·모순", hint: "문제를 자세히 들여다보며 왜 그런지 분석합니다.", example: "그 말이 맞는 것 같으면서도 어디서 어긋나는지, 삶의 장면을 하나씩 짚어 봅니다." },
+      { title: "갑작스러운 전환 (복음의 단서)", hint: "복음에서 해결의 실마리를 줍니다. 회중의 예상이 뒤집히는 자리입니다.", example: "회중이 미처 예상하지 못한 본문의 말이나 하나님의 행동에서 해결의 실마리를 보여 줍니다." },
+      { title: "복음 경험", hint: "그 실마리가 회중의 마음과 삶에서 실제로 경험되게 합니다.", example: "그 실마리가 회중의 실제 고민과 삶의 자리에서 어떻게 닿는지 보여 줍니다." },
+      { title: "열린 결말·기대", hint: "새로 발견한 복음을 앞날로 밀어 냅니다. 결말을 닫지 말고 기대를 남깁니다.", example: "새로 안 복음을 들고 이번 주에 살아낼 자리를 하나 남기며 마칩니다." },
     ],
   },
   {
@@ -2419,13 +2432,14 @@ const SERMON_FORMS = [
     name: "네 페이지 설교",
     source: "폴 스캇 윌슨",
     fixed: true,
+    when: "성경 속 문제와 오늘 세상의 문제, 성경 속 은혜와 오늘 세상의 은혜를 나란히 놓고 싶을 때 좋습니다. 회중이 오늘의 삶에서 하나님의 은혜를 알아보게 하는 변화에 잘 맞습니다.",
     description:
       "문제와 은혜를 성경 안과 오늘 세상 안에서 각각 한 페이지씩 다룹니다. 네 쪽의 순서는 바꿀 수 있지만 마지막은 대개 세상 속 은혜입니다.",
     stages: [
-      { title: "1페이지 · 성경 속 문제", hint: "본문이 드러내는 문제(고난·죄·깨진 삶)를 성경 안에서 보여 줍니다." },
-      { title: "2페이지 · 세상 속 문제", hint: "같은 문제가 오늘 우리 삶에 어떻게 있는지 보여 줍니다." },
-      { title: "3페이지 · 성경 속 은혜", hint: "본문이 선포하는 하나님의 은혜와 구원을 보여 줍니다." },
-      { title: "4페이지 · 세상 속 은혜", hint: "그 은혜가 오늘 우리 삶에서 어떻게 일어나는지 보여 줍니다." },
+      { title: "1페이지 · 성경 속 문제", hint: "본문이 드러내는 문제(고난·죄·깨진 삶)를 성경 안에서 보여 줍니다.", example: "본문 속 인물이 겪는 고난이나 죄, 깨진 삶을 성경 안의 장면에서 보여 줍니다." },
+      { title: "2페이지 · 세상 속 문제", hint: "같은 문제가 오늘 우리 삶에 어떻게 있는지 보여 줍니다.", example: "같은 문제가 오늘 우리의 삶에서 어떤 모습으로 나타나는지 보여 줍니다." },
+      { title: "3페이지 · 성경 속 은혜", hint: "본문이 선포하는 하나님의 은혜와 구원을 보여 줍니다.", example: "본문에서 하나님이 베푸시는 은혜와 구원을 선포합니다." },
+      { title: "4페이지 · 세상 속 은혜", hint: "그 은혜가 오늘 우리 삶에서 어떻게 일어나는지 보여 줍니다.", example: "그 은혜가 오늘 우리 삶의 자리에서 어떻게 일어나는지 보여 줍니다." },
     ],
   },
 ];
@@ -2570,6 +2584,12 @@ function hasWrittenStages(sermon, formId) {
 function hasWrittenMeditation(meditation) {
   const source = record(meditation);
   return [...SERMON_MEDITATION_KEYS, SERMON_MEMO_KEY].some((key) => text(source[key]));
+}
+
+// 형태 추천 프롬프트가 기대는 재료 — 1단계 묵상(여섯 질문과 메모)과 2단계 한 문장·한 가지·변화.
+function hasWrittenSermonBasis(sermon) {
+  if (hasWrittenMeditation(sermon?.meditation)) return true;
+  return ["claim", "focus", "function"].some((key) => text(sermon?.[key]));
 }
 
 function hasWrittenSermon(sermon) {
@@ -2815,6 +2835,75 @@ function buildSermonPrompt({
 
   lines.push("", "[서론과 결론]");
   for (const key of ["beginning", "ending"]) lines.push(line(SERMON_HEADINGS[key], sermon?.[key]));
+
+  return lines.join("\n");
+}
+
+function formListLines() {
+  const lines = [];
+  SERMON_FORMS.forEach((form, index) => {
+    lines.push(`${index + 1}) ${form.name} — ${form.source}`);
+    lines.push(`   - 언제 고르면 좋은가: ${form.when}`);
+    lines.push(`   - 형태 설명: ${form.description}`);
+    if (form.fixed) {
+      const stages = form.stages.map((stage, stageIndex) => `${stageIndex + 1}. ${stage.title} — ${stage.hint}`);
+      lines.push(`   - 단계: ${stages.join(" / ")}`);
+    } else {
+      lines.push("   - 단계: 걸음 수를 직접 정합니다. 걸음마다 이 단계에서 할 일, 본문 근거와 논증, 예화·이미지, 다음으로 넘어가는 말을 적습니다.");
+    }
+  });
+  return lines;
+}
+
+// 화면 4의 외부 비판 검토 질문과 같은 방식 — 1·2단계에 적은 것을 적힌 그대로 넘기고,
+// 설교문 없이 고른 형태를 돕는 뼈대 흐름만 비교해 달라고 묻는다.
+function buildSermonFormPrompt({ passage = {}, start = null, end = null, versions = [], sermon = {} } = {}) {
+  const lines = [
+    "아래는 내가 성경 한 본문을 묵상하고, 설교의 한 문장·한 가지·변화를 잡은 결과다.",
+    "아직 설교 형태를 고르지 못했다. 이 1·2단계 내용에 어떤 설교 형태가 가장 잘 맞는지, 그리고 5가지 형태를 각각 고르면 뼈대가 어떻게 흐르는지 비교해 줘.",
+    "",
+    "해 줄 일",
+    "1) 이 묵상과 중심 생각에 가장 잘 맞는 설교 형태 하나를 고르고, 왜 그것이 이 본문과 이 변화에 맞는지 적어 줘.",
+    "2) 5가지 형태를 각각 고르면 뼈대가 어떻게 흐르는지, 단계 순서대로 이 본문에 대면 각 단계에서 무엇을 다루게 되는지 한 줄씩 비교해 줘.",
+    "3) 덜 맞는 형태는 왜 덜 맞는지 한 줄로 적어 줘.",
+    "4) 추천하는 형태를 순서대로 적어 줘.",
+    "",
+    "금지",
+    "- 설교문을 대신 쓰지 마라.",
+    "- 각 단계에 넣을 설교 문장이나 예화를 지어 주지 마라. 선택을 돕는 뼈대 흐름만 비교해라.",
+    "- 내가 적지 않은 본문 해석을 새로 단정하지 마라.",
+    "- 확인 가능한 출처만 말하라.",
+    "",
+    "출력",
+    "1) 가장 잘 맞는 형태 / 이유",
+    "2) 형태별 뼈대 흐름: 형태 이름 / 단계마다 이 본문에서 다룰 내용 한 줄",
+    "3) 덜 맞는 형태와 이유",
+    "4) 추천 순서",
+  ];
+
+  const reference = verseReference(passage, start, end);
+  const names = (Array.isArray(versions) ? versions : []).map(versionName).filter(Boolean);
+  lines.push("", "[집중 본문]", names.length ? `${reference} · ${names.join(" / ")}` : reference);
+  for (const version of Array.isArray(versions) ? versions : []) {
+    const name = versionName(version);
+    const verses = (Array.isArray(version?.verses) ? version.verses : [])
+      .filter((item) => text(item?.text))
+      .map((item) => `${item.verse} ${text(item.text)}`);
+    if (!verses.length) continue;
+    if (name) lines.push("", name);
+    lines.push(...verses);
+  }
+
+  const meditation = record(sermon?.meditation);
+  lines.push("", "[1단계 · 본문 질문과 묵상]");
+  for (const item of SERMON_MEDITATION) lines.push(line(`${item.number}) ${item.question}`, meditation[item.key]));
+  lines.push(line(SERMON_MEMO_LABEL, meditation[SERMON_MEMO_KEY]));
+
+  lines.push("", "[2단계 · 한 문장·한 가지·변화]");
+  for (const key of ["claim", "focus", "function"]) lines.push(line(SERMON_HEADINGS[key], sermon?.[key]));
+
+  lines.push("", "[5가지 설교 형태]");
+  lines.push(...formListLines());
 
   return lines.join("\n");
 }
@@ -3119,6 +3208,8 @@ const elements = {
   sermonBeginning: byId("sermon-beginning"), sermonEnding: byId("sermon-ending"),
   sermonQuestions: byId("sermon-questions"), sermonMemo: byId("sermon-memo"),
   sermonForm: byId("sermon-form"), sermonFormGuide: byId("sermon-form-guide"), sermonStages: byId("sermon-stages"),
+  copySermonFormPrompt: byId("copy-sermon-form-prompt"), sermonFormPromptStatus: byId("sermon-form-prompt-status"),
+  sermonFormPromptEmpty: byId("sermon-form-prompt-empty"),
   addSermonMove: byId("sermon-add-move"),
   sermonSticky: byId("sermon-sticky-columns"), sermonStickyShell: byId("sermon-sticky-shell"),
   sermonStickyTexts: byId("sermon-sticky-texts"),
@@ -5131,16 +5222,26 @@ function renderSermonFormGuide(form) {
   elements.sermonFormGuide.replaceChildren();
   if (!form) {
     const note = document.createElement("p");
-    note.textContent = "형식을 고르면 그 형태의 단계가 나옵니다. 이 본문과 이 회중에 맞는 형태를 고르세요.";
+    note.textContent = "형식을 고르면 그 형태가 언제 맞는지와 단계가 나옵니다. 이 본문과 이 회중에 맞는 형태를 고르세요.";
     elements.sermonFormGuide.appendChild(note);
     return;
   }
   const summary = document.createElement("p");
   summary.textContent = `${form.name} — ${form.source}${form.fixed ? ` · 단계 ${form.stages.length}개` : " · 걸음 수는 직접 정합니다"}`;
+  const when = document.createElement("p");
+  when.className = "sermon-form-when";
+  when.textContent = `언제 고르면 좋은가 — ${form.when}`;
   const description = document.createElement("p");
   description.textContent = form.description;
   elements.sermonFormGuide.appendChild(summary);
+  elements.sermonFormGuide.appendChild(when);
   elements.sermonFormGuide.appendChild(description);
+  if (form.example) {
+    const example = document.createElement("p");
+    example.className = "sermon-stage-example";
+    example.textContent = `예: ${form.example}`;
+    elements.sermonFormGuide.appendChild(example);
+  }
 }
 
 function sermonStageTextField(form, stage, index, key, ariaName) {
@@ -5241,6 +5342,13 @@ function renderSermonStages() {
       role.className = "sermon-role";
       role.textContent = form.stages[index]?.hint ?? "";
       card.appendChild(role);
+      const stageExample = form.stages[index]?.example;
+      if (stageExample) {
+        const example = document.createElement("p");
+        example.className = "sermon-stage-example";
+        example.textContent = `예: ${stageExample}`;
+        card.appendChild(example);
+      }
     }
     // 걸음이 하나만 남으면 지우는 버튼을 두지 않는다. 빈 걸음 하나는 늘 있어야 한다.
     if (form.id === "moves" && stages.length > 1) {
@@ -5338,6 +5446,11 @@ function renderSermonPromptAvailability() {
   elements.copySermonPrompt.classList.toggle("hidden", !ready);
   elements.sermonCritiqueEmpty.classList.toggle("hidden", ready);
   if (!ready) elements.sermonCritiqueStatus.textContent = "";
+  // 형태 추천 질문은 1·2단계에 적은 것이 있어야 넘길 재료가 생긴다.
+  const basisReady = hasWrittenSermonBasis(state.sermon);
+  elements.copySermonFormPrompt.classList.toggle("hidden", !basisReady);
+  elements.sermonFormPromptEmpty.classList.toggle("hidden", basisReady);
+  if (!basisReady) elements.sermonFormPromptStatus.textContent = "";
 }
 
 function hasScreenFiveContent() {
@@ -5374,6 +5487,21 @@ function copySermonPrompt() {
     sermon: state.sermon,
   });
   copyText(prompt, elements.sermonCritiqueStatus);
+}
+
+// 3단계 — 고르기 전에, 1·2단계에 적은 것으로 외부 AI에게 형태 추천을 받는 질문을 복사한다.
+function copySermonFormPrompt() {
+  const [nameA, nameB] = currentNames();
+  const prompt = buildSermonFormPrompt({
+    passage: state.passage,
+    start: state.start,
+    end: state.end,
+    versions: state.documents
+      ? [{ name: nameA, verses: state.documents.a.verses }, { name: nameB, verses: state.documents.b.verses }]
+      : [],
+    sermon: state.sermon,
+  });
+  copyText(prompt, elements.sermonFormPromptStatus);
 }
 
 function updateNames() {
@@ -5537,6 +5665,7 @@ function resetStatuses() {
   elements.critiqueStatus.textContent = "";
   elements.sermonMessage.textContent = "";
   elements.sermonCritiqueStatus.textContent = "";
+  elements.sermonFormPromptStatus.textContent = "";
   elements.readingTransfer.textContent = "";
   elements.applicationTransfer.textContent = "";
 }
@@ -5646,6 +5775,7 @@ for (const [key, input] of sermonInputs()) input.addEventListener("input", () =>
 elements.sermonMemo.addEventListener("input", () => handleSermonMemoInput(elements.sermonMemo));
 elements.sermonForm.addEventListener("change", handleSermonFormChange);
 elements.addSermonMove.addEventListener("click", handleAddSermonMove);
+elements.copySermonFormPrompt.addEventListener("click", copySermonFormPrompt);
 elements.copySermonPrompt.addEventListener("click", copySermonPrompt);
 elements.sermonStickyToggle.addEventListener("click", handleSermonStickyToggle);
 elements.sermonFontDecrease.addEventListener("click", () => handleSermonBibleFontStep(-1));

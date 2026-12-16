@@ -62,6 +62,8 @@
     .sermon-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
     .sermon-left,.sermon-work{min-width:0}
     .sermon-work{display:flex;flex-direction:column;gap:12px}
+    .sermon-splitter{display:none}
+    body.is-sermon-resizing{user-select:none;-webkit-user-select:none;cursor:col-resize}
     /* 성경책: 제본선(왼쪽 그늘) · 겹친 페이지 모서리(오른쪽·아래) · 책등 하이라이트 */
     .sermon-book{position:relative;border:1px solid #dcd1b9;border-radius:5px 12px 12px 5px;background:linear-gradient(90deg,#e3d7bd 0,#efe7d5 8px,#f9f4e9 18px,#f9f4e9 100%);box-shadow:0 20px 34px -26px rgba(58,44,20,.55),inset 0 1px 0 #fff,3px 0 0 #ece3d1,6px 0 0 #f4eddd,9px 0 0 #e2d7c0,12px 0 0 #f1e9d7;padding:0 6px 8px 14px;margin:0 12px 6px 0}
     .sermon-book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:13px;border-radius:5px 0 0 5px;background:linear-gradient(90deg,rgba(92,71,38,.34),rgba(92,71,38,.1) 42%,rgba(255,255,255,.7) 78%,rgba(200,185,156,.4));box-shadow:inset -1px 0 0 rgba(255,255,255,.6)}
@@ -119,7 +121,13 @@
     .sermon-critique{margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px}
     .sermon-critique>h4{margin:0 0 6px;font-family:inherit;font-size:1rem}
     @media(min-width:761px){
-      .sermon-layout{grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:22px}
+      .sermon-layout{grid-template-columns:minmax(0,var(--sermon-left-pct,55%)) 22px minmax(0,1fr);gap:0}
+      .sermon-splitter{display:flex;align-items:center;justify-content:center;position:relative;align-self:stretch;min-height:44px;cursor:col-resize;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+      .sermon-splitter::before{content:"";position:absolute;top:4px;bottom:4px;left:50%;width:2px;margin-left:-1px;border-radius:2px;background:#c3ccc0;transition:background .12s ease,width .12s ease,margin-left .12s ease}
+      .sermon-splitter:hover::before,.sermon-splitter:focus-visible::before,.sermon-splitter.is-dragging::before{width:3px;margin-left:-1.5px;background:var(--green)}
+      .sermon-splitter:focus-visible{box-shadow:inset 0 0 0 2px var(--green);border-radius:8px}
+      .sermon-splitter-grip{position:sticky;top:calc(50vh - 22px);display:block;width:12px;height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card) center/4px 6px repeat-y;background-image:radial-gradient(circle,var(--muted) 1.1px,transparent 1.4px);box-shadow:0 1px 3px #2029231a;pointer-events:none;z-index:1}
+      .sermon-splitter:hover .sermon-splitter-grip,.sermon-splitter:focus-visible .sermon-splitter-grip,.sermon-splitter.is-dragging .sermon-splitter-grip{border-color:var(--green);background-image:radial-gradient(circle,var(--green) 1.1px,transparent 1.4px)}
       .sermon-left{position:sticky;top:12px;align-self:start}
       .sermon-leaf{max-height:calc(100vh - 135px);overflow-y:auto;overflow-x:hidden;padding-right:6px;scrollbar-width:thin}
       /* PC에서는 접기 버튼을 두지 않는다. 폰에서 접어 둔 채로 넓히면 그대로 펼쳐 보인다. */
@@ -148,6 +156,7 @@
       .no-clue{min-height:44px;align-items:center}
       /* 화면 5 — 성경책을 위에 쌓고 작업 영역을 아래에 둔다 */
       .sermon-layout{gap:14px}
+      .sermon-splitter{display:none}
       .sermon-left{position:static}
       .sermon-leaf{max-height:none;overflow:visible;padding-right:0}
       .sermon-book{padding:0 6px 8px 14px;margin:0 7px 6px 0}
@@ -286,7 +295,7 @@
 
     <section class="screen hidden" id="screen-5"><p class="eyebrow">화면 5</p><h2>설교 설계</h2>
       <p>본문을 보며, 이 회중에게 건넬 설교의 뼈대를 네 단계로 세웁니다.</p>
-      <div class="sermon-layout">
+      <div class="sermon-layout" id="sermon-layout">
         <aside class="sermon-left" id="sermon-left" aria-label="왼쪽 참고 영역">
           <div class="sermon-book">
             <div class="sermon-leaf" id="sermon-leaf">
@@ -295,12 +304,12 @@
           </div>
         </aside>
 
+        <div id="sermon-splitter" class="sermon-splitter" role="separator" aria-orientation="vertical" aria-label="성경책과 작업 영역의 폭 조절" aria-valuemin="35" aria-valuemax="70" aria-valuenow="55" tabindex="0" title="좌우로 끌어 폭을 조절하세요. 두 번 누르면 기본 폭으로 돌아갑니다."><span class="sermon-splitter-grip" aria-hidden="true"></span></div>
+
         <div class="sermon-work" id="sermon-work">
           <nav id="sermon-stepbar" class="sermon-stepbar" aria-label="설교 설계 네 단계"></nav>
 
           <section class="sermon-step-panel" id="sermon-panel-1" data-sermon-step="1">
-            <h3 id="sermon-step1-heading">1단계 · 본문 질문과 묵상</h3>
-            <p class="muted">본문을 여러 번 읽으며 여섯 질문을 붙드세요. 답은 한두 줄이면 됩니다. 답이 나오지 않는 질문은 그 자리가 아직 열리지 않은 것입니다.</p>
             <div class="sermon-question-deck">
               <div class="sermon-question-nav"><button id="sermon-question-prev" class="sermon-question-arrow secondary" type="button" aria-label="이전 질문" title="이전 질문">←</button><div id="sermon-question-indicator" class="sermon-question-indicator" role="tablist" aria-label="본문 질문 고르기"></div><button id="sermon-question-next" class="sermon-question-arrow secondary" type="button" aria-label="다음 질문" title="다음 질문">→</button></div>
               <p id="sermon-question-counter" class="visually-hidden" aria-live="polite">질문 1 / 6</p>
@@ -310,8 +319,6 @@
           </section>
 
           <section class="sermon-step-panel hidden" id="sermon-panel-2" data-sermon-step="2">
-            <h3 id="sermon-step2-heading">2단계 · 중심 생각과 초점·기능</h3>
-            <p class="muted">1단계에서 붙든 중심 생각을, 이 회중에게 건네는 한 문장과 한 가지로 좁히고, 설교가 일으킬 변화를 정합니다.</p>
             <div class="field"><label for="sermon-claim">이 본문이 오늘 이 회중에게 건네는 한 문장</label><p class="muted">"이 말을 들을 사람들에게 이 본문이 말하고자 하고 이루고자 하는 것은 …"을 채워 보세요. 본문에서 나온 말이어야 하고, 오늘 이 사람들에게 하는 말이어야 합니다.</p><textarea data-auto-grow id="sermon-claim"></textarea></div>
             <div class="field"><label for="sermon-focus">설교가 말할 한 가지 (중심 생각)</label><p class="muted">설교 전체를 하나로 묶는 중심. "수정처럼 맑은 한 문장"을 붙드세요. "하나님이 사랑이시다"처럼 어느 본문에서나 나올 말은 아직 아닙니다.</p><textarea data-auto-grow id="sermon-focus"></textarea></div>
             <div class="field"><label for="sermon-function">설교가 일으킬 변화</label><p class="muted">동사로 적으세요. 예: "위로하고 소망을 준다". "이해하게 한다"는 아직 변화가 아닙니다. 가르치기·느끼기·행동 가운데 무엇인지 분명히 하세요.</p><textarea data-auto-grow id="sermon-function"></textarea></div>
@@ -319,7 +326,6 @@
           </section>
 
           <section class="sermon-step-panel hidden" id="sermon-panel-3" data-sermon-step="3">
-            <h3 id="sermon-step3-heading">3단계 · 설교 형태 고르기와 단계별 뼈대</h3>
             <div class="field"><label for="sermon-form">설교 형태</label><select id="sermon-form"></select></div>
             <div id="sermon-form-guide" class="guide"></div>
             <div id="sermon-stages"></div>
@@ -328,7 +334,6 @@
           </section>
 
           <section class="sermon-step-panel hidden" id="sermon-panel-4" data-sermon-step="4">
-            <h3 id="sermon-step4-heading">4단계 · 서론·결론·마무리</h3>
             <div class="field"><label for="sermon-beginning">서론 — 첫 문장과 약속</label><p class="muted">첫 문장은 의도와 상관없이 회중에게 약속을 겁니다. 회중이 지키고 싶어 하는 약속이어야 하고, 설교 전체와 같은 높이의 말이어야 하며, 바로 다음 단계로 데려가야 합니다.</p><textarea data-auto-grow id="sermon-beginning"></textarea></div>
             <div class="field"><label for="sermon-ending">결론 — 중심 생각을 다시, 다른 말로</label><p class="muted">중심 생각을 그대로 반복하지 말고 다른 말로 다시 놓고, 회중이 할 일을 분명히 하고, 함께 기도하도록 청하세요. 가르쳤으면 요약, 느끼게 했으면 울림, 행동을 구했으면 구체적인 한 가지로 끝납니다.</p><textarea data-auto-grow id="sermon-ending"></textarea></div>
             <p class="muted">여기까지가 설교 뼈대입니다. 원고와 강단 메모는 앱 밖에서 직접 씁니다.</p>
@@ -2964,6 +2969,53 @@ function enableAutoGrow(textarea) {
   return textarea;
 }
 
+// 화면 5 좌우 2단의 경계선(splitter) 폭 계산.
+// 나누는 비율은 사용자 데이터가 아니라 화면 설정이므로 스키마 3 저장 데이터와 분리해
+// localStorage의 별도 키에 둔다.
+
+const SERMON_SPLIT_KEY = "bonmundari.s5SplitPct";
+const SERMON_SPLIT_DEFAULT = 55;
+const SERMON_SPLIT_MIN = 35;
+const SERMON_SPLIT_MAX = 70;
+const SERMON_SPLIT_KEY_STEP = 2;
+const SERMON_SPLIT_LEFT_MIN_PX = 340;
+const SERMON_SPLIT_RIGHT_MIN_PX = 320;
+const SERMON_SPLIT_HANDLE_PX = 22;
+
+// 비율만 안전 범위(35%~70%)로 자른다. 저장된 값이 없거나 깨졌으면 기본값 55%다.
+function clampSermonSplitPct(value) {
+  const number = typeof value === "number" ? value : Number.parseFloat(String(value ?? "").replace("%", "").trim());
+  if (!Number.isFinite(number)) return SERMON_SPLIT_DEFAULT;
+  return Math.min(SERMON_SPLIT_MAX, Math.max(SERMON_SPLIT_MIN, number));
+}
+
+function parseSermonSplitPct(raw) {
+  if (raw === null || raw === undefined || raw === "") return SERMON_SPLIT_DEFAULT;
+  const number = Number.parseFloat(String(raw).replace("%", "").trim());
+  if (!Number.isFinite(number)) return SERMON_SPLIT_DEFAULT;
+  return clampSermonSplitPct(number);
+}
+
+// 화면에 실제로 그릴 왼쪽 비율을 돌려준다.
+// 비율 범위(35%~70%)에 더해, 실제 폭을 잴 수 있으면 왼쪽 340px·오른쪽 320px 아래로
+// 찌그러지지 않게 한 번 더 자른다. 두 최소 너비를 함께 지킬 수 없을 만큼 좁으면
+// 비율 범위만 적용한다.
+function clampSermonSplitPctForWidth(pct, layoutWidth = 0, handleWidth = SERMON_SPLIT_HANDLE_PX) {
+  let next = clampSermonSplitPct(pct);
+  const width = Number(layoutWidth);
+  const handle = Number(handleWidth);
+  const usableHandle = Number.isFinite(handle) && handle > 0 ? handle : SERMON_SPLIT_HANDLE_PX;
+  if (Number.isFinite(width) && width > 0) {
+    const minPct = (SERMON_SPLIT_LEFT_MIN_PX / width) * 100;
+    const maxPct = ((width - usableHandle - SERMON_SPLIT_RIGHT_MIN_PX) / width) * 100;
+    if (maxPct >= minPct) {
+      next = Math.min(Math.max(next, minPct), maxPct);
+    }
+  }
+  return Math.round(next * 10) / 10;
+}
+
+
 
 
 
@@ -3032,6 +3084,7 @@ const elements = {
   sermonReferenceTabs: byId("sermon-reference-tabs"), sermonFocusBadge: byId("sermon-focus-badge"),
   sermonPriorSummary: byId("sermon-prior-summary"),
   sermonWork: byId("sermon-work"), sermonStepBar: byId("sermon-stepbar"),
+  sermonLayout: byId("sermon-layout"), sermonSplitter: byId("sermon-splitter"),
   sermonPrevStep: byId("sermon-prev-step"), sermonNextStep: byId("sermon-next-step"),
   sermonQuestionCounter: byId("sermon-question-counter"), sermonQuestionIndicator: byId("sermon-question-indicator"),
   sermonQuestionPrev: byId("sermon-question-prev"), sermonQuestionNext: byId("sermon-question-next"),
@@ -3068,6 +3121,31 @@ let sermonStickyState = createStickyReferenceState();
 // 기본은 첫 번째 번역본 하나를 전체 폭으로 보는 것이다.
 const SERMON_TRANSLATIONS_BOTH = "both";
 let sermonTranslationMode = "a";
+// 화면 5 좌우 경계선으로 맞춘 왼쪽 폭. 화면 설정이므로 스키마 3 저장 데이터가 아니라
+// localStorage의 별도 키에 둔다.
+function loadSermonSplitPct() {
+  try {
+    const storage = globalThis.localStorage;
+    if (!storage || typeof storage.getItem !== "function") return SERMON_SPLIT_DEFAULT;
+    return parseSermonSplitPct(storage.getItem(SERMON_SPLIT_KEY));
+  } catch {
+    return SERMON_SPLIT_DEFAULT;
+  }
+}
+
+function storeSermonSplitPct(pct) {
+  try {
+    const storage = globalThis.localStorage;
+    if (storage && typeof storage.setItem === "function") storage.setItem(SERMON_SPLIT_KEY, String(pct));
+  } catch {
+    // 저장소를 막아 둔 브라우저에서도 끌어서 조절하는 동안은 그대로 동작한다.
+  }
+}
+
+let sermonSplitPreferred = loadSermonSplitPct();
+let sermonSplitEffective = sermonSplitPreferred;
+let sermonSplitDrag = null;
+
 // 화면 5의 오른쪽 작업 영역과 1단계 질문은 한 번에 하나만 펼친다. 어느 단계·질문을 보고 있었는지도
 // 화면 상태이지 사용자 데이터가 아니므로 저장하지 않는다.
 const SERMON_STEPS = [
@@ -3124,6 +3202,149 @@ function renderSermonStickyVisibility() {
 function handleSermonStickyToggle() {
   sermonStickyState = toggleStickyReference(sermonStickyState);
   renderSermonStickyVisibility();
+}
+
+// ── 화면 5의 좌우 2단 ──────────────────────────────────────────
+
+// 경계선을 끌어 왼쪽(성경책)·오른쪽(작업) 폭을 조절한다.
+// 계산은 split-layout.mjs에 두고, 여기서는 실제 화면 폭을 재어 CSS 변수와 저장소에 반영한다.
+function sermonSplitWidths() {
+  const layout = elements.sermonLayout;
+  const splitter = elements.sermonSplitter;
+  let layoutWidth = 0;
+  if (layout) {
+    const rect = typeof layout.getBoundingClientRect === "function" ? layout.getBoundingClientRect() : null;
+    layoutWidth = Number(rect?.width);
+    if (!Number.isFinite(layoutWidth) || layoutWidth <= 0) layoutWidth = Number(layout.clientWidth);
+  }
+  let handleWidth = 0;
+  if (splitter) {
+    const rect = typeof splitter.getBoundingClientRect === "function" ? splitter.getBoundingClientRect() : null;
+    handleWidth = Number(rect?.width);
+    if (!Number.isFinite(handleWidth) || handleWidth <= 0) {
+      const box = Number(splitter.offsetWidth || splitter.clientWidth);
+      handleWidth = Number.isFinite(box) && box > 0 ? box : SERMON_SPLIT_HANDLE_PX;
+    }
+  }
+  return {
+    layoutWidth: Number.isFinite(layoutWidth) && layoutWidth > 0 ? layoutWidth : 0,
+    handleWidth: Number.isFinite(handleWidth) && handleWidth > 0 ? handleWidth : SERMON_SPLIT_HANDLE_PX,
+  };
+}
+
+function renderSermonSplit() {
+  const { layoutWidth, handleWidth } = sermonSplitWidths();
+  sermonSplitEffective = clampSermonSplitPctForWidth(sermonSplitPreferred, layoutWidth, handleWidth);
+  const layout = elements.sermonLayout;
+  if (layout?.style) {
+    const value = `${sermonSplitEffective}%`;
+    if (typeof layout.style.setProperty === "function") layout.style.setProperty("--sermon-left-pct", value);
+    else layout.style["--sermon-left-pct"] = value;
+  }
+  const splitter = elements.sermonSplitter;
+  if (splitter) {
+    splitter.setAttribute("aria-valuenow", String(Math.round(sermonSplitEffective)));
+    splitter.setAttribute("aria-valuetext", `왼쪽 ${Math.round(sermonSplitEffective)}%`);
+  }
+  return sermonSplitEffective;
+}
+
+function setSermonSplitPct(pct, { save = false, fit = false } = {}) {
+  sermonSplitPreferred = clampSermonSplitPct(pct);
+  renderSermonSplit();
+  if (save) {
+    // 화면 폭 때문에 잘린 실제 비율을 저장해 둔다. 넓은 화면에서 다시 열었을 때 보이던 자리 그대로다.
+    sermonSplitPreferred = sermonSplitEffective;
+    storeSermonSplitPct(sermonSplitEffective);
+  }
+  if (fit) fitAutoGrowTextareas(document);
+  return sermonSplitEffective;
+}
+
+function sameSermonSplitPointer(event) {
+  if (!sermonSplitDrag) return false;
+  if (event?.pointerId === undefined || sermonSplitDrag.pointerId === undefined) return true;
+  return event.pointerId === sermonSplitDrag.pointerId;
+}
+
+function handleSermonSplitterPointerDown(event) {
+  if (event?.button !== undefined && event.button !== 0) return;
+  if (sermonSplitDrag) return;
+  event?.preventDefault?.();
+  const clientX = Number(event?.clientX);
+  sermonSplitDrag = {
+    pointerId: event?.pointerId,
+    startX: Number.isFinite(clientX) ? clientX : 0,
+    startPct: sermonSplitEffective,
+  };
+  elements.sermonSplitter.classList.add("is-dragging");
+  document.body.classList.add("is-sermon-resizing");
+  try {
+    elements.sermonSplitter.setPointerCapture?.(event?.pointerId);
+  } catch {
+    // 포인터 캡처를 지원하지 않아도 경계선 위 pointermove로 계속 조절된다.
+  }
+}
+
+function handleSermonSplitterPointerMove(event) {
+  if (!sameSermonSplitPointer(event)) return;
+  const { layoutWidth } = sermonSplitWidths();
+  if (!layoutWidth) return;
+  const clientX = Number(event?.clientX);
+  if (!Number.isFinite(clientX)) return;
+  event?.preventDefault?.();
+  const deltaPct = ((clientX - sermonSplitDrag.startX) / layoutWidth) * 100;
+  setSermonSplitPct(sermonSplitDrag.startPct + deltaPct, { fit: true });
+}
+
+function finishSermonSplitDrag(event) {
+  if (!sameSermonSplitPointer(event)) return;
+  const pointerId = sermonSplitDrag.pointerId;
+  sermonSplitDrag = null;
+  elements.sermonSplitter.classList.remove("is-dragging");
+  document.body.classList.remove("is-sermon-resizing");
+  try {
+    if (pointerId !== undefined) elements.sermonSplitter.releasePointerCapture?.(pointerId);
+  } catch {
+    // 이미 풀린 캡처는 무시한다.
+  }
+  sermonSplitPreferred = sermonSplitEffective;
+  storeSermonSplitPct(sermonSplitEffective);
+  fitAutoGrowTextareas(document);
+}
+
+function handleSermonSplitterDoubleClick(event) {
+  event?.preventDefault?.();
+  setSermonSplitPct(SERMON_SPLIT_DEFAULT, { save: true, fit: true });
+}
+
+function handleSermonSplitterKeyDown(event) {
+  let delta = 0;
+  if (event?.key === "ArrowLeft") delta = -SERMON_SPLIT_KEY_STEP;
+  else if (event?.key === "ArrowRight") delta = SERMON_SPLIT_KEY_STEP;
+  else if (event?.key === "Home") delta = SERMON_SPLIT_MIN - sermonSplitEffective;
+  else if (event?.key === "End") delta = SERMON_SPLIT_MAX - sermonSplitEffective;
+  else return;
+  event?.preventDefault?.();
+  setSermonSplitPct(sermonSplitEffective + delta, { save: true, fit: true });
+}
+
+function setupSermonSplitter() {
+  const splitter = elements.sermonSplitter;
+  if (!splitter) return;
+  splitter.addEventListener("pointerdown", handleSermonSplitterPointerDown);
+  splitter.addEventListener("pointermove", handleSermonSplitterPointerMove);
+  splitter.addEventListener("pointerup", finishSermonSplitDrag);
+  splitter.addEventListener("pointercancel", finishSermonSplitDrag);
+  splitter.addEventListener("lostpointercapture", finishSermonSplitDrag);
+  splitter.addEventListener("dblclick", handleSermonSplitterDoubleClick);
+  splitter.addEventListener("keydown", handleSermonSplitterKeyDown);
+  if (typeof globalThis.addEventListener === "function") {
+    // 창 폭이 바뀌면 최소 너비 계산을 다시 해 실제 비율만 맞춘다. 저장한 비율은 그대로 둔다.
+    globalThis.addEventListener("resize", () => {
+      if (!elements.screen5?.classList.contains("hidden")) renderSermonSplit();
+    });
+  }
 }
 
 // ── 화면 5의 좌우 2단 ──────────────────────────────────────────
@@ -5035,6 +5256,7 @@ function openSermon() {
   elements.screen5.classList.remove("hidden");
   // 성경책을 넓게 펴려고 이 화면에서만 바깥 틀을 넓힌다.
   document.body.classList.add("is-sermon");
+  renderSermonSplit();
   fitAutoGrowTextareas(document);
   elements.sermonMessage.textContent = "설교 설계 영역을 열었습니다. 1단계 본문 질문부터 시작하세요.";
   // 화면이 실제로 펼쳐진 뒤에 한 번 더 잰다. 그 전에는 칸의 줄이 서지 않는다.
@@ -5361,6 +5583,7 @@ elements.importFile.addEventListener("change", async () => {
 globalThis.__bonmundariReady = true;
 setupStickyReferenceObserver();
 setupAutoGrowFields();
+setupSermonSplitter();
 renderPassagePicker();
 renderFrameFields();
 try {

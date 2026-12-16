@@ -13,7 +13,7 @@
     .sermon-stage-remove{position:absolute;top:9px;right:11px;width:30px;height:30px;padding:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.2rem;line-height:1}
     .sermon-question .field{margin:0}
     .sermon-question textarea{min-height:76px}
-    .sermon-example{border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin:10px 0}
+    .sermon-example .sermon-chips{margin-bottom:0}
     .sermon-goal{border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;background:#f5f7f2;padding:10px 13px;margin:0 0 12px}
     .sermon-goal p{margin:.2rem 0}
     .sermon-goal.is-empty{background:transparent;border-style:dashed;border-left-width:1px}
@@ -25,6 +25,18 @@
     .sermon-form-name{font-size:.98rem}
     .sermon-form-tagline{color:var(--muted);font-size:.9rem;line-height:1.45}
     .sermon-form-steps{color:var(--green);font-size:.86rem;font-weight:700}
+    .sermon-form-summary{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center;border:1px solid var(--green);border-radius:10px;background:#f2f7f3;padding:9px 13px;margin:4px 0 6px}
+    .sermon-form-summary-line{font-weight:700}
+    .sermon-form-toggle{padding:5px 12px;font-size:.92rem;white-space:nowrap}
+    .sermon-form-picker>p:first-child{margin-top:2px}
+    .sermon-box{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:10px 0;background:#fcfcf9}
+    .sermon-box>p{margin:.2rem 0}
+    .sermon-box .sermon-distance{border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+    .sermon-box .field{margin:8px 0 0}
+    .sermon-box .field>label{font-weight:400;color:var(--muted);font-size:.92rem}
+    .sermon-group-label{margin:8px 0 2px;font-weight:700;font-size:.92rem}
+    .sermon-connector-example{margin:.2rem 0 0;color:var(--green);font-size:.92rem}
+    .sermon-example{border:1px dashed var(--line);border-radius:10px;padding:9px 11px;margin:8px 0}
     .sermon-form-tasklist{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
     .sermon-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
     .sermon-chip{border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:400;font-size:.92rem;padding:6px 11px;border-radius:999px}
@@ -358,16 +370,20 @@
             <div class="sermon-goal" id="sermon-goal" aria-label="2단계에서 적은 목적지"></div>
             <div class="field">
               <p class="sermon-field-label" id="sermon-form-caption">설교 형태</p>
-              <p class="muted">다섯을 한눈에 견주고 고르세요. 고르면 그 형태의 걸음이 아래에 열립니다.</p>
-              <div id="sermon-form" class="sermon-form-cards" role="radiogroup" aria-labelledby="sermon-form-caption"></div>
-              <p class="muted">한 형태만 계속 쓰면 회중이 복음을 그 틀로만 듣게 됩니다.</p>
+              <div id="sermon-form-summary" class="sermon-form-summary hidden"></div>
+              <div id="sermon-form-picker" class="sermon-form-picker">
+                <p class="muted">다섯을 한눈에 견주고 고르세요. 고르면 그 형태의 걸음이 아래에 열립니다.</p>
+                <div id="sermon-form" class="sermon-form-cards" role="radiogroup" aria-labelledby="sermon-form-caption"></div>
+                <p class="muted">한 형태만 계속 쓰면 회중이 복음을 그 틀로만 듣게 됩니다.</p>
+              </div>
             </div>
             <div class="toolbar"><button id="copy-sermon-form-prompt" type="button" class="secondary hidden">내 1·2단계 내용으로 형태 추천받기</button><span id="sermon-form-prompt-status" class="status" aria-live="polite"></span></div>
             <p id="sermon-form-prompt-empty" class="muted">1단계 묵상이나 2단계 한 문장·한 가지·변화를 적으면 여기서 형태 추천 질문을 복사해 다른 AI에 물어볼 수 있습니다.</p>
             <div id="sermon-form-guide" class="guide"></div>
             <div id="sermon-stages"></div>
             <div class="toolbar"><button id="sermon-add-move" class="secondary" type="button">+ 걸음 추가</button></div>
-            <p class="muted">걸음 수는 한 문장·한 가지·변화가 정합니다. 본문 순서대로 나누는 것이 아닙니다. 형태를 바꾸어도 다른 형태에 적은 것은 지워지지 않습니다.</p>
+            <p id="sermon-move-count-note" class="muted">걸음 수는 한 문장·한 가지·변화가 정합니다. 본문 순서대로 나누는 것이 아닙니다.</p>
+            <p class="muted">형태를 바꾸어도 다른 형태에 적은 것은 지워지지 않습니다.</p>
             <section class="sermon-anchor" id="sermon-anchor" aria-label="뼈대 전체를 본문에 대 보기"></section>
           </section>
 
@@ -2335,11 +2351,11 @@ function hasWrittenClosing(closing) {
 // 뼈대 전체를 본문에 대 보는 한 줄도 사용자가 적는 값이므로 함께 저장한다(설계 7-5).
 const SERMON_ANCHOR_KEY = "textAnchor";
 const SERMON_FIELDS = ["claim", "focus", "function", "beginning", "ending", SERMON_ANCHOR_KEY];
-// 걸음 하나에 담는 값. 옛 파일의 says·illustration은 읽을 때 materialNote로 옮긴다(설계 9-1).
+// 걸음 하나에 담는 값 — ① 할 일 → ② 쓸 것 → ③ 넘기는 말 세 칸(설계 3-9).
+// 옛 파일의 line은 task 뒤에 이어 붙이고, says·illustration은 materialNote로 옮긴다.
+// material(본문/설명/회중의 삶/예화 고르기)은 화면에서 쓰지 않으므로 읽을 때 지운다.
 const SERMON_MOVE_FIELDS = [
   "task",
-  "line",
-  "material",
   "materialNote",
   "illustrationType",
   "distance",
@@ -2417,8 +2433,8 @@ const SERMON_FORMS = [
     tagline: "본문이 시키는 대로 걸음을 나눈다. 걸음 수를 내가 정한다",
     shape: "걸음마다 일 하나 → 그 일이 끝나면 회중이 다음 자리로 (걸음 수는 직접 정합니다)",
     sourceNote: "롱은 로마서 8장 설교에서 여섯 걸음을 나눴습니다. 그중 셋만 본문을 다루고, 나머지는 회중의 경험을 이름 붙이고 위로하고 소망을 일으키는 걸음이었습니다.",
-    hint: "걸음 하나에 일 하나. 초점과 기능을 쪼개서 나눕니다. 본문을 렌즈로 세우는 걸음, 회중의 경험을 이름 붙이는 걸음, 위로하는 걸음이 각각 하나씩입니다.",
-    placeholder: "동사로 한 줄. 예: '회중이 당연하게 여기는 것을 흔들어 놓는다'",
+    hint: "이 걸음에서 회중에게 무슨 일이 일어나야 하는지 한두 문장으로 적으세요. 예: '회중이 당연하게 여기는 것을 흔들어 놓는다'",
+    placeholder: "한두 문장으로",
     when: "이야기처럼 사건이 차례로 흐르거나 논증이 이어지는 본문을 따라가며, 회중을 한 걸음씩 다음 자리로 옮기고 싶을 때 좋습니다. 걸음마다 회중이 다른 자리에 서게 해야 하는 변화에 맞습니다.",
     example:
       "회중이 늘 하는 말을 꺼낸다 → 본문이 그 말을 어떻게 바꾸는지 보여 준다 → 이번 주에 살아낼 한 가지를 남긴다, 처럼 걸음을 나눕니다.",
@@ -2447,9 +2463,13 @@ const SERMON_FORMS = [
     description:
       "전통적인 개요입니다. 대지 셋이 하나의 목적지를 향해 차례로 움직여야 하고, 앞 대지가 뒤 대지를 받쳐 주어야 합니다. 서로를 받쳐 주지 않으면 설교 셋을 붙여 놓은 것이 됩니다.",
     stages: [
-      { title: "대지 1", role: "본문의 첫 나눔을 대지로 세운다", example: "시 19편이면 '하나님이 자연을 통해 말씀하신다'(19:1-6)가 첫 나눔입니다." },
-      { title: "대지 2", role: "앞 대지와 다른 말을 해서 생각을 앞으로 민다" },
-      { title: "대지 3", role: "중심 문장이 서는 자리. 앞의 둘을 받아 절정으로 간다" },
+      {
+        title: "대지 1",
+        role: "본문의 첫 나눔을 대지로 세워요.",
+        example: "시 19편이면 '하나님이 자연을 통해 말씀하신다'(19:1-6)가 첫 나눔입니다.",
+      },
+      { title: "대지 2", role: "앞 대지와 다른 말을 해서 생각을 앞으로 밀어요." },
+      { title: "대지 3", role: "이 설교의 '한 가지'가 서는 자리예요. 앞의 둘을 모아 절정으로 갑니다." },
     ],
   },
   {
@@ -2464,9 +2484,9 @@ const SERMON_FORMS = [
     description:
       "회중이 설교자가 본문에서 겪은 발견을 함께 겪게 합니다. 처음에 결론을 말하지 않고, 구체적인 질문과 경험에서 출발해 단서를 모아, 마지막에 회중이 중심 진리를 스스로 붙들게 합니다.",
     stages: [
-      { title: "출발", role: "회중이 품은 질문 하나를 꺼낸다. 답은 아직 말하지 않는다" },
-      { title: "본문 탐색", role: "본문의 단서를 하나씩 모은다. '그런데', '그러나'로 넘긴다" },
-      { title: "발견", role: "모인 단서가 만나는 자리에서 회중이 답을 붙들게 한다" },
+      { title: "출발", role: "회중이 품은 질문 하나를 꺼내요. 답은 아직 말하지 않아요." },
+      { title: "본문 탐색", role: "본문의 단서를 하나씩 모아요. '그런데', '그러나'로 넘어가요." },
+      { title: "발견", role: "모인 단서가 만나는 곳에서 회중이 스스로 답을 붙들게 해요." },
     ],
   },
   {
@@ -2483,13 +2503,15 @@ const SERMON_FORMS = [
     stages: [
       {
         title: "평정 깨뜨리기 (갈등)",
-        role: "회중이 이미 아는 불편 하나를 꺼내 흔든다. 정답부터 말하지 않는다",
-        example: "\"오늘은 사랑에 대해 말하겠습니다\"가 아니라 \"우리의 문제는 사랑을 내밀었다가 상한 손으로 되돌려 받는 것입니다\"로 시작합니다.",
+        role: "회중이 이미 느끼는 불편 하나를 꺼내 흔들어요. 정답은 아직 말하지 않아요.",
+        criterion: "이 설교의 '한 가지'가 풀어 줄 바로 그 문제여야 하고, 회중이 '내 얘기다' 하고 느낄 만큼 구체적이어야 해요.",
+        example:
+          "\"오늘은 사랑에 대해 말하겠습니다\"(X) → \"우리의 문제는 사랑을 내밀었다가 상한 손으로 되돌려 받는 게 두렵다는 것입니다. 사랑은 거절당할 위험을 무릅쓰는 일입니다.\"(O — 롱이 인용한 라우리)",
       },
-      { title: "복잡화·모순", role: "왜 그런지 파고든다. 변명과 모순을 드러낸다" },
-      { title: "갑작스러운 전환 (복음의 단서)", role: "복음에서 예상 밖의 단서를 준다. 회중의 예상이 뒤집힌다" },
-      { title: "복음 경험", role: "그 단서가 오늘 회중의 자리에서 실제로 닿게 한다" },
-      { title: "열린 결말·기대", role: "새로 안 복음을 앞날로 민다. 결말을 닫지 않는다" },
+      { title: "복잡화·모순", role: "왜 그런 문제가 생기는지, 우리가 어떻게 변명하며 사는지 파고들어요. 해결책은 아직 말하지 않아요." },
+      { title: "갑작스러운 전환 (복음의 단서)", role: "본문에서 예상 밖의 답을 꺼내요. 여기서 '설교가 말할 한 가지'가 처음 드러나요." },
+      { title: "복음 경험", role: "그 답이 오늘 우리 삶에 어떻게 닿는지 보여 주세요. 이해에서 멈추지 말고 마음에 와닿게요." },
+      { title: "열린 결말·기대", role: "새로 안 복음을 들고 앞날을 내다보게 해요. 무엇을 기대하고 살 수 있는지로 이어요." },
     ],
   },
   {
@@ -2504,38 +2526,80 @@ const SERMON_FORMS = [
     description:
       "문제와 은혜를 성경 안과 오늘 세상 안에서 각각 한 페이지씩 다룹니다.",
     stages: [
-      { title: "1쪽 · 성경 속 문제", role: "본문 안의 문제를 보여 준다 (설교 시간의 1/4)" },
-      { title: "2쪽 · 세상 속 문제", role: "같은 문제가 오늘 우리 삶에 있는 자리를 보여 준다 (1/4)" },
-      { title: "3쪽 · 성경 속 은혜", role: "본문 안의 은혜를 선포한다 (1/4)" },
-      { title: "4쪽 · 세상 속 은혜", role: "그 은혜가 오늘 삶에서 일어나는 자리를 보여 준다 (1/4)" },
+      { title: "1쪽 · 성경 속 문제", role: "본문 안의 문제를 보여 주세요 (설교 시간의 1/4)." },
+      { title: "2쪽 · 세상 속 문제", role: "같은 문제가 오늘 우리 삶 어디에 있는지 보여 주세요 (1/4)." },
+      { title: "3쪽 · 성경 속 은혜", role: "본문 안의 은혜를 선포하세요 (1/4)." },
+      { title: "4쪽 · 세상 속 은혜", role: "그 은혜가 오늘 삶에서 일어나는 자리를 보여 주세요 (1/4)." },
     ],
   },
 ];
 
 const SERMON_FORM_IDS = SERMON_FORMS.map((form) => form.id);
 
-// 걸음이 기대는 것 — 본문·설명·회중의 삶·예화 가운데 필요한 것만 고른다(롱 6장 Naming the Resources).
-const SERMON_MATERIALS = [
-  { id: "text", name: "본문", label: "어느 절, 어떤 말인가", hint: "본문이 말하는 것만 적으세요. 본문에서 이어 붙인 내 말은 '이 걸음에서 할 말'에 적으세요" },
-  { id: "explain", name: "설명", label: "무엇을 설명하고, 무엇을 근거로 미는가", hint: "개념·정의·논증이 필요한 걸음입니다" },
-  { id: "life", name: "회중의 삶", label: "누가, 어떤 자리에서, 무엇을 겪나", hint: "오늘 이 회중의 장면을 그립니다" },
-  { id: "image", name: "예화", label: "예화 — 종류를 고르세요", hint: "고르면 적는 칸과 주의할 점이 나옵니다" },
-];
+// 걸음이 기대는 것 — 롱 6장의 재료 목록은 열려 있고 위계가 없다. 네 칸으로 잘라 고르게 하지 않고
+// '이 걸음에 쓸 것' 한 칸에 자유롭게 적는다. 예화만 '쓴다면 어떤 종류인가'로 따로 묻는다.
 
-// 회중이 이 걸음 앞에 서 있는 자리(롱 6장 Measuring the Distance).
+// 이 걸음, 회중에게 필요한가요? — 롱 6장 Measuring the Distance.
+// 값 id(unknown/some/knows)는 그대로 두고 화면 이름만 '이 걸음이 시키는 일을 이미 하고 있나'로 바꿨다.
+// 고정 형태에서는 걸음을 지울 수 없으므로 '짧게 지나가기'로만 안내한다(설계 1-3).
 const SERMON_DISTANCES = [
-  { id: "unknown", name: "아직 모른다", note: "이 걸음이 필요합니다." },
-  { id: "some", name: "조금 안다", note: "한 걸음 더 밀어 줍니다." },
-  { id: "knows", name: "이미 안다", note: "이미 아는 것을 다시 설명하면 회중은 움직이지 않습니다. 줄이거나 지우세요." },
+  {
+    id: "unknown",
+    short: "아직",
+    name: "아직 — 여기서 시작해요",
+    note: "이 걸음이 필요해요. 회중이 처음 만나는 내용이니 차근히 풀어 주세요.",
+  },
+  {
+    id: "some",
+    short: "조금",
+    name: "조금 — 더 밀어 줘요",
+    note: "한 걸음 더 밀어 주면 됩니다. 이미 아는 부분은 짧게 하고, 모르는 쪽에 힘을 주세요.",
+  },
+  {
+    id: "knows",
+    short: "이미",
+    name: "이미 — 짧게 지나가요",
+    noteFixed:
+      "이미 아는 것을 다시 설명하면 지루해집니다. 설명은 한 줄로 줄이고 바로 다음 걸음으로 넘어가세요. 이 형태의 걸음은 지우지 않고 내용만 줄입니다.",
+    noteMovable: "이미 아는 것을 다시 설명하면 지루해집니다. 이 걸음은 줄이거나 지울 수 있어요.",
+  },
 ];
 
-// 넘기는 말의 다섯 관계(롱 7장). 고르면 그 관계의 말을 예로 보여 준다.
+// 고른 값에 따른 안내 한 줄. 고정 형태인지에 따라 달라진다 — 지울 수 있는 것은 움직임 설교뿐이다.
+function sermonDistanceNote(id, fixed = false) {
+  const item = SERMON_DISTANCES.find((distance) => distance.id === String(id ?? ""));
+  if (!item) return "";
+  if (item.id !== "knows") return item.note;
+  return fixed ? item.noteFixed : item.noteMovable;
+}
+
+// 넘기는 말의 다섯 관계(롱 7장). 앞의 셋은 접속사, 뒤의 둘은 생각의 움직임이라 두 묶음으로 나눈다.
+// 고르면 원서의 예시 표현을 그대로 보여 준다.
 const SERMON_CONNECTOR_TYPES = [
-  { id: "and", name: "그리고", example: "게다가, 또한, ~뿐 아니라" },
-  { id: "but", name: "그런데", example: "그러나, 그런데, 그렇지만" },
-  { id: "therefore", name: "그러므로", example: "그러므로, 그래서, ~이기 때문에" },
-  { id: "reconsider", name: "다시 보기", example: "다시 보면, 더 깊이 들어가면" },
-  { id: "new", name: "새 출발", example: "여기까지 두고, 진짜 질문은" },
+  { id: "and", name: "그리고", group: "continue", example: "더하는 말: 게다가 · 또한 · ~뿐 아니라" },
+  { id: "but", name: "그런데", group: "continue", example: "뒤집는 말: 그러나 · 하지만 · 반대로" },
+  { id: "therefore", name: "그러므로", group: "continue", example: "앞 때문에 뒤가 성립: 그래서 · 그러니 · ~이기 때문에" },
+  {
+    id: "reconsider",
+    name: "다시 짚기",
+    group: "turn",
+    example: "같은 것을 다른 각도에서: 다시 보면 · 더 깊이 들어가면 · 어쩌면",
+  },
+  {
+    id: "new",
+    name: "새 질문",
+    group: "turn",
+    example: "앞 흐름을 끊고 새 질문으로: 여기까지 두고 · 그런데 진짜 질문은 · 만약에",
+  },
+];
+
+const SERMON_CONNECTOR_GROUPS = [
+  { id: "continue", name: "이어 가기", hint: "" },
+  {
+    id: "turn",
+    name: "시선 바꾸기",
+    hint: "같은 것을 다른 각도에서 다시 보거나, 앞 흐름을 끊고 새 질문을 꺼낼 때",
+  },
 ];
 
 // 예화는 한 이름이 아니라 셋으로 나뉜다(롱 8장). 낱말만으로는 고를 수 없어 정의와 주의를 함께 둔다.
@@ -2543,7 +2607,7 @@ const SERMON_ILLUSTRATION_TYPES = [
   {
     id: "analogy",
     name: "유추",
-    definition: "무엇을 무엇에 비긴다 · 한 점만",
+    chip: "유추 — 비유로 이해",
     label: "무엇을 무엇에 비기나",
     hint: "같은 점은 어디 하나인가. 그 점만 비교하세요",
     caution: "같은 점을 늘리면 뜻이 엉뚱해집니다",
@@ -2552,7 +2616,7 @@ const SERMON_ILLUSTRATION_TYPES = [
   {
     id: "example",
     name: "실례",
-    definition: "실제로 그런 일 · 전체의 한 조각",
+    chip: "실례 — 실제 있던 일",
     label: "실제로 있었던 일인가",
     hint: "누가, 언제, 무엇을 했나. 그 일이 이 걸음의 말의 한 조각인 이유는 무엇인가",
     caution: "이 일이 복음 전체인 것처럼 말하지 않습니다. 지금은 미리 맛본 것입니다",
@@ -2561,7 +2625,7 @@ const SERMON_ILLUSTRATION_TYPES = [
   {
     id: "metaphor",
     name: "은유",
-    definition: "나란히 놓고 맡긴다 · 설명하지 않음",
+    chip: "은유 — 설명 없이 나란히",
     label: "경험과 개념을 나란히",
     hint: "설명을 붙이지 말고 그대로 두세요. 회중이 이어 붙이게 하세요",
     caution: "뜻을 정해 주려고 설명하면 힘이 빠집니다",
@@ -2573,28 +2637,29 @@ const SERMON_ILLUSTRATION_TYPES = [
 const SERMON_ILLUSTRATION_REMINDER =
   "지어낸 이야기는 '상상해 보세요'로 시작하세요. 빌려온 이야기는 출처를 밝히세요. 나를 주인공으로 세우지 마세요. 예화만 기억나고 이 걸음의 말이 잊히면 다시 고르세요.";
 
-// 걸음 카드의 다섯 칸. 같은 것을 「단계」와 「걸음」 두 이름으로 부르지 않는다(C4-B).
+// 걸음 카드의 세 칸. 같은 것을 「단계」와 「걸음」 두 이름으로 부르지 않는다(C4-B).
 const SERMON_STAGE_LABELS = {
   title: "이 걸음의 이름 (비워 두어도 됩니다)",
-  task: "이 걸음이 하는 일",
-  line: "이 걸음에서 할 말",
-  material: "이 걸음이 기대는 것",
-  distance: "회중은 지금 이 자리에 와 있나",
+  task: "이 걸음에서 할 일",
+  material: "이 걸음에 쓸 것",
+  distance: "이 걸음, 회중에게 필요한가요?",
   connector: "다음 걸음으로 넘기는 말",
 };
 
 const SERMON_STAGE_HINTS = {
-  line: "지금은 문장으로 적어도 됩니다. ①과 어긋나면 ①을 고치세요.",
-  materialEmpty: "이 걸음에 필요한 것만 고르세요. 예화나 본문을 꼭 넣지 않아도 됩니다.",
-  distanceEmpty: "이미 안다면 이 걸음은 줄이거나 지웁니다.",
-  connector: "앞을 닫고, 둘의 관계를 밝히고, 다음에 올 것을 예고하고, 회중이 가질 태도를 정합니다.",
+  distance: "이 걸음이 시키는 일을 회중이 이미 하고 있으면, 다시 설명하지 말고 짧게 지나가세요.",
+  distanceEmpty: "이미 아는 걸음이면 짧게 지나가요. 모르는 걸음이면 차근히 쌓아요.",
+  material:
+    "본문의 어느 절, 설명할 개념, 오늘 우리의 모습, 예화 가운데 이 걸음에 필요한 것을 자유롭게 적으세요. 예화를 꼭 넣어야 하는 것은 아닙니다. 지금은 비워 두어도 됩니다.",
+  illustration: "예화를 쓴다면 (선택)",
+  connector: "앞 걸음을 한 줄로 닫고, 다음 걸음이 앞과 어떻게 이어지는지 알려 주세요.",
   connectorLast: "마지막 걸음이라 넘길 곳이 없습니다.",
   connectorKept: "앞서 적어 둔 말은 지우지 않고 남겨 두었습니다: ",
 };
 
 // 3단계 맨 아래 — 걸음 다섯을 한 번에 본문에 대 보는 자리(설계 7-5).
 const SERMON_ANCHOR_HEADING = "뼈대 전체를 본문에 대 보기";
-const SERMON_ANCHOR_LABEL = "본문의 어느 말이 이 뼈대 전체를 떠받치나. 한 줄";
+const SERMON_ANCHOR_LABEL = "이 뼈대 전체를 받치는 본문 말씀 한 줄";
 const SERMON_ANCHOR_EXPORT_LABEL = "뼈대를 떠받치는 본문 한 줄";
 const SERMON_ANCHOR_HINT =
   "구성 설교의 1·2단계처럼 본문 없이 지나가는 걸음이 있습니다. 다만 뼈대 전체는 본문에 서 있어야 합니다.";
@@ -2616,7 +2681,7 @@ function text(value) {
   return String(value ?? "").trim();
 }
 
-// 설계 9-1 — 옛 파일의 says·illustration을 새 칸으로 옮긴다. 적은 것은 잃지 않는다.
+// 설계 9-1 — 옛 파일의 line은 ① 뒤에 이어 붙이고, says·illustration은 ②로 옮긴다. 적은 것은 잃지 않는다.
 // 둘 다 있으면 예화로 열고, 본문 근거는 같은 칸 뒤에 이어 붙인다.
 function createStage(saved = {}, title = "") {
   const source = record(saved);
@@ -2625,6 +2690,11 @@ function createStage(saved = {}, title = "") {
   // 고정된 형태의 이름은 형태가 정한다. 저장본에 묻은 옛 이름보다 지금의 정의를 쓴다.
   stage.title = String(title || source.title || "");
   for (const key of SERMON_MOVE_FIELDS) stage[key] = String(source[key] ?? "");
+
+  // 옛 두 칸(① 할 일 · ② 할 말)을 ① 한 칸으로 합친다. 적어 둔 줄은 ① 뒤에 그대로 남긴다.
+  const oldTask = String(source.task ?? "").trim();
+  const oldLine = text(source.line);
+  stage.task = oldLine && !oldTask.split("\n").includes(oldLine) ? [oldTask, oldLine].filter(Boolean).join("\n") : oldTask;
 
   const oldSays = text(source.says);
   const oldPicture = text(source.illustration);
@@ -2637,9 +2707,8 @@ function createStage(saved = {}, title = "") {
   // 새 모양으로만 저장한다 — 옛 키는 옮긴 뒤 지운다.
   delete stage.says;
   delete stage.illustration;
-  if (!SERMON_MATERIALS.some((material) => material.id === source.material)) {
-    stage.material = oldPicture ? "image" : oldSays ? "text" : "";
-  }
+  delete stage.line;
+  delete stage.material;
 
   // 예화 종류는 셋 중 하나만 담는다. 모르는 값은 비워 둔다.
   stage.illustrationType = SERMON_ILLUSTRATION_TYPES.some((type) => type.id === source.illustrationType)
@@ -2731,21 +2800,6 @@ function hasWrittenStages(sermon, formId) {
   return stagesForForm(sermon, formId).some(hasWrittenStage);
 }
 
-// 3단계 맨 아래가 세어 보이는 자리 — 고른 형태의 걸음 가운데 본문에 서 있는 것과 그렇지 않은 것.
-// 빈 걸음은 세지 않는다. 벌점이 아니라 확인이다(설계 7-5).
-function sermonStageAnchors(sermon) {
-  const form = sermonForm(sermon?.form);
-  if (!form) return { text: [], other: [] };
-  const textSteps = [];
-  const otherSteps = [];
-  stagesForForm(sermon, form.id).forEach((stage, index) => {
-    if (!hasWrittenStage(stage)) return;
-    if (stage.material === "text") textSteps.push(index + 1);
-    else otherSteps.push(index + 1);
-  });
-  return { text: textSteps, other: otherSteps };
-}
-
 function hasWrittenMeditation(meditation) {
   const source = record(meditation);
   return [...SERMON_MEDITATION_KEYS, SERMON_MEMO_KEY].some((key) => text(source[key]));
@@ -2802,22 +2856,17 @@ function illustrationName(id) {
 }
 
 function distanceName(id) {
-  return SERMON_DISTANCES.find((item) => item.id === String(id ?? ""))?.name ?? "";
+  return SERMON_DISTANCES.find((item) => item.id === String(id ?? ""))?.short ?? "";
 }
 
 function connectorName(id) {
   return SERMON_CONNECTOR_TYPES.find((item) => item.id === String(id ?? ""))?.name ?? "";
 }
 
-// 내보내기 소제목 — 고른 재료(예화면 종류까지)를 라벨에 밝힌다(설계 9-2).
+// 내보내기 라벨 — 예화 종류를 골랐으면 함께 밝힌다(설계 3-9).
 function stageMaterialHeading(stage) {
-  const material = SERMON_MATERIALS.find((item) => item.id === String(stage?.material ?? ""));
-  if (!material) return SERMON_STAGE_LABELS.material;
-  if (material.id === "image") {
-    const type = illustrationName(stage?.illustrationType);
-    return `${SERMON_STAGE_LABELS.material} (${material.name}${type ? ` · ${type}` : ""})`;
-  }
-  return `${SERMON_STAGE_LABELS.material} (${material.name})`;
+  const type = illustrationName(stage?.illustrationType);
+  return type ? `${SERMON_STAGE_LABELS.material} (예화 · ${type})` : SERMON_STAGE_LABELS.material;
 }
 
 function meditationLines(meditation) {
@@ -2840,12 +2889,10 @@ function stageLines(lines, form, stage, index) {
   if (form.id === "moves" && text(stage?.title)) lines.push(`- ${SERMON_STAGE_LABELS.title.replace(" (비워 두어도 됩니다)", "")}: ${text(stage.title)}`);
   const task = text(stage?.task);
   if (task) lines.push(`- ${SERMON_STAGE_LABELS.task}: ${task}`);
-  const spoken = text(stage?.line);
-  if (spoken) lines.push(`- ${SERMON_STAGE_LABELS.line}: ${spoken}`);
+  const distance = distanceName(stage?.distance);
+  if (distance) lines.push(`- ${SERMON_STAGE_LABELS.distance}: ${distance}`);
   const note = text(stage?.materialNote);
   if (note) lines.push(`- ${stageMaterialHeading(stage)}: ${note}`);
-  const distance = distanceName(stage?.distance);
-  if (distance) lines.push(`- 회중의 거리: ${distance}`);
   const connector = text(stage?.connector);
   const connectorType = connectorName(stage?.connectorType);
   if (connector) lines.push(`- ${SERMON_STAGE_LABELS.connector}${connectorType ? ` (${connectorType})` : ""}: ${connector}`);
@@ -2879,11 +2926,6 @@ function sermonMarkdownLines(sermon) {
   const anchor = text(sermon?.[SERMON_ANCHOR_KEY]);
   if (anchor) {
     lines.push(`### ${SERMON_ANCHOR_HEADING}`, "");
-    const anchors = sermonStageAnchors(sermon);
-    if (anchors.text.length || anchors.other.length) {
-      lines.push(`- 본문에서 나온 걸음: ${anchors.text.length ? anchors.text.join(" · ") : "없음"}`);
-      lines.push(`- 본문 없이 지나간 걸음: ${anchors.other.length ? anchors.other.join(" · ") : "없음"}`);
-    }
     lines.push(`- ${SERMON_ANCHOR_EXPORT_LABEL}: ${anchor}`, "");
   }
   for (const key of ["beginning", "ending"]) {
@@ -2939,9 +2981,8 @@ function stageBlock(form, stage, index) {
   const lines = [form.id === "moves" ? `걸음 ${index + 1}` : stageName];
   if (form.id === "moves" && text(stage?.title)) lines.push(`- 이 걸음의 이름: ${text(stage.title)}`);
   lines.push(`- ${SERMON_STAGE_LABELS.task}: ${text(stage?.task) || "(아직 비어 있음)"}`);
-  lines.push(`- ${SERMON_STAGE_LABELS.line}: ${text(stage?.line) || "(아직 비어 있음)"}`);
+  lines.push(`- ${SERMON_STAGE_LABELS.distance}: ${distanceName(stage?.distance) || "(아직 비어 있음)"}`);
   lines.push(`- ${stageMaterialHeading(stage)}: ${text(stage?.materialNote) || "(아직 비어 있음)"}`);
-  lines.push(`- 회중의 거리: ${distanceName(stage?.distance) || "(아직 비어 있음)"}`);
   const connectorType = connectorName(stage?.connectorType);
   lines.push(
     `- ${SERMON_STAGE_LABELS.connector}${connectorType ? ` (${connectorType})` : ""}: ${text(stage?.connector) || "(아직 비어 있음)"}`,
@@ -3030,11 +3071,6 @@ function buildSermonPrompt({
 
   // 3단계 맨 아래 칸 — 저장만 되고 넘기지 않는 칸을 두지 않는다(C4-F).
   lines.push("", `[${SERMON_ANCHOR_HEADING}]`);
-  if (chosen) {
-    const anchors = sermonStageAnchors(sermon);
-    lines.push(`본문에서 나온 걸음: ${anchors.text.length ? anchors.text.join(" · ") : "(아직 없음)"}`);
-    lines.push(`본문 없이 지나간 걸음: ${anchors.other.length ? anchors.other.join(" · ") : "(아직 없음)"}`);
-  }
   lines.push(line(SERMON_ANCHOR_EXPORT_LABEL, sermon?.[SERMON_ANCHOR_KEY]));
 
   lines.push("", "[서론과 결론]");
@@ -3053,7 +3089,7 @@ function formListLines() {
       const stages = form.stages.map((stage, stageIndex) => `${stageIndex + 1}. ${stage.title} — ${stage.role}`);
       lines.push(`   - 걸음: ${stages.join(" / ")}`);
     } else {
-      lines.push("   - 걸음: 걸음 수를 직접 정합니다. 걸음마다 이 걸음이 하는 일, 할 말, 기대는 것(본문·설명·회중의 삶·예화), 회중의 거리, 넘기는 말을 적습니다.");
+      lines.push("   - 걸음: 걸음 수를 직접 정합니다. 걸음마다 이 걸음에서 할 일, 이 걸음에 쓸 것, 다음 걸음으로 넘기는 말을 적습니다.");
     }
   });
   return lines;
@@ -3412,6 +3448,9 @@ const elements = {
   sermonBeginning: byId("sermon-beginning"), sermonEnding: byId("sermon-ending"),
   sermonQuestions: byId("sermon-questions"), sermonMemo: byId("sermon-memo"),
   sermonForm: byId("sermon-form"), sermonFormGuide: byId("sermon-form-guide"), sermonStages: byId("sermon-stages"),
+  sermonFormSummary: byId("sermon-form-summary"), sermonFormPicker: byId("sermon-form-picker"),
+  sermonFormToggle: byId("sermon-form-toggle"),
+  sermonMoveCountNote: byId("sermon-move-count-note"),
   sermonGoal: byId("sermon-goal"), sermonAnchor: byId("sermon-anchor"),
   copySermonFormPrompt: byId("copy-sermon-form-prompt"), sermonFormPromptStatus: byId("sermon-form-prompt-status"),
   sermonFormPromptEmpty: byId("sermon-form-prompt-empty"),
@@ -3547,6 +3586,8 @@ const SERMON_STEPS = [
 const SERMON_REFERENCE_PASSAGE = "passage";
 const SERMON_REFERENCE_SUMMARY = "summary";
 let sermonStep = 1;
+// 3단계 설교 형태 카드의 펼침 상태. 화면 상태이므로 저장하지 않는다(C4-N).
+let sermonFormExpanded = false;
 let sermonReferenceMode = SERMON_REFERENCE_PASSAGE;
 let sermonQuestionIndex = 0;
 const verseRows = new Map();
@@ -3851,7 +3892,7 @@ function sermonPriorGroups() {
     const form = sermonForm(state.sermon.form);
     const stages = stagesForForm(state.sermon, state.sermon.form);
     const items = stages.map((stage, index) => {
-      const lines = [stage.task, stage.line, stage.materialNote, stage.connector]
+      const lines = [stage.task, stage.materialNote, stage.connector]
         .map((value) => String(value ?? "").trim())
         .filter(Boolean);
       if (!lines.length) return null;
@@ -5420,7 +5461,7 @@ function renderSermonGoal() {
     .filter((item) => item.value);
   goal.classList.toggle("is-empty", !items.length);
   if (!items.length) {
-    goal.appendChild(sermonNoteLine("2단계에서 한 문장과 변화를 적으면 여기에 뜹니다. 걸음마다 이 자리로 돌아와 보세요."));
+    goal.appendChild(sermonNoteLine("2단계에서 한 문장과 변화를 적으면 여기에 뜹니다. 걸음을 적을 때마다 맨 위의 '설교가 말할 한 가지'와 '설교가 일으킬 변화'를 다시 보세요."));
     return;
   }
   for (const item of items) {
@@ -5432,6 +5473,16 @@ function renderSermonGoal() {
     line.append(label, value);
     goal.appendChild(line);
   }
+}
+
+// 고르면 접는다 — 형태는 고르는 도구다. 고른 뒤 작업 화면은 걸음이 중심이어야 한다(설계 3-3).
+// 펼침·접힘은 화면 상태이지 저장 값이 아니다(C4-N).
+function formCardLabel(form) {
+  return `${form.name} — ${form.source}`;
+}
+
+function formStepCount(form) {
+  return form.fixed ? `걸음 ${form.stages.length}개` : "걸음 수는 내가 정함";
 }
 
 function renderSermonFormPicker() {
@@ -5453,16 +5504,54 @@ function renderSermonFormPicker() {
     radio.addEventListener("change", () => handleSermonFormChange(form.id));
     const name = document.createElement("strong");
     name.className = "sermon-form-name";
-    name.textContent = `${form.name} — ${form.source}`;
+    name.textContent = formCardLabel(form);
     const tagline = document.createElement("span");
     tagline.className = "sermon-form-tagline";
     tagline.textContent = `이런 본문에: ${form.tagline}`;
     const steps = document.createElement("span");
     steps.className = "sermon-form-steps";
-    steps.textContent = form.fixed ? `걸음 ${form.stages.length}` : "걸음 수 직접";
+    steps.textContent = form.fixed ? `걸음 ${form.stages.length}` : "걸음 수는 내가 정함";
     card.append(radio, name, tagline, steps);
     container.appendChild(card);
   }
+}
+
+// 고른 뒤의 한 줄 요약. 다시 고르려면 '형태 바꾸기'를 누른다.
+function renderSermonFormSummary(form) {
+  const host = elements.sermonFormSummary;
+  if (!host) return false;
+  host.replaceChildren();
+  if (!form) return false;
+  const line = document.createElement("span");
+  line.className = "sermon-form-summary-line";
+  line.textContent = `${formCardLabel(form)} · ${formStepCount(form)}`;
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.id = "sermon-form-toggle";
+  toggle.className = "secondary sermon-form-toggle";
+  toggle.textContent = sermonFormExpanded ? "닫기" : "형태 바꾸기";
+  toggle.setAttribute("aria-expanded", String(sermonFormExpanded));
+  toggle.setAttribute("aria-controls", "sermon-form-picker");
+  toggle.addEventListener("click", handleSermonFormToggle);
+  host.append(line, toggle);
+  elements.sermonFormToggle = toggle;
+  return true;
+}
+
+// 고른 형태가 있으면 접힌 채로 시작한다. 고르지 않았으면 카드를 늘 펼쳐 둔다.
+function renderSermonFormState() {
+  const form = sermonForm(state.sermon.form);
+  if (!form) sermonFormExpanded = true;
+  const summaryShown = renderSermonFormSummary(form);
+  elements.sermonFormSummary?.classList.toggle("hidden", !summaryShown);
+  elements.sermonFormPicker?.classList.toggle("hidden", Boolean(form) && !sermonFormExpanded);
+  elements.sermonFormGuide?.classList.toggle("hidden", Boolean(form) && !sermonFormExpanded);
+}
+
+function handleSermonFormToggle() {
+  sermonFormExpanded = !sermonFormExpanded;
+  renderSermonFormState();
+  focusFormToggle();
 }
 
 function renderSermonFormGuide(form) {
@@ -5515,10 +5604,13 @@ function renderSermonFormGuide(form) {
 function sermonStageTextField({ id, label, hint, placeholder, ariaLabel, value, onInput, className = "" }) {
   const field = document.createElement("div");
   field.className = `field${className ? ` ${className}` : ""}`;
-  const labelEl = document.createElement("label");
-  labelEl.setAttribute("for", id);
-  labelEl.textContent = label;
-  field.appendChild(labelEl);
+  // 라벨이 없으면 칸 이름은 box의 라벨이 한다. 입력칸에는 aria-label만 붙인다.
+  if (label) {
+    const labelEl = document.createElement("label");
+    labelEl.setAttribute("for", id);
+    labelEl.textContent = label;
+    field.appendChild(labelEl);
+  }
   if (hint) {
     const note = document.createElement("p");
     note.className = "muted";
@@ -5564,26 +5656,24 @@ function sermonChipRow({ ariaLabel, options, current, datasetKey, onPick, textOf
   return row;
 }
 
-// 예화를 고른 걸음에만 붙는 칸. 종류를 고르면 적을 것과 주의할 점이 그 종류에 맞게 바뀐다(롱 8장).
-function sermonIllustrationField(form, stage, index, ariaName) {
+// 예화를 '쓴다면' 고르는 선택 줄. 고르면 그 종류의 힌트·주의·원서 예가 위에 뜨고,
+// 적는 곳은 ② '이 걸음에 쓸 것' 한 칸이다(설계 3-4·3-6).
+function sermonIllustrationPicker(form, stage, index, ariaName) {
   const wrapper = document.createElement("div");
-  wrapper.className = "field sermon-example";
-  const type = SERMON_ILLUSTRATION_TYPES.find((item) => item.id === stage.illustrationType) ?? null;
+  wrapper.className = "sermon-example";
   const chipsLabel = document.createElement("p");
   chipsLabel.className = "sermon-field-label";
-  chipsLabel.textContent = "예화 종류";
+  chipsLabel.textContent = SERMON_STAGE_HINTS.illustration;
   wrapper.appendChild(chipsLabel);
-  wrapper.appendChild(sermonNoteLine(
-    "유추는 이해시키고, 실례는 맛보게 하고, 은유는 새 뜻을 만듭니다. 셋은 적을 것이 다릅니다.",
-  ));
   wrapper.appendChild(sermonChipRow({
     ariaLabel: `${ariaName} 예화 종류`,
     options: SERMON_ILLUSTRATION_TYPES,
     current: stage.illustrationType,
     datasetKey: "sermonIllustration",
     onPick: (id) => handleSermonStagePick(form.id, stage.id, { illustrationType: stage.illustrationType === id ? "" : id }, { datasetKey: "sermonIllustration", id }),
-    textOf: (option) => `${option.name} — ${option.definition}`,
+    textOf: (option) => option.chip,
   }));
+  const type = SERMON_ILLUSTRATION_TYPES.find((item) => item.id === stage.illustrationType) ?? null;
   if (!type) return wrapper;
 
   const label = document.createElement("p");
@@ -5592,20 +5682,37 @@ function sermonIllustrationField(form, stage, index, ariaName) {
   wrapper.appendChild(label);
   wrapper.appendChild(sermonNoteLine(type.hint));
   wrapper.appendChild(sermonNoteLine(type.caution, "sermon-caution"));
-  const textarea = document.createElement("textarea");
-  const inputId = `sermon-stage-${form.id}-${index + 1}-illustration`;
-  textarea.id = inputId;
-  textarea.setAttribute("aria-label", `${ariaName} 예화 ${type.name} — ${type.label}`);
-  textarea.value = stage.materialNote ?? "";
-  textarea.addEventListener("input", () => handleSermonStageInput(form.id, stage.id, { materialNote: textarea.value }));
-  enableAutoGrow(textarea);
-  wrapper.appendChild(textarea);
-  wrapper.appendChild(sermonNoteLine(`원서의 예 — ${type.example}`));
+  wrapper.appendChild(sermonNoteLine(`원서의 예 — ${type.example}`, "sermon-stage-example"));
   wrapper.appendChild(sermonNoteLine(SERMON_ILLUSTRATION_REMINDER));
   return wrapper;
 }
 
-// 걸음 카드 — 일 → 할 말 → 기대는 것 → 거리 → 넘기는 말. 롱 6장의 다듬기 순서를 그대로 따른다.
+// 넘기는 말의 칩 — 접속사 셋('이어 가기')과 생각의 움직임 둘('시선 바꾸기')을 나누어 놓는다.
+function sermonConnectorChips(form, stage, ariaName) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "sermon-connector-groups";
+  for (const group of SERMON_CONNECTOR_GROUPS) {
+    const row = document.createElement("div");
+    row.className = "sermon-connector-group";
+    const groupLabel = document.createElement("p");
+    groupLabel.className = "sermon-group-label";
+    groupLabel.textContent = group.name;
+    row.appendChild(groupLabel);
+    if (group.hint) row.appendChild(sermonNoteLine(group.hint));
+    row.appendChild(sermonChipRow({
+      ariaLabel: `${ariaName} ${group.name}`,
+      options: SERMON_CONNECTOR_TYPES.filter((type) => type.group === group.id),
+      current: stage.connectorType,
+      datasetKey: "sermonConnector",
+      onPick: (id) => handleSermonStagePick(form.id, stage.id, { connectorType: stage.connectorType === id ? "" : id }, { datasetKey: "sermonConnector", id }),
+    }));
+    wrapper.appendChild(row);
+  }
+  return wrapper;
+}
+
+// 걸음 카드 — ① 할 일 → ② 쓸 것 → ③ 넘기는 말, 세 칸(설계 3-4).
+// 롱의 '걸음'은 과제 하나를 적는 한 칸이다. 할 일과 할 말을 나누지 않는다(5장 Moves).
 function sermonStageCard(form, stage, index, total) {
   const ariaName = sermonStageName(form, index);
   const card = document.createElement("section");
@@ -5641,113 +5748,89 @@ function sermonStageCard(form, stage, index, total) {
     card.appendChild(field);
   }
 
-  // ① 이 걸음이 하는 일 — 고정 형태는 형태가 이미 말했으므로 그 한 줄만 붙인다.
+  // ① 이 걸음에서 할 일 — 고정 형태는 그 걸음의 역할이 곧 안내다.
+  const taskBox = document.createElement("div");
+  taskBox.className = "sermon-box sermon-box-task";
+  const taskLabel = document.createElement("p");
+  taskLabel.className = "sermon-field-label";
+  taskLabel.textContent = `① ${SERMON_STAGE_LABELS.task}`;
+  taskBox.appendChild(taskLabel);
   const stageDefinition = form.fixed ? form.stages[index] ?? {} : {};
-  const taskHint = form.fixed
-    ? [stageDefinition.role, stageDefinition.example ? `예: ${stageDefinition.example}` : ""].filter(Boolean).join(" ")
-    : form.hint;
-  card.appendChild(sermonStageTextField({
-    id: `sermon-stage-${form.id}-${index + 1}-task`,
-    label: `① ${SERMON_STAGE_LABELS.task}`,
-    hint: taskHint,
-    placeholder: form.fixed ? "" : form.placeholder,
-    ariaLabel: `${ariaName} ${SERMON_STAGE_LABELS.task}`,
-    value: stage.task ?? "",
-    onInput: (value) => handleSermonStageInput(form.id, stage.id, { task: value }),
-  }));
-
-  // ② 이 걸음에서 할 말
-  card.appendChild(sermonStageTextField({
-    id: `sermon-stage-${form.id}-${index + 1}-line`,
-    label: `② ${SERMON_STAGE_LABELS.line}`,
-    hint: SERMON_STAGE_HINTS.line,
-    ariaLabel: `${ariaName} ${SERMON_STAGE_LABELS.line}`,
-    value: stage.line ?? "",
-    onInput: (value) => handleSermonStageInput(form.id, stage.id, { line: value }),
-  }));
-
-  // ③ 이 걸음이 기대는 것 — 필요한 것만 고르고, 고른 칸만 아래에 열린다.
-  const material = SERMON_MATERIALS.find((item) => item.id === stage.material) ?? null;
-  const materialField = document.createElement("div");
-  materialField.className = "field sermon-material";
-  const materialLabel = document.createElement("p");
-  materialLabel.className = "sermon-field-label";
-  materialLabel.textContent = `③ ${SERMON_STAGE_LABELS.material}`;
-  materialField.appendChild(materialLabel);
-  let materialHint = SERMON_STAGE_HINTS.materialEmpty;
-  if (material?.id === "image") materialHint = "예화 종류를 고르면 적는 칸과 주의할 점이 나옵니다";
-  else if (material) materialHint = material.hint;
-  materialField.appendChild(sermonNoteLine(materialHint));
-  if (!material) {
-    materialField.appendChild(sermonNoteLine("고른 것의 칸이 아래에 열립니다."));
+  if (form.fixed) {
+    if (stageDefinition.role) taskBox.appendChild(sermonNoteLine(stageDefinition.role));
+    if (stageDefinition.criterion) taskBox.appendChild(sermonNoteLine(`기준 — ${stageDefinition.criterion}`));
+    if (stageDefinition.example) taskBox.appendChild(sermonNoteLine(`예 — ${stageDefinition.example}`, "sermon-stage-example"));
+  } else {
+    taskBox.appendChild(sermonNoteLine(form.hint));
   }
-  materialField.appendChild(sermonChipRow({
-    ariaLabel: `${ariaName} ${SERMON_STAGE_LABELS.material} 고르기`,
-    options: SERMON_MATERIALS,
-    current: stage.material,
-    datasetKey: "sermonMaterial",
-    onPick: (id) => handleSermonStagePick(form.id, stage.id, { material: stage.material === id ? "" : id }, { datasetKey: "sermonMaterial", id }),
-  }));
-  if (material?.id === "image") {
-    materialField.appendChild(sermonIllustrationField(form, stage, index, ariaName));
-  } else if (material) {
-    materialField.appendChild(sermonStageTextField({
-      id: `sermon-stage-${form.id}-${index + 1}-material`,
-      label: material.label,
-      ariaLabel: `${ariaName} ${SERMON_STAGE_LABELS.material} — ${material.name}`,
-      value: stage.materialNote ?? "",
-      onInput: (value) => handleSermonStageInput(form.id, stage.id, { materialNote: value }),
-    }));
-  }
-  card.appendChild(materialField);
 
-  // ④ 회중은 지금 이 자리에 와 있나 — 고른 값에 따라 아래 문장이 달라진다(롱 6장).
+  // ①-점검 이 걸음, 회중에게 필요한가요? — 고른 값에 따라 안내가 달라진다(롱 6장).
   const distance = SERMON_DISTANCES.find((item) => item.id === stage.distance) ?? null;
-  const distanceField = document.createElement("div");
-  distanceField.className = "field sermon-distance";
+  const distanceBlock = document.createElement("div");
+  distanceBlock.className = "sermon-distance";
   const distanceLabel = document.createElement("p");
   distanceLabel.className = "sermon-field-label";
-  distanceLabel.textContent = `④ ${SERMON_STAGE_LABELS.distance}`;
-  distanceField.appendChild(distanceLabel);
-  distanceField.appendChild(sermonChipRow({
-    ariaLabel: `${ariaName} 회중의 거리`,
+  distanceLabel.textContent = SERMON_STAGE_LABELS.distance;
+  distanceBlock.appendChild(distanceLabel);
+  distanceBlock.appendChild(sermonNoteLine(SERMON_STAGE_HINTS.distance));
+  distanceBlock.appendChild(sermonChipRow({
+    ariaLabel: `${ariaName} ${SERMON_STAGE_LABELS.distance}`,
     options: SERMON_DISTANCES,
     current: stage.distance,
     datasetKey: "sermonDistance",
     onPick: (id) => handleSermonStagePick(form.id, stage.id, { distance: stage.distance === id ? "" : id }, { datasetKey: "sermonDistance", id }),
   }));
-  distanceField.appendChild(sermonNoteLine(
-    distance ? distance.note : SERMON_STAGE_HINTS.distanceEmpty,
-    distance?.id === "knows" ? "sermon-caution" : "muted",
-  ));
-  card.appendChild(distanceField);
+  const distanceText = distance ? sermonDistanceNote(distance.id, form.fixed) : SERMON_STAGE_HINTS.distanceEmpty;
+  distanceBlock.appendChild(sermonNoteLine(distanceText, distance?.id === "knows" ? "sermon-caution" : "muted"));
+  taskBox.appendChild(distanceBlock);
 
-  // ⑤ 다음 걸음으로 넘기는 말 — 마지막 걸음에는 넘길 곳이 없어 칸을 감추고 이유를 적는다(C4-J).
+  taskBox.appendChild(sermonStageTextField({
+    id: `sermon-stage-${form.id}-${index + 1}-task`,
+    label: "",
+    placeholder: form.fixed ? "" : form.placeholder,
+    ariaLabel: `${ariaName} ${SERMON_STAGE_LABELS.task}`,
+    value: stage.task ?? "",
+    onInput: (value) => handleSermonStageInput(form.id, stage.id, { task: value }),
+  }));
+  card.appendChild(taskBox);
+
+  // ② 이 걸음에 쓸 것 — 자유 입력 한 칸. 네 재료 칩 대신 예화만 '쓴다면'으로 묻는다.
+  const materialBox = document.createElement("div");
+  materialBox.className = "sermon-box sermon-box-material";
+  const materialLabel = document.createElement("p");
+  materialLabel.className = "sermon-field-label";
+  materialLabel.textContent = `② ${SERMON_STAGE_LABELS.material}`;
+  materialBox.appendChild(materialLabel);
+  materialBox.appendChild(sermonNoteLine(SERMON_STAGE_HINTS.material));
+  materialBox.appendChild(sermonIllustrationPicker(form, stage, index, ariaName));
+  materialBox.appendChild(sermonStageTextField({
+    id: `sermon-stage-${form.id}-${index + 1}-material`,
+    label: "",
+    ariaLabel: `${ariaName} ${SERMON_STAGE_LABELS.material}`,
+    value: stage.materialNote ?? "",
+    onInput: (value) => handleSermonStageInput(form.id, stage.id, { materialNote: value }),
+  }));
+  card.appendChild(materialBox);
+
+  // ③ 다음 걸음으로 넘기는 말 — 마지막 걸음에는 넘길 곳이 없어 칸을 감추고 이유를 적는다(C4-J).
   const last = index === total - 1;
-  const connectorField = document.createElement("div");
-  connectorField.className = "field sermon-connector";
+  const connectorBox = document.createElement("div");
+  connectorBox.className = "sermon-box sermon-box-connector";
   const connectorLabel = document.createElement("p");
   connectorLabel.className = "sermon-field-label";
-  connectorLabel.textContent = `⑤ ${SERMON_STAGE_LABELS.connector}`;
+  connectorLabel.textContent = `③ ${SERMON_STAGE_LABELS.connector}`;
+  connectorBox.appendChild(connectorLabel);
   if (last) {
-    connectorField.appendChild(connectorLabel);
-    connectorField.appendChild(sermonNoteLine(SERMON_STAGE_HINTS.connectorLast));
+    connectorBox.appendChild(sermonNoteLine(SERMON_STAGE_HINTS.connectorLast));
     if (String(stage.connector ?? "").trim()) {
-      connectorField.appendChild(sermonNoteLine(`${SERMON_STAGE_HINTS.connectorKept}${stage.connector}`));
+      connectorBox.appendChild(sermonNoteLine(`${SERMON_STAGE_HINTS.connectorKept}${stage.connector}`));
     }
   } else {
-    connectorField.appendChild(connectorLabel);
-    connectorField.appendChild(sermonNoteLine(SERMON_STAGE_HINTS.connector));
-    connectorField.appendChild(sermonChipRow({
-      ariaLabel: `${ariaName} 넘기는 말의 관계`,
-      options: SERMON_CONNECTOR_TYPES,
-      current: stage.connectorType,
-      datasetKey: "sermonConnector",
-      onPick: (id) => handleSermonStagePick(form.id, stage.id, { connectorType: stage.connectorType === id ? "" : id }, { datasetKey: "sermonConnector", id }),
-    }));
+    connectorBox.appendChild(sermonNoteLine(SERMON_STAGE_HINTS.connector));
+    connectorBox.appendChild(sermonConnectorChips(form, stage, ariaName));
     const connectorType = SERMON_CONNECTOR_TYPES.find((item) => item.id === stage.connectorType) ?? null;
-    if (connectorType) connectorField.appendChild(sermonNoteLine(`예: ${connectorType.example}`));
-    connectorField.appendChild(sermonStageTextField({
+    if (connectorType) connectorBox.appendChild(sermonNoteLine(connectorType.example, "sermon-connector-example"));
+    connectorBox.appendChild(sermonStageTextField({
       id: `sermon-stage-${form.id}-${index + 1}-connector`,
       label: "넘기는 말",
       ariaLabel: `${ariaName} ${SERMON_STAGE_LABELS.connector}`,
@@ -5755,7 +5838,7 @@ function sermonStageCard(form, stage, index, total) {
       onInput: (value) => handleSermonStageInput(form.id, stage.id, { connector: value }),
     }));
   }
-  card.appendChild(connectorField);
+  card.appendChild(connectorBox);
   return card;
 }
 
@@ -5788,15 +5871,10 @@ function renderSermonAnchor() {
   const heading = document.createElement("h4");
   heading.textContent = SERMON_ANCHOR_HEADING;
   host.appendChild(heading);
-  const anchors = sermonStageAnchors(state.sermon);
   const reference = verseReference(state.passage, state.start, state.end);
   const summary = document.createElement("div");
   summary.className = "sermon-anchor-summary";
-  const rows = [
-    ["이 뼈대가 선 본문", reference || "(본문 범위를 아직 정하지 않았습니다)"],
-    ["본문에서 나온 걸음", anchors.text.length ? anchors.text.join(" · ") : "아직 없습니다"],
-    ["본문 없이 지나간 걸음", anchors.other.length ? anchors.other.join(" · ") : "없습니다"],
-  ];
+  const rows = [["이 뼈대가 선 본문", reference || "(본문 범위를 아직 정하지 않았습니다)"]];
   for (const [labelText, valueText] of rows) {
     const row = document.createElement("p");
     const label = document.createElement("strong");
@@ -5824,6 +5902,8 @@ function renderSermonFields() {
   renderSermonGoal();
   renderSermonFormPicker();
   renderSermonFormGuide(sermonForm(state.sermon.form));
+  renderSermonFormState();
+  renderSermonMoveCountNote();
   renderSermonStages();
   renderSermonQuestionIndicator();
   renderSermonStepState();
@@ -5831,22 +5911,37 @@ function renderSermonFields() {
   fitAutoGrowTextareas(document);
 }
 
+// 움직임 설교에만 '걸음 수는 한 문장·한 가지·변화가 정한다' 두 문장을 남긴다(설계 3-5).
+function renderSermonMoveCountNote() {
+  const form = sermonForm(state.sermon.form);
+  elements.sermonMoveCountNote?.classList.toggle("hidden", Boolean(form?.fixed));
+}
+
 function handleSermonFormChange(formId = "") {
   state.sermon = setSermonForm(state.sermon, formId);
+  // 고르면 접는다 — 고른 뒤의 작업 화면은 걸음이 중심이다(설계 3-3).
+  sermonFormExpanded = false;
   renderSermonFormPicker();
-  // 다시 그려도 고른 카드의 라디오로 초점을 돌려 둔다 — 키보드로 형태를 고를 때 초점을 잃지 않게.
-  focusFormRadio(formId);
   renderSermonFormGuide(sermonForm(state.sermon.form));
+  renderSermonFormState();
+  renderSermonMoveCountNote();
   renderSermonStages();
   fitAutoGrowTextareas(document);
   renderSermonPromptAvailability();
   saveState();
+  // 접힌 뒤 초점은 '형태 바꾸기' 버튼에 둔다 — 감춘 라디오에 두면 초점이 사라진다.
+  focusFormToggle();
 }
 
-function focusFormRadio(formId) {
-  const card = [...elements.sermonForm.children].find((item) => String(item?.dataset?.sermonForm) === String(formId));
-  const radio = card?.children?.[0];
-  if (typeof radio?.focus === "function") radio.focus();
+function focusFormToggle() {
+  const toggle = [...(elements.sermonFormSummary?.children ?? [])].find((child) => child?.id === "sermon-form-toggle");
+  if (toggle) elements.sermonFormToggle = toggle;
+  if (sermonFormExpanded) {
+    const first = [...(elements.sermonForm?.children ?? [])][0]?.children?.[0];
+    if (typeof first?.focus === "function") first.focus();
+    return;
+  }
+  if (typeof elements.sermonFormToggle?.focus === "function") elements.sermonFormToggle.focus();
 }
 
 // 글자를 칠 때는 카드를 다시 그리지 않는다 — 커서가 튀지 않게 상태만 저장한다.

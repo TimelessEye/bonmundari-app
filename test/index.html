@@ -5834,11 +5834,19 @@ function renderSermonFields() {
 function handleSermonFormChange(formId = "") {
   state.sermon = setSermonForm(state.sermon, formId);
   renderSermonFormPicker();
+  // 다시 그려도 고른 카드의 라디오로 초점을 돌려 둔다 — 키보드로 형태를 고를 때 초점을 잃지 않게.
+  focusFormRadio(formId);
   renderSermonFormGuide(sermonForm(state.sermon.form));
   renderSermonStages();
   fitAutoGrowTextareas(document);
   renderSermonPromptAvailability();
   saveState();
+}
+
+function focusFormRadio(formId) {
+  const card = [...elements.sermonForm.children].find((item) => String(item?.dataset?.sermonForm) === String(formId));
+  const radio = card?.children?.[0];
+  if (typeof radio?.focus === "function") radio.focus();
 }
 
 // 글자를 칠 때는 카드를 다시 그리지 않는다 — 커서가 튀지 않게 상태만 저장한다.

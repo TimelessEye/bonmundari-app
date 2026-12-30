@@ -158,6 +158,9 @@
         <div class="guide"><p>결론이 완성되면 이 질문을 다른 AI에 붙여넣으세요. 넘기면 본문·골격·틀·카드·읽은 것·적용·결론 세 층이 함께 나갑니다.</p></div>
         <p id="critique-empty" class="muted">세 층에 적은 것이 아직 없습니다. 위에 결론을 적으면 여기서 외부 비판 검토 질문을 복사할 수 있습니다.</p>
         <div class="toolbar"><button id="copy-critique-prompt" type="button" class="hidden">외부 비판 검토 질문 복사</button><span id="critique-status" class="status" aria-live="polite"></span></div>
+        <div class="toolbar"><button id="copy-critique-revision-request" type="button" class="secondary">비판 반영 요청 복사</button><span id="critique-revision-status" class="status" aria-live="polite"></span></div>
+        <p class="muted">외부 비판 검토를 받은 같은 AI 대화창에 이어서 붙여넣으세요. 내 워딩을 살리고 꼭 고칠 곳만 최소 수정해 달라는 요청입니다.</p>
+        <div class="field"><label for="conclusion-critique-revised">비판을 반영한 최소 수정본 (교정 주석본)</label><p class="muted">기존 결론을 덮어쓰지 않고, 비평을 받아 최소 수정한 본을 따로 두는 칸입니다. 설교문을 쓸 때 참고하세요.</p><textarea data-auto-grow id="conclusion-critique-revised" data-conclusion="critiqueRevised"></textarea></div>
       </section>
     </section>
   </main>
@@ -1917,12 +1920,17 @@ const CONCLUSION_LAYERS = [
 const BACKGROUND_WITHOUT_CARDS_MESSAGE =
   "배경 자료가 제시한 것이 아직 하나도 없는데 이 칸이 채워져 있습니다. 자료 없이 내린 판단은 지어낸 것일 수 있습니다.";
 
+// 외부 비판을 받은 같은 대화창에 이어 붙여넣는 고정 요청문. 사용자가 확정한 문구라 한 글자도 바꾸지 않는다.
+const CRITIQUE_REVISION_REQUEST =
+  "내 워딩은 최대한 살리고, 방금 비평 기준으로 꼭 고칠 곳만 최소 수정해 줘. 고친 부분과 새로 넣은 부분은 굵은 글씨로 표시해 줘.";
+
 // 저장 파일에 있는 칸은 그대로 들고 온다. 이 앱이 모르는 칸도 잃지 않는다.
 function createConclusion(saved = {}) {
   const source = saved !== null && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
   const conclusion = { ...source };
   for (const layer of CONCLUSION_LAYERS) conclusion[layer.key] = String(source[layer.key] ?? "");
   conclusion.basis = String(source.basis ?? "");
+  conclusion.critiqueRevised = String(source.critiqueRevised ?? "");
   return conclusion;
 }
 
@@ -2109,6 +2117,11 @@ function conclusionMarkdownLines(conclusion, closing = "") {
 
 function hasWrittenClosing(closing) {
   return Boolean(critiqueText(closing));
+}
+
+// 비판을 반영한 최소 수정본은 결론 세 층을 대신하지 않는다. 따로 적혔는지만 센다.
+function hasWrittenCritiqueRevised(conclusion) {
+  return Boolean(critiqueText(conclusion?.critiqueRevised));
 }
 
 // §8 Application — 구간 단위가 아니라 본문 전체 하나. 전부 타이핑만 받는다(§6.2).
@@ -2329,6 +2342,9 @@ const elements = {
   showConclusionParagraph: byId("show-conclusion-paragraph"), conclusionParagraphArea: byId("conclusion-paragraph"),
   conclusionParagraphStatus: byId("conclusion-paragraph-status"), copyCritiquePrompt: byId("copy-critique-prompt"),
   critiqueEmpty: byId("critique-empty"), critiqueStatus: byId("critique-status"),
+  conclusionCritiqueRevised: byId("conclusion-critique-revised"),
+  copyCritiqueRevisionRequest: byId("copy-critique-revision-request"),
+  critiqueRevisionStatus: byId("critique-revision-status"),
 };
 
 const state = {
@@ -3188,7 +3204,7 @@ function renderQuestionList() {
   syncResearchCards();
 }
 
-async function copyText(text, statusElement) {
+async function copyText(text, statusElement, successMessage = "복사했습니다.") {
   if (!text.trim()) {
     statusElement.textContent = "복사할 내용이 없습니다.";
     return;
@@ -3203,7 +3219,7 @@ async function copyText(text, statusElement) {
     document.execCommand("copy");
     helper.remove();
   }
-  statusElement.textContent = "복사했습니다.";
+  statusElement.textContent = successMessage;
 }
 
 // §6.2 — 두 번째 구역과 화면 3은 붙여넣기를 막는다. 막을 때는 왜 막는지 알린다.
@@ -3576,6 +3592,7 @@ function renderConclusionFields() {
   for (const [key, input] of conclusionLayerInputs()) input.value = state.conclusion[key] ?? "";
   elements.conclusionBasis.value = state.conclusion.basis ?? "";
   elements.closing.value = state.closing ?? "";
+  elements.conclusionCritiqueRevised.value = state.conclusion.critiqueRevised ?? "";
   renderBackgroundWarning();
   renderCritiqueAvailability();
   fitAutoGrowTextareas(document);
@@ -3625,6 +3642,12 @@ function handleClosingInput() {
   saveState();
 }
 
+// 비판을 반영한 최소 수정본. 기존 결론 세 층을 건드리지 않고 따로 저장한다.
+function handleCritiqueRevisionInput() {
+  state.conclusion.critiqueRevised = elements.conclusionCritiqueRevised.value;
+  saveState();
+}
+
 function openConclusion() {
   renderConclusionFields();
   elements.screen4.classList.remove("hidden");
@@ -3634,7 +3657,7 @@ function openConclusion() {
 }
 
 function hasScreenFourContent() {
-  return hasWrittenConclusion(state.conclusion) || hasWrittenClosing(state.closing);
+  return hasWrittenConclusion(state.conclusion) || hasWrittenClosing(state.closing) || hasWrittenCritiqueRevised(state.conclusion);
 }
 
 // §9.3 — 결론만 넘기지 않는다. 본문·골격·틀·카드·읽은 것·적용을 함께 넘긴다.
@@ -3656,6 +3679,15 @@ function copyCritiquePrompt() {
     conclusion: state.conclusion,
   });
   copyText(prompt, elements.critiqueStatus);
+}
+
+// 외부 비판을 받은 같은 대화창에 이어 붙여넣는 고정 요청문을 복사한다.
+function copyCritiqueRevisionRequest() {
+  return copyText(
+    CRITIQUE_REVISION_REQUEST,
+    elements.critiqueRevisionStatus,
+    "복사했습니다. 비평을 받은 같은 대화창에 붙여넣으세요.",
+  );
 }
 
 function updateNames() {
@@ -3805,6 +3837,7 @@ function resetStatuses() {
   elements.conclusionMessage.textContent = "";
   elements.conclusionParagraphStatus.textContent = "";
   elements.critiqueStatus.textContent = "";
+  elements.critiqueRevisionStatus.textContent = "";
   elements.readingTransfer.textContent = "";
   elements.applicationTransfer.textContent = "";
 }
@@ -3900,6 +3933,8 @@ elements.conclusionBasis.addEventListener("input", () => { state.conclusion.basi
 elements.closing.addEventListener("input", handleClosingInput);
 elements.showConclusionParagraph.addEventListener("click", renderConclusionParagraph);
 elements.copyCritiquePrompt.addEventListener("click", copyCritiquePrompt);
+elements.copyCritiqueRevisionRequest.addEventListener("click", copyCritiqueRevisionRequest);
+elements.conclusionCritiqueRevised.addEventListener("input", handleCritiqueRevisionInput);
 document.querySelectorAll('[name="has-code"]').forEach((radio) => radio.addEventListener("change", handleHasCodeChange));
 for (const input of applicationInputs()) {
   input.addEventListener("input", () => { state.application[input.dataset.application] = input.value; saveState(); });

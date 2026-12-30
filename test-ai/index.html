@@ -238,7 +238,8 @@
     .sticky-shell{top:var(--bar-h)}
     .reparse-choice p{margin:0 0 8px}
     .zone-ai{background:#f6f6f3;border:1px dashed #98a39a}
-    .ai-draft-fill .field,.ai-draft-fill .toolbar{margin:12px 0}
+    .draft-step+.draft-step{padding-top:18px;margin-top:18px;border-top:1px solid var(--line)}
+    .draft-step .toolbar{margin:12px 0}
     #conclusion-critique-revised{max-height:max(240px,40vh);overflow-y:auto}
     #conclusion-critique-revised.is-expanded{max-height:none;overflow-y:hidden}
     .sermon-note{white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid #ddcfb3;border-radius:8px;background:rgba(252,247,236,.9);padding:14px 16px;margin:10px 0 0;line-height:1.7}
@@ -303,29 +304,33 @@
         <p id="card-grades-notice" class="notice hidden"></p>
         <p id="research-empty" class="muted"></p>
         <div id="research-cards"></div>
-        <div class="field"><label for="frame-new-questions">자료를 읽고 나서 새로 생긴 물음이 있으면 <span class="optional">비워도 넘어갑니다</span></label><textarea data-auto-grow id="frame-new-questions"></textarea></div>
-        <div class="toolbar"><button id="copy-frame-prompt" type="button">저자·첫 독자를 자료에 물어보기</button><span id="frame-prompt-status" class="status" aria-live="polite"></span></div>
-        <p class="muted">↑ 위에 적은 새 물음이 함께 나갑니다</p>
-        <h4>저자와 첫 독자</h4>
-        <p class="muted">이 책을 쓴 사람과 그 책을 처음 받아 읽은 사람입니다. 모르면 “미상”으로 두세요.</p>
-        <div class="guide ai-draft-fill">
-          <p><strong>AI에게 1차 초안 받기</strong><br>요청문을 복사해 AI에게 보내고, 받은 답을 아래에 통째로 붙여넣으세요. 빈 칸에만 넣고, 이미 적은 글은 그대로 둡니다.</p>
+      </section>
+
+      <section id="ai-draft" class="zone zone-ai" aria-labelledby="ai-draft-heading">
+        <h3 id="ai-draft-heading">저자·첫 독자와 1차 초안</h3>
+        <div class="draft-step">
+          <div class="critique-step-head"><span class="step-badge" aria-hidden="true">1</span><h4>초안 받기</h4></div>
+          <p class="critique-step-desc">요청문을 복사해 AI에게 보내고, 받은 답을 아래에 통째로 붙여넣으세요. 빈 칸에만 넣고, 이미 적은 글은 그대로 둡니다.</p>
           <div class="toolbar"><button id="copy-ai-draft-prompt" type="button">1차 초안 요청문 복사</button><span id="ai-draft-prompt-status" class="status" aria-live="polite"></span></div>
           <div class="field"><label for="ai-draft-paste">AI에게 받은 답 <span class="optional">나눠 넣기 전에는 저장되지 않습니다</span></label><textarea data-auto-grow id="ai-draft-paste"></textarea></div>
           <div class="toolbar"><button id="fill-ai-draft" type="button" class="secondary">빈 칸에 나눠 넣기</button><span id="ai-draft-fill-status" class="status" aria-live="polite"></span></div>
         </div>
-        <div class="field"><label for="frame-author">성경을 쓴 저자</label><textarea data-auto-grow id="frame-author" placeholder="누가, 바울 등 (모르면 미상)"></textarea></div>
-        <div class="field"><label for="frame-first-reader">첫 독자</label><textarea data-auto-grow id="frame-first-reader" placeholder="데오빌로, 갈라디아 교회 등 (모르면 미상)"></textarea></div>
-        <div class="field"><label for="frame-shared-situation">본문에 드러난 둘의 상황 (없으면 비워 두기)</label><textarea data-auto-grow id="frame-shared-situation"></textarea></div>
-        <p id="frame-legacy-note" class="muted hidden"></p>
-        <div class="field"><label for="frame-unconfirmed">아직 본문 근거로 확인되지 않은 부분 <span class="optional">비워도 넘어갑니다</span></label><textarea data-auto-grow id="frame-unconfirmed"></textarea></div>
-      </section>
-
-      <section id="ai-draft" class="zone zone-ai" aria-labelledby="ai-draft-heading">
-        <h3 id="ai-draft-heading">AI 1차 초안</h3>
-        <div class="guide"><p>내 해석이 아니라 읽고 따져 볼 초안입니다. 자료로 확인하면서 여기서 고치고, 좁힌 내용은 아래 ‘그래서 내가 읽은 것’에 직접 적으세요.</p></div>
-        <div class="field"><label for="frame-ai-draft">저자가 첫 독자에게 말한 것 (초안) <span class="optional">비워도 넘어갑니다</span></label><textarea data-auto-grow id="frame-ai-draft"></textarea></div>
-        <p class="muted">더 확인할 질문은 위의 ‘새로 생긴 물음’ 칸에 옮기면 자료에 물어볼 질문에 함께 나갑니다.</p>
+        <div class="draft-step">
+          <div class="critique-step-head"><span class="step-badge" aria-hidden="true">2</span><h4>읽고 고치기</h4></div>
+          <p class="critique-step-desc">내 해석이 아니라 읽고 따져 볼 초안입니다. 저자는 이 책을 쓴 사람, 첫 독자는 그 책을 처음 받아 읽은 사람입니다. 모르면 “미상”으로 두세요.</p>
+          <div class="field"><label for="frame-author">성경을 쓴 저자</label><textarea data-auto-grow id="frame-author" placeholder="누가, 바울 등 (모르면 미상)"></textarea></div>
+          <div class="field"><label for="frame-first-reader">첫 독자</label><textarea data-auto-grow id="frame-first-reader" placeholder="데오빌로, 갈라디아 교회 등 (모르면 미상)"></textarea></div>
+          <div class="field"><label for="frame-shared-situation">본문에 드러난 둘의 상황 (없으면 비워 두기)</label><textarea data-auto-grow id="frame-shared-situation"></textarea></div>
+          <p id="frame-legacy-note" class="muted hidden"></p>
+          <div class="field"><label for="frame-unconfirmed">아직 본문 근거로 확인되지 않은 부분 <span class="optional">비워도 넘어갑니다</span></label><textarea data-auto-grow id="frame-unconfirmed"></textarea></div>
+          <div class="field"><label for="frame-ai-draft">AI 1차 초안 — 저자가 첫 독자에게 말한 것 <span class="optional">비워도 넘어갑니다</span></label><textarea data-auto-grow id="frame-ai-draft"></textarea></div>
+        </div>
+        <div class="draft-step">
+          <div class="critique-step-head"><span class="step-badge" aria-hidden="true">3</span><h4>궁금한 것만 자료에 묻기</h4></div>
+          <p class="critique-step-desc">초안 끝의 ‘확인할 질문’이나 읽다가 생긴 물음을 적으세요. NotebookLM에 물어보고, 답을 읽은 뒤 2번 칸을 직접 고치세요. 받은 답을 붙여넣는 칸은 따로 없습니다.</p>
+          <div class="field"><label for="frame-new-questions">더 확인할 물음 <span class="optional">비워도 넘어갑니다</span></label><textarea data-auto-grow id="frame-new-questions"></textarea></div>
+          <div class="toolbar"><button id="copy-follow-up-prompt" type="button" class="secondary">이 물음 복사</button><span id="follow-up-prompt-status" class="status" aria-live="polite"></span></div>
+        </div>
       </section>
 
       <section id="my-reading" class="zone zone-mine" aria-labelledby="my-reading-heading">
@@ -854,7 +859,7 @@ function compareTranslations(aInput, bInput, options = {}) {
 
 const CURRENT_SCHEMA_VERSION = 3;
 // 배포할 때마다 날짜와 그날의 순번으로 올린다. 화면 맨 아래와 저장 파일의 appVersion이 이 값을 함께 쓴다.
-const CURRENT_APP_VERSION = "2026.12.31-1";
+const CURRENT_APP_VERSION = "2026.12.31-2";
 const DEFAULT_STORAGE_KEY = "bonmundari";
 const DEFAULT_EXPORT_FILENAME = "bonmundari.json";
 
@@ -2121,7 +2126,7 @@ function cardMarkdownLines(cards, newQuestions, passage) {
     lines.push(`### ${place}`, "", `질문: ${card.question}`, "", String(card.sourceSays).trim(), "");
   }
   const questions = String(newQuestions ?? "").trim();
-  if (questions) lines.push("### 자료를 읽고 새로 생긴 물음", "", questions, "");
+  if (questions) lines.push("### 더 확인할 물음", "", questions, "");
   return lines.length ? ["## 자료가 말한 것", "", ...lines] : [];
 }
 
@@ -2224,26 +2229,17 @@ function framePlaceLabel(passage = {}, range = {}) {
   return span ? `${book} ${chapter}장 ${span}` : `${book} ${chapter}장`;
 }
 
-// §6.1-A — 일반 질문만 던지면 평이한 답이 온다. 방금 정리한 물음이 얹혀야 한다.
-// 답은 화면 2의 네 칸 순서 그대로 나와야 해서 항목을 못 박고, 항목마다 3~5문장으로 자른다.
-// 절 범위를 빼면 "이 본문 안의 상황"을 1:1~4 서문으로 답해 온다(2026-12-15 확인).
-function buildFramePrompt(frame, passage = {}, range = {}) {
-  const place = framePlaceLabel(passage, range);
-  const span = verseSpan(range, passage);
-  const scope = span ? `이 구간(${span})` : "이 구간";
-  const lines = [
-    `${place}을 자료 근거로 아래 네 항목으로 1)~4) 번호를 붙여 나눠 정리해줘. 항목마다 3~5문장으로 간결하게.`,
-    "1) 성경을 쓴 저자: 이 본문이 들어 있는 책을 쓴 사람이 누구인지.",
-    "2) 첫 독자: 그 책을 처음 받아 읽은 사람이 누구인지.",
-    `3) 이 본문 안에서 그 둘이 놓인 상황: 책 전체 서론이 아니라 ${scope} 안에서 저자와 첫 독자가 놓인 상황이 드러나면 짚어주고, 드러나지 않으면 "드러나지 않음"이라고만 써줘.`,
-    "4) 아직 본문 근거로 확인되지 않은 부분: 자료에 없거나 본문 근거로 확정되지 않는 부분.",
+// 적어 둔 물음만 자료에 묻는다. 저자·첫 독자·상황은 1차 초안 요청문이 이미 받아 오므로 다시 묻지 않는다.
+function buildFollowUpPrompt(frame, passage = {}, range = {}) {
+  const questions = filled(frame?.newQuestions);
+  if (!questions) return "";
+  return [
+    `${framePlaceLabel(passage, range)}에 관한 아래 물음에 자료를 근거로 답해줘.`,
     "학자들 사이 이견이 있으면 이견을 그대로 두고, 근거 구절과 출처 책 이름을 함께. 쪽수는 자료에 있으면 포함하고, 없으면 쪽수 표시는 붙이지 마.",
-  ];
-  const questions = String(frame?.newQuestions ?? "").trim();
-  if (questions) {
-    lines.push("", "특히 이런 물음과 관련된 부분이 있으면 짚어줘 —", questions);
-  }
-  return lines.join("\n");
+    "자료에서 찾지 못한 것은 \"자료에 없음\"이라고 써줘.",
+    "",
+    questions,
+  ].join("\n");
 }
 
 // 화면 2 — AI에게 1차 초안을 받아 빈 칸에만 나눠 넣는다.
@@ -2300,6 +2296,7 @@ function buildFirstDraftPrompt(passage = {}, range = {}, versions = []) {
     "- 배경 설명(출처 확인 필요): 본문 밖에서 가져온 지식. 확실하지 않은 책 이름이나 쪽수는 지어내지 않기",
     "- 추론: 본문과 배경에서 미루어 본 것",
     "",
+    "자료 번호나 인용 표시, 답을 어떻게 만들었는지에 대한 설명은 쓰지 마.",
     "문장은 짧고 쉬운 우리말로, 논문투 없이 써 줘.",
   );
   return lines.join("\n");
@@ -2606,7 +2603,7 @@ function buildCritiquePrompt({
   lines.push(...refLine("첫 독자 근거 구절", frame.firstReaderRef));
   lines.push(critiqueField("본문에 드러난 둘의 상황", frame.sharedSituation));
   lines.push(critiqueField("아직 본문 근거로 확인되지 않은 부분", frame.unconfirmed));
-  lines.push(critiqueField("자료를 읽고 새로 생긴 물음", frame.newQuestions));
+  lines.push(critiqueField("더 확인할 물음", frame.newQuestions));
 
   lines.push("", "[배경 카드]");
   const cardLines = (Array.isArray(cards) ? cards : []).map((card) => {
@@ -3814,7 +3811,7 @@ const elements = {
   frameAiDraft: byId("frame-ai-draft"), aiDraftPaste: byId("ai-draft-paste"),
   copyAiDraftPrompt: byId("copy-ai-draft-prompt"), aiDraftPromptStatus: byId("ai-draft-prompt-status"),
   fillAiDraft: byId("fill-ai-draft"), aiDraftFillStatus: byId("ai-draft-fill-status"),
-  framePromptStatus: byId("frame-prompt-status"), readingTexts: byId("reading-texts"), readings: byId("readings"),
+  copyFollowUpPrompt: byId("copy-follow-up-prompt"), followUpPromptStatus: byId("follow-up-prompt-status"), readingTexts: byId("reading-texts"), readings: byId("readings"),
   readingSummary: byId("reading-summary"), codeFields: byId("code-fields"),
   readingsEmpty: byId("readings-empty"), readingTransfer: byId("reading-transfer"), addReading: byId("add-reading"),
   openApplication: byId("open-application"), applicationMessage: byId("application-open-message"),
@@ -5540,6 +5537,15 @@ function copyFirstDraftPrompt() {
   return copyText(prompt, elements.aiDraftPromptStatus, "복사했습니다. AI에게 붙여넣으세요.");
 }
 
+function handleCopyFollowUp() {
+  const prompt = buildFollowUpPrompt(state.frame, state.passage, { startVerse: state.start, endVerse: state.end });
+  if (!prompt) {
+    elements.followUpPromptStatus.textContent = "위 칸에 물음을 먼저 적으세요.";
+    return;
+  }
+  copyText(prompt, elements.followUpPromptStatus, "복사했습니다. NotebookLM에 붙여넣으세요.");
+}
+
 // 받은 답을 빈 칸에만 나눠 넣는다. 넣지 못한 글은 붙여넣은 칸에 남긴다.
 function handleFillAiDraft() {
   const result = fillEmptyFrame(state.frame, elements.aiDraftPaste.value);
@@ -6964,7 +6970,7 @@ function resetStatuses() {
   elements.importStatus.textContent = "";
   elements.importFile.value = "";
   elements.questionCopyStatus.textContent = "";
-  elements.framePromptStatus.textContent = "";
+  elements.followUpPromptStatus.textContent = "";
   clearAiDraftPaste();
   elements.researchMessage.textContent = "";
   elements.applicationMessage.textContent = "";
@@ -7088,7 +7094,7 @@ elements.frameUnconfirmed.addEventListener("input", () => { state.frame.unconfir
 elements.frameAiDraft.addEventListener("input", () => { state.frame.aiDraft = elements.frameAiDraft.value; saveState(); });
 elements.copyAiDraftPrompt.addEventListener("click", copyFirstDraftPrompt);
 elements.fillAiDraft.addEventListener("click", handleFillAiDraft);
-byId("copy-frame-prompt").addEventListener("click", () => copyText(buildFramePrompt(state.frame, state.passage, { startVerse: state.start, endVerse: state.end }), elements.framePromptStatus));
+elements.copyFollowUpPrompt.addEventListener("click", handleCopyFollowUp);
 elements.openApplication.addEventListener("click", openApplication);
 elements.addReading.addEventListener("click", handleAddReading);
 elements.usedAnalogy.addEventListener("change", handleUsedAnalogyToggle);

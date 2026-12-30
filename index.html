@@ -5,40 +5,223 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>본문다리 — 본문 세우기</title>
   <style>
-    :root{--paper:#f7f3e9;--card:#fffdf7;--ink:#202923;--muted:#667168;--line:#ccd4c9;--green:#315c48;--soft:#e7eee8;--warn:#8b5b22;--error:#9c2f25;--accent:#dc6f2e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Malgun Gothic",system-ui,sans-serif;line-height:1.55}header,main{width:min(1180px,calc(100% - 32px));margin:auto}header{padding:30px 0 18px;border-bottom:1px solid var(--line)}h1{margin:0;font-family:Georgia,"Batang",serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:500}header p{margin:.3rem 0;color:var(--muted)}nav{display:flex;gap:8px;margin-top:18px}nav span{padding:6px 12px;border:1px solid var(--line);border-radius:999px}nav .on{background:var(--green);color:#fff}main{padding:26px 0 80px}.screen{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,34px);margin:18px 0}.eyebrow{color:var(--green);font-weight:700;letter-spacing:.06em}h2,h3,h4{font-family:Georgia,"Batang",serif}h2{margin:.15rem 0 1.2rem;font-size:1.8rem}h3{margin:1.7rem 0 .7rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:grid;gap:6px;margin:12px 0}label,legend{font-weight:700}textarea,input,select,button{font:inherit}textarea,input,select{width:100%;border:1px solid #aeb9ae;border-radius:8px;background:#fff;padding:10px;color:var(--ink)}textarea{min-height:110px;resize:vertical}input[type=checkbox],input[type=radio]{width:auto}button,.button{border:0;border-radius:8px;padding:10px 16px;background:var(--green);color:#fff;font-weight:700;cursor:pointer}.secondary{background:#fff;color:var(--green);border:1px solid var(--green)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.status,.muted,.optional{color:var(--muted);font-size:.92rem}.notice{border-left:4px solid var(--warn);background:#fff5e7;padding:11px 13px;margin:12px 0}.guide{border:1px solid var(--line);background:#f5f7f2;border-radius:10px;padding:14px;margin:12px 0}.guide p{margin:0}.hidden{display:none!important}.error{color:var(--error);font-weight:700}.candidate{display:flex;gap:10px;align-items:start;border-bottom:1px solid var(--line);padding:9px 0}.candidate label{font-weight:400}.range-heading{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-top:2px solid var(--green);padding-top:16px}.range-heading h3{margin:0}.range-controls{display:flex;align-items:end;gap:8px;flex-wrap:nowrap}.compact-field{display:grid;gap:3px;min-width:112px}.compact-field select{padding:7px 9px}.context-columns{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}.context-column{min-width:0}.context-column+section{border-left:1px solid var(--line)}.context-column>h4{margin:0;padding:9px 12px;background:#f1f3ee}.context-group{padding:10px 12px;border-top:1px solid var(--line)}.context-group h5{margin:0 0 6px;font-size:.95rem;color:var(--green)}.context-group p{margin:.25rem 0}.context-group.focus{background:var(--soft);border-left:4px solid var(--green)}.sticky-texts,.research-reference{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);box-shadow:0 5px 14px #2029231a;padding:10px 14px;margin:-8px 0 18px;height:33vh;min-height:8rem;max-height:50vh;overflow:auto;resize:vertical}.sticky-texts h3,.research-reference h3{margin:.15rem 0 .5rem}.sticky-texts p{margin:.25rem 0}.segment{position:relative;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0}.segment h4{margin:0 0 9px;font-family:inherit}.segment-remove{position:absolute;top:7px;right:9px;width:30px;height:30px;padding:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.25rem;line-height:1}.segment-remove:hover,.segment-remove:focus-visible{background:var(--soft);color:var(--ink)}.segment-fields{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:stretch}.segment-range{display:grid;grid-template-rows:1fr 1fr;gap:8px}.segment-range select{height:100%;min-height:48px;font-weight:700}.segment textarea{height:104px;min-height:104px}.segment-insert-row{display:flex;justify-content:center;height:32px;align-items:center}.segment-insert{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--green);font-size:1.55rem;font-weight:400;line-height:1}.segment-insert:hover,.segment-insert:focus-visible{background:var(--soft)}.sorter{display:flex;gap:14px;align-items:center;margin:14px 0}.sorter label{font-weight:400}.verse-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:28px;border-top:1px solid var(--line);padding:22px 0;align-items:start}.verse-left{min-width:0}.verse-title{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.verse-written{color:var(--green);font-size:.92rem;font-weight:700;white-space:nowrap;margin-left:2px}.verse-title label{display:flex;gap:2px;align-items:center;font-size:1.05rem}.verse-check{display:grid;place-items:center;width:26px;height:26px;flex:none}.verse-texts{display:grid;grid-template-columns:1fr 1fr;gap:18px}.verse-text{padding:0;min-width:0}.verse-text strong{display:block;color:var(--ink);font-size:.95rem;margin-bottom:4px}.verse-right{align-self:start}.verse-right h4{margin:0 0 3px;font-family:inherit;font-size:1.03rem}.verse-prompt{margin:0 0 8px;color:var(--muted);font-size:.9rem;font-weight:400}.verse-right textarea{min-height:146px}.no-clue{display:flex;gap:7px;align-items:start;margin-top:8px;font-weight:400}.passage-picker{margin:14px 0 18px}.passage-picker p{margin:0 0 6px;font-weight:700}.picker-row{display:flex;align-items:end;gap:14px;flex-wrap:wrap}.testament{display:flex;gap:12px;align-items:center;padding-bottom:9px}.testament label{font-weight:400}.question-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}.question-card-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.question-card-head strong{font-size:1.02rem}.question-card p{margin:.3rem 0}.question-verses{background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;padding:9px 12px;margin:.5rem 0 .7rem}.question-verses p{margin:.15rem 0;color:var(--muted);font-size:.95rem}.question-verses strong{color:var(--green);margin-right:7px}.question-card .written{white-space:pre-wrap;border-left:3px solid var(--green);padding-left:11px;margin:.5rem 0}.question-card .ai-guide{margin-top:.9rem;padding-top:.7rem;border-top:1px dashed var(--line)}.ai-question-list{margin-top:10px}.ai-question{display:flex;justify-content:space-between;align-items:start;gap:12px;border-top:1px solid var(--line);padding:8px 0}.ai-question-actions{display:flex;gap:6px;align-items:start;flex:none}.ai-question-actions button{padding:5px 12px;white-space:nowrap}.ai-question-remove{padding:5px 12px;background:transparent;color:var(--muted);border:1px solid var(--line);white-space:nowrap}.ai-question-remove:hover,.ai-question-remove:focus-visible{background:var(--soft);color:var(--ink)}.ai-question.is-removed span{color:var(--muted);text-decoration:line-through}.card-question{font-size:1.05rem;font-weight:700;margin:.2rem 0 .4rem}.card-observation{color:var(--muted);border-left:3px solid var(--line);padding-left:11px;margin:.2rem 0 .8rem;white-space:pre-wrap}.zone{border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,24px);margin:20px 0}.zone>h3{margin-top:0}.zone-source{background:#fbf7ef;border-left:5px solid var(--warn)}.zone-mine{background:#f4f8f4;border-left:5px solid var(--green)}.scene-toggle{display:flex;gap:8px;align-items:center;font-weight:400;margin:10px 0}.reading-texts{margin:10px 0 18px}.reading-texts article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px}.reading-texts strong{display:block;color:var(--green);margin-bottom:5px}.reading-texts p{margin:.2rem 0}.reading-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:12px 0}.reading-card h4{margin:0 0 6px;font-family:inherit}.reading-range{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:10px}.reading-range .compact-field{min-width:104px}.reading-remove{position:absolute;top:9px;right:11px;width:30px;height:30px;padding:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.2rem;line-height:1}.reading-remove:hover,.reading-remove:focus-visible{background:var(--soft);color:var(--ink)}.grade-choice{display:grid;gap:4px;margin:10px 0}.grade-choice label{font-weight:400;display:flex;gap:8px;align-items:start}.grade-choice legend{font-weight:700}.card-group{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:12px 0}.card-group>h4{margin:0 0 4px;font-family:inherit;font-size:1.05rem}.card-group .group-observation{white-space:pre-wrap;border-left:3px solid var(--green);padding-left:11px;margin:.3rem 0 .9rem;color:var(--muted)}.next-screen{background:var(--soft);border-color:var(--green)}.code-question{font-weight:700;margin-right:6px}.research-card{border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin:9px 0}.research-card h3{margin:0 0 4px;font-size:1rem;font-family:inherit}.research-card .card-question{font-size:1.02rem}.research-card textarea{min-height:96px}.verse-pair{background:var(--soft);padding:10px;margin:8px 0 14px}.context-table{display:grid;grid-template-columns:minmax(150px,1.2fr) 2fr 1fr;gap:8px;align-items:center}.context-table .head{font-weight:700}.grade-options{display:flex;flex-wrap:wrap;gap:14px}.grade-options label{font-weight:400}.reference-list{margin:0;padding-left:20px}.transfer-message{min-height:1.5em;color:var(--error)}@media(max-width:760px){.grid,.context-columns,.verse-row,.verse-texts,.context-table{grid-template-columns:1fr}.range-heading{align-items:stretch;flex-direction:column}.range-controls{flex-wrap:wrap}.segment-fields{grid-template-columns:82px minmax(0,1fr)}.sticky-texts,.research-reference{position:static;height:auto;min-height:0;max-height:33vh;overflow:auto;resize:none}.context-column+section{border-left:0;border-top:1px solid var(--line)}.context-table .head{display:none}}
+    :root{--paper:#f7f3e9;--card:#fffdf7;--ink:#202923;--muted:#667168;--line:#ccd4c9;--green:#315c48;--soft:#e7eee8;--warn:#8b5b22;--error:#9c2f25;--accent:#dc6f2e}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Malgun Gothic",system-ui,sans-serif;line-height:1.55}header,main{width:min(1180px,calc(100% - 32px));margin:auto}header{padding:30px 0 18px;border-bottom:1px solid var(--line)}h1{margin:0;font-family:Georgia,"Batang",serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:500}header p{margin:.3rem 0;color:var(--muted)}nav{display:flex;gap:8px;margin-top:18px}nav span{padding:6px 12px;border:1px solid var(--line);border-radius:999px}nav .on{background:var(--green);color:#fff}main{padding:26px 0 80px}.screen{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,4vw,34px);margin:18px 0}.eyebrow{color:var(--green);font-weight:700;letter-spacing:.06em}h2,h3,h4{font-family:Georgia,"Batang",serif}h2{margin:.15rem 0 1.2rem;font-size:1.8rem}h3{margin:1.7rem 0 .7rem}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:grid;gap:6px;margin:12px 0}label,legend{font-weight:700}textarea,input,select,button{font:inherit}textarea,input,select{width:100%;border:1px solid #aeb9ae;border-radius:8px;background:#fff;padding:10px;color:var(--ink)}textarea{min-height:110px;resize:none}input[type=checkbox],input[type=radio]{width:auto}button,.button{border:0;border-radius:8px;padding:10px 16px;background:var(--green);color:#fff;font-weight:700;cursor:pointer}.secondary{background:#fff;color:var(--green);border:1px solid var(--green)}.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.status,.muted,.optional{color:var(--muted);font-size:.92rem}.notice{border-left:4px solid var(--warn);background:#fff5e7;padding:11px 13px;margin:12px 0}.guide{border:1px solid var(--line);background:#f5f7f2;border-radius:10px;padding:14px;margin:12px 0}.guide p{margin:0}.hidden{display:none!important}.error{color:var(--error);font-weight:700}.candidate{display:flex;gap:10px;align-items:start;border-bottom:1px solid var(--line);padding:9px 0}.candidate label{font-weight:400}.range-heading{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-top:2px solid var(--green);padding-top:16px}.range-heading h3{margin:0}.range-controls{display:flex;align-items:end;gap:8px;flex-wrap:nowrap}.compact-field{display:grid;gap:3px;min-width:112px}.compact-field select{padding:7px 9px}.context-columns{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:10px;overflow:hidden}.context-column{min-width:0}.context-column+section{border-left:1px solid var(--line)}.context-column>h4{margin:0;padding:9px 12px;background:#f1f3ee}.context-group{padding:10px 12px;border-top:1px solid var(--line)}.context-group h5{margin:0 0 6px;font-size:.95rem;color:var(--green)}.context-group p{margin:.25rem 0}.context-group.focus{background:var(--soft);border-left:4px solid var(--green)}.sticky-texts,.research-reference{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);box-shadow:0 5px 14px #2029231a;padding:10px 14px;margin:-8px 0 18px;height:33vh;min-height:8rem;max-height:50vh;overflow:auto;resize:vertical}.sticky-texts h3,.research-reference h3{margin:.15rem 0 .5rem}.sticky-texts p{margin:.25rem 0}.segment{position:relative;border:1px solid var(--line);border-radius:12px;padding:14px;margin:0}.segment h4{margin:0 0 9px;font-family:inherit}.segment-remove{position:absolute;top:7px;right:9px;width:30px;height:30px;padding:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.25rem;line-height:1}.segment-remove:hover,.segment-remove:focus-visible{background:var(--soft);color:var(--ink)}.segment-fields{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:stretch}.segment-range{display:grid;grid-template-rows:1fr 1fr;gap:8px}.segment-range select{height:100%;min-height:48px;font-weight:700}.segment textarea{height:104px;min-height:104px}.segment-insert-row{display:flex;justify-content:center;height:32px;align-items:center}.segment-insert{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--green);font-size:1.55rem;font-weight:400;line-height:1}.segment-insert:hover,.segment-insert:focus-visible{background:var(--soft)}.sorter{display:flex;gap:14px;align-items:center;margin:14px 0}.sorter label{font-weight:400}.verse-row{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:28px;border-top:1px solid var(--line);padding:22px 0;align-items:start}.verse-left{min-width:0}.verse-title{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.verse-written{color:var(--green);font-size:.92rem;font-weight:700;white-space:nowrap;margin-left:2px}.verse-title label{display:flex;gap:2px;align-items:center;font-size:1.05rem}.verse-check{display:grid;place-items:center;width:26px;height:26px;flex:none}.verse-texts{display:grid;grid-template-columns:1fr 1fr;gap:18px}.verse-text{padding:0;min-width:0}.verse-text strong{display:block;color:var(--ink);font-size:.95rem;margin-bottom:4px}.verse-right{align-self:start}.verse-right h4{margin:0 0 3px;font-family:inherit;font-size:1.03rem}.verse-prompt{margin:0 0 8px;color:var(--muted);font-size:.9rem;font-weight:400}.verse-right textarea{min-height:146px}.no-clue{display:flex;gap:7px;align-items:start;margin-top:8px;font-weight:400}.passage-picker{margin:14px 0 18px}.passage-picker p{margin:0 0 6px;font-weight:700}.picker-row{display:flex;align-items:end;gap:14px;flex-wrap:wrap}.testament{display:flex;gap:12px;align-items:center;padding-bottom:9px}.testament label{font-weight:400}.question-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}.question-card-head{display:flex;justify-content:space-between;align-items:start;gap:12px}.question-card-head strong{font-size:1.02rem}.question-card p{margin:.3rem 0}.question-verses{background:var(--soft);border-left:3px solid var(--line);border-radius:0 8px 8px 0;padding:9px 12px;margin:.5rem 0 .7rem}.question-verses p{margin:.15rem 0;color:var(--muted);font-size:.95rem}.question-verses strong{color:var(--green);margin-right:7px}.question-card .written{white-space:pre-wrap;border-left:3px solid var(--green);padding-left:11px;margin:.5rem 0}.question-card .ai-guide{margin-top:.9rem;padding-top:.7rem;border-top:1px dashed var(--line)}.ai-question-list{margin-top:10px}.ai-question{display:flex;justify-content:space-between;align-items:start;gap:12px;border-top:1px solid var(--line);padding:8px 0}.ai-question-actions{display:flex;gap:6px;align-items:start;flex:none}.ai-question-actions button{padding:5px 12px;white-space:nowrap}.ai-question-remove{padding:5px 12px;background:transparent;color:var(--muted);border:1px solid var(--line);white-space:nowrap}.ai-question-remove:hover,.ai-question-remove:focus-visible{background:var(--soft);color:var(--ink)}.ai-question.is-removed span{color:var(--muted);text-decoration:line-through}.card-question{font-size:1.05rem;font-weight:700;margin:.2rem 0 .4rem}.card-observation{color:var(--muted);border-left:3px solid var(--line);padding-left:11px;margin:.2rem 0 .8rem;white-space:pre-wrap}.zone{border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,24px);margin:20px 0}.zone>h3{margin-top:0}.zone-source{background:#fbf7ef;border-left:5px solid var(--warn)}.zone-mine{background:#f4f8f4;border-left:5px solid var(--green)}.scene-toggle{display:flex;gap:8px;align-items:center;font-weight:400;margin:10px 0}.reading-texts{margin:10px 0 18px}.reading-texts article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px}.reading-texts strong{display:block;color:var(--green);margin-bottom:5px}.reading-texts p{margin:.2rem 0}.reading-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:12px 0}.reading-card h4{margin:0 0 6px;font-family:inherit}.reading-range{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:10px}.reading-range .compact-field{min-width:104px}.reading-remove{position:absolute;top:9px;right:11px;width:30px;height:30px;padding:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.2rem;line-height:1}.reading-remove:hover,.reading-remove:focus-visible{background:var(--soft);color:var(--ink)}.grade-choice{display:grid;gap:4px;margin:10px 0}.grade-choice label{font-weight:400;display:flex;gap:8px;align-items:start}.grade-choice legend{font-weight:700}.card-group{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:12px 0}.card-group>h4{margin:0 0 4px;font-family:inherit;font-size:1.05rem}.card-group .group-observation{white-space:pre-wrap;border-left:3px solid var(--green);padding-left:11px;margin:.3rem 0 .9rem;color:var(--muted)}.next-screen{background:var(--soft);border-color:var(--green)}.code-question{font-weight:700;margin-right:6px}.research-card{border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin:9px 0}.research-card h3{margin:0 0 4px;font-size:1rem;font-family:inherit}.research-card .card-question{font-size:1.02rem}.research-card textarea{min-height:96px}.verse-pair{background:var(--soft);padding:10px;margin:8px 0 14px}.context-table{display:grid;grid-template-columns:minmax(150px,1.2fr) 2fr 1fr;gap:8px;align-items:center}.context-table .head{font-weight:700}.grade-options{display:flex;flex-wrap:wrap;gap:14px}.grade-options label{font-weight:400}.reference-list{margin:0;padding-left:20px}.transfer-message{min-height:1.5em;color:var(--error)}@media(max-width:760px){.grid,.context-columns,.verse-row,.verse-texts,.context-table{grid-template-columns:1fr}.range-heading{align-items:stretch;flex-direction:column}.range-controls{flex-wrap:wrap}.segment-fields{grid-template-columns:82px minmax(0,1fr)}.sticky-texts,.research-reference{position:static;height:auto;min-height:0;max-height:33vh;overflow:auto;resize:none}.context-column+section{border-left:0;border-top:1px solid var(--line)}.context-table .head{display:none}}
     .verse-right textarea{height:92px;min-height:92px}
-    textarea[data-auto-grow]{overflow-y:hidden}
+    textarea[data-auto-grow]{overflow-y:hidden;resize:none}
+    .sermon-stage{position:relative;border:1px solid var(--line);border-radius:12px;padding:14px 15px;margin:12px 0}
+    .sermon-stage h4{margin:0 0 8px;font-family:inherit}
+    .sermon-stage-remove{position:absolute;top:9px;right:11px;width:30px;height:30px;padding:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1.2rem;line-height:1}
+    .sermon-question .field{margin:0}
+    .sermon-question textarea{min-height:76px}
+    .sermon-example .sermon-chips{margin-bottom:0}
+    .sermon-goal{border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;background:#f5f7f2;padding:10px 13px;margin:0 0 12px}
+    .sermon-goal p{margin:.2rem 0}
+    .sermon-goal.is-empty{background:transparent;border-style:dashed;border-left-width:1px}
+    .sermon-field-label{margin:0;font-weight:700}
+    .sermon-form-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:8px 0}
+    .sermon-form-card{position:relative;display:grid;gap:2px;border:1px solid var(--line);border-radius:10px;padding:10px 34px 10px 12px;background:#fff;cursor:pointer;font-weight:400;word-break:keep-all}
+    .sermon-form-card.is-on{border-color:var(--green);background:#f2f7f3;box-shadow:inset 0 0 0 1px var(--green)}
+    .sermon-form-card input{position:absolute;top:10px;right:10px}
+    .sermon-form-name{font-size:.98rem}
+    .sermon-form-tagline{color:var(--muted);font-size:.9rem;line-height:1.45}
+    .sermon-form-steps{color:var(--green);font-size:.86rem;font-weight:700}
+    .sermon-form-summary{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:center;border:1px solid var(--green);border-radius:10px;background:#f2f7f3;padding:9px 13px;margin:4px 0 6px}
+    .sermon-form-summary-line{font-weight:700}
+    .sermon-form-toggle{padding:5px 12px;font-size:.92rem;white-space:nowrap}
+    .sermon-form-picker>p:first-child{margin-top:2px}
+    .sermon-box{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:10px 0;background:#fcfcf9}
+    .sermon-box>p{margin:.2rem 0}
+    .sermon-box .sermon-distance{border-top:1px dashed var(--line);margin-top:9px;padding-top:8px}
+    .sermon-box .field{margin:8px 0 0}
+    .sermon-box .field>label{font-weight:400;color:var(--muted);font-size:.92rem}
+    .sermon-group-label{margin:8px 0 2px;font-weight:700;font-size:.92rem}
+    .sermon-connector-example{margin:.2rem 0 0;color:var(--green);font-size:.92rem}
+    .sermon-example{border:1px dashed var(--line);border-radius:10px;padding:9px 11px;margin:8px 0}
+    .sermon-form-tasklist{margin:4px 0 0;padding-left:18px;color:var(--muted);font-size:.92rem}
+    .sermon-chips{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+    .sermon-chip{border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:400;font-size:.92rem;padding:6px 11px;border-radius:999px}
+    .sermon-chip.is-on{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+    .sermon-caution{margin:.2rem 0 0;color:var(--warn);font-size:.92rem;font-weight:700}
+    .sermon-anchor{border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin:14px 0 0;background:#fbfdfa}
+    .sermon-anchor h4{margin:0 0 6px;font-family:inherit}
+    .sermon-anchor-summary p{margin:.2rem 0;font-size:.94rem}
+    .sermon-stage-example{margin:0 0 8px;color:var(--muted);font-size:.92rem;line-height:1.5}
+    .guide .sermon-form-when{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+    .guide .sermon-stage-example{margin:4px 0 0}
+    .sermon-stage-remove:hover,.sermon-stage-remove:focus-visible{background:var(--soft);color:var(--ink)}
     .conclusion-paragraph{border:1px solid var(--line);background:#f5f7f2;border-radius:10px;padding:14px;margin:12px 0}
     .conclusion-paragraph p{margin:.45rem 0}
     .layer-tag{display:inline-block;margin-right:7px;padding:1px 8px;border-radius:999px;background:var(--green);color:#fff;font-size:.78rem;font-weight:700;white-space:nowrap}
+    .critique-step+.critique-step{padding-top:18px;margin-top:18px;border-top:1px solid var(--line)}
+    .critique-step-head{display:flex;align-items:center;gap:9px;margin-bottom:2px}
+    .critique-step-head h4{margin:0;font-family:inherit;font-size:1.05rem}
+    .step-badge{display:inline-grid;place-items:center;width:24px;height:24px;flex:none;border:1px solid var(--green);border-radius:50%;background:var(--soft);color:var(--green);font-size:.82rem;font-weight:700;line-height:1}
+    .critique-step-desc{margin:.15rem 0 .7rem;color:var(--muted);font-size:.92rem}
+    .critique-step .toolbar .status{font-size:.88rem}
+    .critique-step .field{margin:0}
     .sticky-shell{position:sticky;top:0;z-index:5;margin:-8px 0 18px}
     .sticky-shell .sticky-texts{position:relative;top:auto;z-index:auto;margin:0}
     .sticky-content{padding-right:34px}
     .sticky-toggle{position:absolute;z-index:6;top:7px;right:8px;display:grid;place-items:center;width:28px;height:24px;padding:0;border:1px solid var(--line);border-radius:0 0 7px 7px;background:var(--card);color:var(--green);font-size:.9rem;line-height:1;box-shadow:0 2px 5px #2029231a}
-    .sticky-shell.is-collapsed{height:28px;margin:-8px 0 0;pointer-events:none}
+    .sticky-shell.is-collapsed{height:auto;margin:-8px 0 0;pointer-events:none}
     .sticky-shell.is-collapsed .sticky-texts{height:0;min-height:0;max-height:0;padding:0;border:0;box-shadow:none;overflow:hidden;resize:none}
     .sticky-shell.is-collapsed .sticky-content{display:none}
-    .sticky-shell.is-collapsed .sticky-toggle{top:0;right:0;pointer-events:auto}
+    .sticky-shell.is-collapsed .sticky-toggle{position:relative;top:auto;right:auto;display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:36px;padding:0 14px;border-radius:10px;pointer-events:auto;font-size:.92rem;font-weight:700}
+    /* 화면 5는 고정하지 않는다. 본문 전체를 그대로 펼쳐 두고, 다 읽은 뒤 손으로 접는다. */
+    /* 본문은 종이 성경책처럼: 명조(Batang·Noto Serif) · 종이 톤 바탕 · 넉넉한 페이지 여백. 외부 웹폰트 없이 시스템 글꼴만 쓴다. */
+    /* 종이: 따뜻한 코튼 미색 · 책상 스탠드 빛(좌상단) · 오른아래로 잦아드는 그늘 · 가장자리 비네트 · 제본선 쪽 안쪽 굴곡 */
+    .sermon-passage{position:relative;isolation:isolate;border:1px solid #d9cbac;border-radius:14px;background-image:linear-gradient(90deg,rgba(112,86,48,.20) 0,rgba(112,86,48,.09) 12px,rgba(255,255,255,.34) 34px,rgba(255,255,255,0) 88px),radial-gradient(58% 38% at 6% -12%,#fffdf7 0%,#faf7f0 16%,rgba(250,247,240,.5) 44%,rgba(250,247,240,0) 72%),radial-gradient(94% 82% at 103% 105%,#d5c4a3 0%,rgba(213,196,163,0) 60%),linear-gradient(178deg,#f8f3e8 0%,#f4efe4 14%,#f2e9d6 58%,#ece1ca 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 0 1px rgba(120,96,58,.35),inset 0 0 70px rgba(126,98,52,.2),0 1px 2px rgba(90,70,40,.1);padding:12px 15px 16px;margin:0 0 18px}
+    /* 종이 섬유결·입자: 종이에 배어 있게 얇게 얹고, 클릭·선택·스크롤은 그대로 지나가게 둔다. 외부 파일 없이 인라인 SVG 노이즈만 쓴다. */
+    .sermon-passage::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;mix-blend-mode:multiply;background-repeat:repeat;background-size:200px 200px,280px 200px,440px 440px;background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='200'%20height='200'%3E%3Cfilter%20id='g'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.82'%20numOctaves='4'%20seed='0'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type='linear'%20slope='1.15'%20intercept='0.216'/%3E%3CfeFuncG%20type='linear'%20slope='1.15'%20intercept='0.216'/%3E%3CfeFuncB%20type='linear'%20slope='1.2'%20intercept='0.185'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width='200'%20height='200'%20filter='url(%23g)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='280'%20height='200'%3E%3Cfilter%20id='g'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.008%200.42'%20numOctaves='2'%20seed='3'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type='linear'%20slope='0.5'%20intercept='0.625'/%3E%3CfeFuncG%20type='linear'%20slope='0.5'%20intercept='0.625'/%3E%3CfeFuncB%20type='linear'%20slope='0.54'%20intercept='0.6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width='280'%20height='200'%20filter='url(%23g)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='440'%20height='440'%3E%3Cfilter%20id='g'%20x='0'%20y='0'%20width='100%25'%20height='100%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.011'%20numOctaves='5'%20seed='7'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type='linear'%20slope='0.26'%20intercept='0.795'/%3E%3CfeFuncG%20type='linear'%20slope='0.26'%20intercept='0.795'/%3E%3CfeFuncB%20type='linear'%20slope='0.28'%20intercept='0.782'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect%20width='440'%20height='440'%20filter='url(%23g)'/%3E%3C/svg%3E")}
+    .sermon-passage-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 2px}
+    .sermon-tabs{display:flex;gap:5px;flex-wrap:wrap;border-left:1px solid #ded2b8;padding-left:8px}
+    .sermon-tab{padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font-weight:700;font-size:.88rem;line-height:1.3}
+    .sermon-tab.is-on{background:var(--green);border-color:var(--green);color:#fff}
+    .sermon-passage-toggle{margin-left:auto;padding:5px 12px;font-weight:700;font-size:.9rem}
+    .sermon-font-controls{margin-left:auto;display:flex;align-items:center;gap:4px}
+    .sermon-font-btn{min-width:34px;padding:3px 9px;border:1px solid #cdbfa2;border-radius:999px;background:rgba(255,253,247,.86);color:#4b4030;font-weight:700;font-size:.84rem;line-height:1.4;cursor:pointer}
+    .sermon-font-btn:not(:disabled):hover,.sermon-font-btn:focus-visible{background:#fff;border-color:var(--green);color:var(--green)}
+    .sermon-font-btn:disabled{opacity:.38;cursor:default}
+    .sermon-passage-body{margin-top:2px;padding:clamp(4px,1vw,10px) 0 clamp(6px,1.2vw,12px)}
+    .sermon-passage-columns{display:grid;gap:26px;justify-items:center}
+    .sermon-passage-columns.is-both{grid-template-columns:1fr 1fr;align-items:start}
+    .sermon-passage-text{width:100%;max-width:720px;min-width:0;padding:clamp(14px,2.2vw,26px) clamp(14px,2.2vw,28px) clamp(12px,1.8vw,22px);font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang","AppleMyungjo",Georgia,serif;font-size:var(--sermon-bible-size,1.1rem);line-height:1.88;color:#2b251e;word-break:keep-all;overflow-wrap:break-word;text-shadow:0 .4px 0 rgba(72,58,40,.14)}
+    .sermon-passage-columns.is-both .sermon-passage-text{max-width:620px;padding:clamp(12px,1.6vw,20px) clamp(12px,1.6vw,20px) clamp(10px,1.4vw,18px);background:rgba(255,252,243,.5);border:1px solid #ded0b4;border-radius:10px;box-shadow:inset 0 0 24px rgba(137,110,64,.07)}
+    .sermon-passage-title{margin:0 0 clamp(8px,1.4vw,16px);text-align:center;line-height:1.45;text-shadow:0 .4px 0 rgba(72,58,40,.12)}
+    .sermon-passage-version{display:none;font-size:.78em;font-weight:600;letter-spacing:.1em;color:#6a5c48;margin-bottom:.45rem}
+    .sermon-passage-columns.is-both .sermon-passage-version{display:block}
+    .sermon-passage-book{display:block;font-size:.91em;font-weight:500;letter-spacing:.14em;color:#5c503e;margin-bottom:.12rem}
+    .sermon-passage-ref{display:block;font-size:1.41em;font-weight:500;letter-spacing:.04em;color:#2c261d}
+    .sermon-verse{display:grid;grid-template-columns:1.6em minmax(0,1fr);column-gap:.1em;margin:0 0 1.05em}
+    .sermon-verse:last-child{margin-bottom:0}
+    .sermon-verse-num{font-size:.72em;line-height:1.2;font-weight:500;color:#83704f;text-align:right;padding:.2em .34em 0 0;font-variant-numeric:tabular-nums}
+    .sermon-verse-text{display:block;min-width:0}
+    .sermon-passage.is-collapsed .sermon-passage-body{display:none}
     .sorter{display:inline-flex;width:auto;border:0;padding:0;margin:14px 0;gap:18px}
     .verse-row.is-collapsed{grid-template-columns:1fr;padding:12px 0}
     .verse-heading{display:flex;align-items:center;gap:5px}
     .verse-disclosure{display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;background:transparent;color:var(--green);font-size:1rem;line-height:1}
     .verse-disclosure:hover,.verse-disclosure:focus-visible{background:var(--soft)}
+    /* 화면 5는 성경책을 넓게 펴야 해서 이 화면에서만 바깥 여백을 줄이고 폭을 넓힌다. */
+    body.is-sermon main{width:min(1560px,calc(100% - 20px))}
+    /* 화면 5 — 왼쪽은 참고(성경책), 오른쪽은 작업(한 번에 한 단계) */
+    .sermon-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+    .sermon-left,.sermon-work{min-width:0}
+    .sermon-work{display:flex;flex-direction:column;gap:12px}
+    .sermon-splitter{display:none}
+    body.is-sermon-resizing{user-select:none;-webkit-user-select:none;cursor:col-resize}
+    /* 성경책: 제본선(왼쪽 그늘) · 겹친 페이지 모서리(오른쪽·아래) · 책등 하이라이트 */
+    .sermon-book{position:relative;border:1px solid #d6c9ab;border-radius:5px 12px 12px 5px;background:linear-gradient(90deg,#d8c9a5 0,#e8ddc6 8px,#f3ebd9 18px,#f3ebd9 100%);box-shadow:0 20px 34px -26px rgba(58,44,20,.55),inset 0 1px 0 #fff,3px 0 0 #e9dfc9,6px 0 0 #f2ead8,9px 0 0 #dccfae,12px 0 0 #efe6d2;padding:0 6px 8px 14px;margin:0 12px 6px 0}
+    .sermon-book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:13px;border-radius:5px 0 0 5px;background:linear-gradient(90deg,rgba(92,71,38,.34),rgba(92,71,38,.1) 42%,rgba(255,255,255,.7) 78%,rgba(200,185,156,.4));box-shadow:inset -1px 0 0 rgba(255,255,255,.6)}
+    .sermon-book::after{content:"";position:absolute;right:0;bottom:-4px;left:12px;height:5px;border-radius:0 0 3px 3px;background:repeating-linear-gradient(90deg,#e5dbc5 0 2px,#f8f2e4 2px 4px);box-shadow:0 1px 2px rgba(90,70,40,.18)}
+    .sermon-book .sermon-passage{margin:0;border-radius:7px;position:relative;box-shadow:inset 20px 0 26px -20px rgba(74,54,24,.62),inset 30px 0 20px -34px rgba(255,255,255,.85),inset -14px 0 20px -18px rgba(120,96,58,.26),inset 0 -18px 24px -20px rgba(120,96,58,.26),0 1px 3px rgba(90,70,40,.14)}
+    .sermon-book .sermon-passage::before{content:"";position:absolute;top:12px;bottom:12px;left:7px;width:3px;border-radius:2px;background:repeating-linear-gradient(180deg,rgba(122,100,66,.3) 0 2px,rgba(255,255,255,.6) 2px 7px)}
+    .sermon-book .sermon-passage-text{padding:clamp(10px,1.5vw,18px) clamp(16px,1.5vw,22px)}
+    .sermon-book .sermon-passage-columns.is-both .sermon-passage-text{padding:clamp(10px,1.4vw,16px) clamp(12px,1.4vw,18px)}
+    .sermon-passage.is-summary .sermon-tabs{display:none}
+    .sermon-passage.is-summary .sermon-font-controls{display:none}
+    .sermon-passage.is-summary .sermon-passage-toggle{display:none}
+    .sermon-leaf{min-width:0}
+    .sermon-reference-tabs{display:flex;flex-wrap:wrap;border:1px solid #d8ceb7;border-radius:8px;overflow:hidden;background:#eee6d4}
+    .sermon-reference-tab{padding:4px 11px;border:0;border-radius:0;background:transparent;color:#5d5445;font-weight:700;font-size:.88rem;line-height:1.4}
+    .sermon-reference-tab+.sermon-reference-tab{border-left:1px solid #d8ceb7}
+    .sermon-reference-tab.is-on{background:#fbf7ee;color:var(--green);box-shadow:inset 0 0 0 1px #c9bda2}
+    .sermon-reference-tab[hidden]{display:none}
+    .sermon-focus-badge{margin:0 0 8px;border:1px solid #d8ceb8;border-left:3px solid var(--green);border-radius:6px;background:rgba(252,248,238,.9);padding:7px 10px 8px;font-size:.88rem}
+    .sermon-focus-badge p{margin:.15rem 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45}
+    .sermon-focus-badge strong{color:var(--green);margin-right:6px;font-size:.84rem}
+    .sermon-prior{border:1px solid #ddcfb3;border-radius:8px;background:rgba(252,247,236,.9);padding:14px 16px;margin:10px 0 0;font-size:.95rem}
+    .sermon-prior>section+section{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+    .sermon-prior h4{margin:0;font-family:inherit;font-size:.96rem;color:var(--green)}
+    .sermon-prior dl{margin:.4rem 0 0}
+    .sermon-prior dt{font-weight:700;font-size:.84rem;color:var(--muted);margin-top:8px}
+    .sermon-prior dd{margin:.15rem 0 0;white-space:pre-wrap;word-break:break-word}
+    .sermon-prior-example select{max-width:220px}
+    .sermon-step-panel{min-width:0;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:12px;padding:clamp(13px,2.2vw,20px)}
+    .sermon-step-panel>h3{margin:0 0 .5rem}
+    .sermon-step-panel .field textarea{min-height:92px}
+    .sermon-stepbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;border:1px solid var(--line);border-radius:10px;background:#f1f3ee;padding:6px}
+    .sermon-stepbar button{display:grid;gap:1px;padding:7px 6px;border-radius:7px;background:transparent;color:var(--green);font-weight:700;font-size:.92rem;line-height:1.3;white-space:nowrap}
+    .sermon-stepbar button .n{font-size:.78rem;letter-spacing:.04em;color:var(--muted);font-weight:700}
+    .sermon-stepbar button.is-on{background:var(--green);color:#fff}
+    .sermon-stepbar button.is-on .n{color:rgba(255,255,255,.85)}
+    .sermon-stepbar button:hover,.sermon-stepbar button:focus-visible{background:var(--soft);color:var(--ink)}
+    .sermon-stepbar button.is-on:hover,.sermon-stepbar button.is-on:focus-visible{background:var(--green);color:#fff}
+    .sermon-question-deck{border:1px solid var(--line);border-radius:10px;padding:11px 13px 13px;margin:10px 0 0;background:#fbfdfa}
+    .sermon-question-nav{display:flex;align-items:center;gap:8px;justify-content:space-between;margin:0 0 9px}
+    .sermon-question-nav button{padding:4px 10px;font-size:.95rem;line-height:1.2;white-space:nowrap}
+    .sermon-question-nav button:disabled{opacity:.4;cursor:default}
+    .sermon-question-arrow{flex:0 0 auto;min-width:36px;font-weight:700}
+    .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+    .sermon-question-indicator{display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:center;flex:1 1 auto;min-width:0;margin:0}
+    .sermon-question-dot{width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--muted);font-weight:700;font-size:.84rem;line-height:1}
+    .sermon-question-dot.is-written{border-color:var(--green);color:var(--green);background:#f2f7f3}
+    .sermon-question-dot.is-on{background:var(--green);border-color:var(--green);color:#fff}
+    .sermon-question-dot:not(.is-on):hover,.sermon-question-dot:not(.is-on):focus-visible{background:var(--soft);color:var(--ink)}
+    .sermon-question-dot.is-memo{width:auto;min-width:44px;padding:0 11px;border-radius:999px}
+    .sermon-question{margin:0;border:0;border-top:1px solid var(--line);padding:9px 0 0}
+    .sermon-question:first-child{border-top:0;padding-top:0}
+    .sermon-memo-panel{margin:0;border-top:1px solid var(--line);padding-top:10px}
+    .sermon-step-nav{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
+    .sermon-step-nav button{min-width:116px;padding:9px 14px;font-size:.95rem}
+    .sermon-step-nav button:disabled{opacity:.45;cursor:default}
+    .sermon-critique{margin:18px 0 0;border-top:1px solid var(--line);padding-top:12px}
+    .sermon-critique>h4{margin:0 0 6px;font-family:inherit;font-size:1rem}
+    @media(min-width:761px){
+      .sermon-layout{grid-template-columns:minmax(0,var(--sermon-left-pct,55%)) 22px minmax(0,1fr);gap:0}
+      .sermon-splitter{display:flex;align-items:center;justify-content:center;position:relative;align-self:stretch;min-height:44px;cursor:col-resize;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+      .sermon-splitter::before{content:"";position:absolute;top:4px;bottom:4px;left:50%;width:2px;margin-left:-1px;border-radius:2px;background:#c3ccc0;transition:background .12s ease,width .12s ease,margin-left .12s ease}
+      .sermon-splitter:hover::before,.sermon-splitter:focus-visible::before,.sermon-splitter.is-dragging::before{width:3px;margin-left:-1.5px;background:var(--green)}
+      .sermon-splitter:focus-visible{box-shadow:inset 0 0 0 2px var(--green);border-radius:8px}
+      .sermon-splitter-grip{position:sticky;top:calc(50vh - 22px);display:block;width:12px;height:44px;border:1px solid var(--line);border-radius:999px;background:var(--card) center/4px 6px repeat-y;background-image:radial-gradient(circle,var(--muted) 1.1px,transparent 1.4px);box-shadow:0 1px 3px #2029231a;pointer-events:none;z-index:1}
+      .sermon-splitter:hover .sermon-splitter-grip,.sermon-splitter:focus-visible .sermon-splitter-grip,.sermon-splitter.is-dragging .sermon-splitter-grip{border-color:var(--green);background-image:radial-gradient(circle,var(--green) 1.1px,transparent 1.4px)}
+      .sermon-left{position:sticky;top:12px;align-self:start}
+      .sermon-leaf{max-height:calc(100vh - 135px);overflow-y:auto;overflow-x:hidden;padding-right:6px;scrollbar-width:thin}
+      /* PC에서는 접기 버튼을 두지 않는다. 폰에서 접어 둔 채로 넓히면 그대로 펼쳐 보인다. */
+      .sermon-passage-toggle{display:none}
+      .sermon-book .sermon-passage.is-collapsed .sermon-passage-body{display:block}
+    }
     @media(max-width:760px){
       .sticky-shell{max-height:33vh;margin:0 0 14px}
-      .sticky-shell.is-collapsed{height:28px;margin:0 0 6px}
+      .sticky-shell.is-collapsed{height:auto;margin:0 0 6px}
+      .sticky-shell.is-collapsed .sticky-toggle{height:44px;font-size:.95rem}
       .sticky-shell .sticky-texts{height:auto;min-height:0;max-height:33vh;overflow:auto}
+      .sermon-passage{padding:10px 10px 12px}
+      .sermon-passage-columns.is-both{grid-template-columns:1fr}
+      .sermon-passage-text{padding:clamp(18px,5vw,28px) clamp(8px,3.4vw,20px) 22px}
+      .sermon-passage-columns.is-both .sermon-passage-text{padding:clamp(16px,4vw,24px) clamp(10px,3vw,18px) 20px}
+      .sermon-passage-ref{font-size:1.29em}
+      .sermon-passage-head{gap:8px}
+      .sermon-tabs{flex-basis:auto;order:0;gap:4px;padding-left:6px}
+      .sermon-tab{font-size:.82rem;padding:3px 8px}
+      .sermon-reference-tab{font-size:.82rem;padding:3px 9px}
+      .sermon-passage-toggle{order:0;min-height:38px}
+      .sermon-font-btn{min-width:40px;min-height:38px;padding:3px 10px;font-size:.86rem}
       .verse-title label{min-height:44px;gap:4px}
       .verse-check{width:44px;height:44px}
       .verse-heading{gap:10px}
       .verse-title input[type=checkbox],.no-clue input[type=checkbox]{width:22px;height:22px}
       .verse-disclosure{width:44px;height:44px;font-size:1.25rem}
       .no-clue{min-height:44px;align-items:center}
+      /* 화면 5 — 성경책을 위에 쌓고 작업 영역을 아래에 둔다 */
+      .sermon-layout{gap:14px}
+      .sermon-splitter{display:none}
+      .sermon-left{position:static}
+      .sermon-leaf{max-height:none;overflow:visible;padding-right:0}
+      .sermon-book{padding:0 6px 8px 14px;margin:0 7px 6px 0}
+      .sermon-book::before{width:13px}
+      .sermon-stepbar button{min-height:44px;font-size:.9rem}
+      .sermon-question-nav{flex-wrap:nowrap;gap:6px}
+      .sermon-question-arrow{min-height:44px;min-width:44px;padding:4px 8px;font-size:1.1rem}
+      .sermon-question-dot{width:34px;height:34px;font-size:.8rem}
+      .sermon-question-dot.is-memo{width:auto;min-width:46px;padding:0 8px}
+      .sermon-step-nav button{flex:1 1 0;min-width:0;min-height:46px}
+      .sermon-reference-tab{min-height:42px}
     }
   </style>
 </head>
 <body>
-  <header><p class="eyebrow">본문다리</p><h1>답보다 먼저, 본문을 세웁니다.</h1><p>붙여넣고, 구간을 나누고, 궁금증을 질문으로 바꿉니다.</p><nav aria-label="진행 단계"><span class="on">0 본문 세우기</span><span>1 문자 분석</span><span>2 배경지식 구축</span><span>3 이차 독자 적용</span><span>4 결론</span></nav></header>
+  <header><p class="eyebrow">본문다리</p><h1>답보다 먼저, 본문을 세웁니다.</h1><p>붙여넣고, 구간을 나누고, 궁금증을 질문으로 바꿉니다.</p><nav aria-label="진행 단계"><span class="on">0 본문 세우기</span><span>1 문자 분석</span><span>2 배경지식 구축</span><span>3 이차 독자 적용</span><span>4 결론</span><span>5 설교 설계</span></nav></header>
   <main>
     <div class="toolbar" aria-label="저장 도구"><a id="download" class="button secondary" href="#">JSON 다운로드</a><a id="download-markdown" class="button secondary" href="#">Markdown 다운로드</a><label class="button" for="import-file">JSON 불러오기</label><input id="import-file" class="hidden" type="file" accept="application/json"><button id="reset-session" class="secondary" type="button">새로 시작</button><span id="save-status" class="status" aria-live="polite">브라우저에 자동 저장됩니다.</span><span id="import-status" class="status" aria-live="polite"></span></div>
 
@@ -46,19 +229,20 @@
       <p>두 번역을 나란히 놓고 오늘 살펴볼 대목을 정합니다.<br>번역이 갈린 자리는 앱이 찾아 주고, 무엇을 파고들지는 직접 고릅니다.</p>
       <div class="passage-picker"><p id="passage-picker-label">어느 본문입니까?</p><div class="picker-row"><div class="testament" role="radiogroup" aria-labelledby="passage-picker-label"><label><input type="radio" name="testament" value="ot"> 구약</label><label><input type="radio" name="testament" value="nt" checked> 신약</label></div><label class="compact-field" for="book-select">책<select id="book-select"></select></label><label class="compact-field" for="chapter-select">장<select id="chapter-select"></select></label></div><p id="passage-message" class="status" aria-live="polite"></p></div>
       <p class="muted">살펴볼 대목의 앞뒤까지 넉넉히 붙여넣으세요.</p>
-      <div class="grid"><div class="field"><label for="version-name-a">왼쪽 역본 이름</label><input id="version-name-a" value="개역개정"><label id="text-a-label" for="text-a">개역개정 본문</label><textarea id="text-a"></textarea></div><div class="field"><label for="version-name-b">오른쪽 역본 이름</label><input id="version-name-b" value="새번역"><label id="text-b-label" for="text-b">새번역 본문</label><textarea id="text-b"></textarea></div></div>
+      <div class="grid"><div class="field"><label for="version-name-a">왼쪽 역본 이름</label><input id="version-name-a" value="개역개정"><label id="text-a-label" for="text-a">개역개정 본문</label><textarea data-auto-grow id="text-a"></textarea></div><div class="field"><label for="version-name-b">오른쪽 역본 이름</label><input id="version-name-b" value="새번역"><label id="text-b-label" for="text-b">새번역 본문</label><textarea data-auto-grow id="text-b"></textarea></div></div>
       <button id="parse" type="button">두 번역 맞춰 보기</button><p id="parse-message" class="status" aria-live="polite"></p>
       <section id="candidate-area" class="hidden" tabindex="-1"><div class="toolbar"><h3 id="candidate-heading">본문 외 후보</h3><button id="exclude-all-candidates" class="secondary" type="button">보이는 후보 전부 제외</button></div><p class="muted">본문인지 아닌지는 앱이 정하지 않습니다. 제외할 줄을 표시하세요.</p><div id="candidates"></div></section>
       <section id="range-area" class="hidden" tabindex="-1">
         <div class="range-heading"><h3>살펴볼 대목</h3><div class="range-controls"><label class="compact-field" for="focus-start">시작 절<select id="focus-start"><option value="">고르세요</option></select></label><label class="compact-field" for="focus-end">끝 절<select id="focus-end"><option value="">고르세요</option></select></label><button id="build" type="button">이 대목으로 정하기</button></div></div>
         <p id="range-message" class="status"></p><div id="contexts" class="context-columns"></div>
-        <div class="field"><label for="range-reason">이 대목을 고른 이유는? <span class="optional">비워도 넘어갑니다</span></label><textarea id="range-reason"></textarea></div><p id="build-message" class="error" aria-live="polite"></p>
+        <div class="field"><label for="range-reason">이 대목을 고른 이유는? <span class="optional">비워도 넘어갑니다</span></label><textarea data-auto-grow id="range-reason"></textarea></div><p id="build-message" class="error" aria-live="polite"></p>
       </section>
     </section>
 
-    <section class="screen hidden" id="screen-1"><p class="eyebrow">화면 1</p><h2>흐름 파악하기</h2>
-      <div id="sticky-shell" class="sticky-shell"><button id="sticky-toggle" class="sticky-toggle" type="button" aria-controls="sticky-texts" aria-expanded="true" aria-label="고정 본문 접기" title="고정 본문 접기">▲</button><section id="sticky-texts" class="sticky-texts"><div class="sticky-content"><h3>살펴볼 대목</h3><div id="sticky-columns" class="grid"></div></div></section></div>
+    <div id="passage-scope">
+      <div id="sticky-shell" class="sticky-shell hidden"><button id="sticky-toggle" class="sticky-toggle" type="button" aria-controls="sticky-texts" aria-expanded="true" aria-label="고정 본문 접기" title="고정 본문 접기">▲</button><section id="sticky-texts" class="sticky-texts"><div class="sticky-content"><h3>살펴볼 대목</h3><div id="sticky-columns" class="grid"></div></div></section></div>
 
+    <section class="screen hidden" id="screen-1"><p class="eyebrow">화면 1</p><h2>흐름 파악하기</h2>
       <h3>구간 분석</h3><div class="guide"><p>살펴볼 본문의 구간을 나눠보세요. '구간'은 개별 문장일 수도, 문장 안의 일부분일 수도 있습니다. 각 구간에서 어떤 일이 일어났고, 무엇을 말하는지 정리해보세요. 그러다 생긴 궁금증도 같은 칸에 이어서 적으세요.<br>구간을 나눠 보면 구간 사이의 관계가 보이고, 본문이 말하지 않고 넘어간 부분이 보입니다. 구간 나누기는 궁금한 곳을 찾기 위한 준비 작업입니다.</p></div>
       <div id="segments"></div>
 
@@ -103,6 +287,7 @@
         <div class="toolbar"><button id="open-application" type="button">오늘로 옮기기</button><span id="application-open-message" class="status" aria-live="polite"></span></div>
       </section>
     </section>
+    </div>
 
     <section class="screen hidden" id="screen-3"><p class="eyebrow">화면 3</p><h2>이차 독자 적용</h2>
       <p id="application-transfer" class="transfer-message" aria-live="polite"></p>
@@ -123,9 +308,9 @@
           <div class="field"><label for="app-code-today">그 뜻을 오늘 우리는 어떤 모습으로 살려낼 수 있나</label><p class="muted">겉모양새를 그대로 따르기보다 본래 뜻이 살아나야 합니다.<br>그 뜻을 살리는 제도·규칙·이야기·예식·습관이면 됩니다 — 같은 것이 없으면 새로 만들어도 됩니다</p><textarea data-auto-grow id="app-code-today" data-application="codeToday"></textarea></div>
         </div>
         <div class="field"><label for="app-today-for-me">오늘 우리에게는 어떤 말씀인가?</label><textarea data-auto-grow id="app-today-for-me" data-application="todayForMe"></textarea></div>
-        <div class="field"><label for="app-timeless">왜 지금도 그대로 유효할까?</label><input id="app-timeless" data-application="timelessBasis"></div>
+        <div class="field"><label for="app-timeless">왜 지금도 그대로 유효할까?</label><textarea data-auto-grow id="app-timeless" data-application="timelessBasis"></textarea></div>
         <label class="scene-toggle"><input id="app-used-analogy" type="checkbox"> 오늘 익숙한 개념에 빗대어 설명했다</label>
-        <div id="analogy-field" class="field hidden"><label for="app-analogy-difference">그 비유와 성경 본문은 어디가 다른가?</label><input id="app-analogy-difference" data-application="analogyDifference"></div>
+        <div id="analogy-field" class="field hidden"><label for="app-analogy-difference">그 비유와 성경 본문은 어디가 다른가?</label><textarea data-auto-grow id="app-analogy-difference" data-application="analogyDifference"></textarea></div>
       </section>
       <div class="toolbar"><button id="open-conclusion" type="button">결론 정리하기</button><span id="conclusion-open-message" class="status" aria-live="polite"></span></div>
     </section>
@@ -146,16 +331,100 @@
 
       <section class="zone" aria-labelledby="conclusion-closing-heading">
         <h3 id="conclusion-closing-heading">마무리</h3>
-        <div class="field"><label for="conclusion-basis">이 결론에 도달하기까지 무엇이 근거가 되었는가</label><input id="conclusion-basis" data-conclusion="basis"></div>
-        <div class="field"><label for="closing">오늘 하나님께 무엇을 말하고 싶은가 <span class="optional">비워도 됩니다</span></label><input id="closing"></div>
+        <div class="field"><label for="conclusion-basis">이 결론에 도달하기까지 무엇이 근거가 되었는가</label><textarea data-auto-grow id="conclusion-basis" data-conclusion="basis"></textarea></div>
+        <div class="field"><label for="closing">오늘 하나님께 무엇을 말하고 싶은가 <span class="optional">비워도 됩니다</span></label><textarea data-auto-grow id="closing"></textarea></div>
       </section>
 
       <section class="zone" aria-labelledby="critique-heading">
         <h3 id="critique-heading">외부 비판 검토</h3>
-        <div class="guide"><p>결론이 완성되면 이 질문을 다른 AI에 붙여넣으세요. 넘기면 본문·골격·틀·카드·읽은 것·적용·결론 세 층이 함께 나갑니다.</p></div>
-        <p id="critique-empty" class="muted">세 층에 적은 것이 아직 없습니다. 위에 결론을 적으면 여기서 외부 비판 검토 질문을 복사할 수 있습니다.</p>
-        <div class="toolbar"><button id="copy-critique-prompt" type="button" class="hidden">외부 비판 검토 질문 복사</button><span id="critique-status" class="status" aria-live="polite"></span></div>
+        <section class="critique-step" aria-labelledby="critique-step-critique">
+          <div class="critique-step-head"><span class="step-badge">1</span><h4 id="critique-step-critique">비평 받기</h4></div>
+          <p class="critique-step-desc">결론이 완성되면 복사해 다른 AI에 붙여넣으세요. 본문·틀·카드·읽은 것·적용·결론이 함께 나갑니다.</p>
+          <p id="critique-empty" class="muted">세 층에 적은 것이 아직 없습니다. 위에 결론을 적으면 여기서 외부 비판 검토 질문을 복사할 수 있습니다.</p>
+          <div class="toolbar"><button id="copy-critique-prompt" type="button" class="hidden">외부 비판 검토 질문 복사</button><span id="critique-status" class="status" aria-live="polite"></span></div>
+        </section>
+        <section class="critique-step" aria-labelledby="critique-step-notes">
+          <div class="critique-step-head"><span class="step-badge">2</span><h4 id="critique-step-notes">오답노트로 정리받기</h4></div>
+          <p class="critique-step-desc">비평을 받은 같은 대화창에 이어서 붙여넣으세요. 내 원문을 지우지 않고 고칠 대목만 오답노트로 정리해 줍니다.</p>
+          <div class="toolbar"><button id="copy-critique-revision-request" type="button" class="secondary">오답노트 요청 복사</button><span id="critique-revision-status" class="status" aria-live="polite"></span></div>
+        </section>
+        <section class="critique-step" aria-labelledby="critique-step-keep">
+          <div class="critique-step-head"><span class="step-badge">3</span><h4 id="critique-step-keep">주해 오답노트 보관</h4></div>
+          <p class="critique-step-desc">기존 결론을 덮어쓰지 않고 따로 두는 참고 칸입니다. 설교문 쓸 때 옆에 펼쳐 두고 보세요.</p>
+          <div class="field"><label for="conclusion-critique-revised">주해 오답노트</label><textarea data-auto-grow id="conclusion-critique-revised" data-conclusion="critiqueRevised" placeholder="클로드에서 받은 오답노트를 여기에 붙여넣으세요."></textarea></div>
+        </section>
       </section>
+      <div class="toolbar"><button id="open-sermon" type="button">설교 설계하기</button><span id="sermon-open-message" class="status" aria-live="polite"></span></div>
+    </section>
+
+    <section class="screen hidden" id="screen-5"><p class="eyebrow">화면 5</p><h2>설교 설계</h2>
+      <p>본문을 보며, 이 회중에게 건넬 설교의 뼈대를 네 단계로 세웁니다.</p>
+      <div class="sermon-layout" id="sermon-layout">
+        <aside class="sermon-left" id="sermon-left" aria-label="왼쪽 참고 영역">
+          <div class="sermon-book">
+            <div class="sermon-leaf" id="sermon-leaf">
+              <div id="sermon-sticky-shell" class="sermon-passage"><div class="sermon-passage-head"><div id="sermon-reference-tabs" class="sermon-reference-tabs" role="tablist" aria-label="왼쪽 참고 영역 고르기"></div><div id="sermon-translation-tabs" class="sermon-tabs" role="tablist" aria-label="번역본 고르기"></div><button id="sermon-sticky-toggle" class="sermon-passage-toggle secondary" type="button" aria-controls="sermon-sticky-texts" aria-expanded="true" title="본문 접기">본문 접기</button><div id="sermon-font-controls" class="sermon-font-controls" role="group" aria-label="성경 글씨 크기"><button id="sermon-font-decrease" class="sermon-font-btn" type="button" aria-label="성경 글씨 작게" title="성경 글씨 작게">가-</button><button id="sermon-font-increase" class="sermon-font-btn" type="button" aria-label="성경 글씨 크게" title="성경 글씨 크게">가+</button></div></div><div id="sermon-focus-badge" class="sermon-focus-badge hidden" aria-label="2단계 중심 생각 요약"></div><section id="sermon-sticky-texts" class="sermon-passage-body"><div id="sermon-sticky-columns" class="sermon-passage-columns"></div></section><div id="sermon-prior-summary" class="sermon-prior hidden" aria-label="앞 단계 요약"></div></div>
+            </div>
+          </div>
+        </aside>
+
+        <div id="sermon-splitter" class="sermon-splitter" role="separator" aria-orientation="vertical" aria-label="성경책과 작업 영역의 폭 조절" aria-valuemin="35" aria-valuemax="70" aria-valuenow="55" tabindex="0" title="좌우로 끌어 폭을 조절하세요. 두 번 누르면 기본 폭으로 돌아갑니다."><span class="sermon-splitter-grip" aria-hidden="true"></span></div>
+
+        <div class="sermon-work" id="sermon-work">
+          <nav id="sermon-stepbar" class="sermon-stepbar" aria-label="설교 설계 네 단계"></nav>
+
+          <section class="sermon-step-panel" id="sermon-panel-1" data-sermon-step="1">
+            <div class="sermon-question-deck">
+              <div class="sermon-question-nav"><button id="sermon-question-prev" class="sermon-question-arrow secondary" type="button" aria-label="이전 질문" title="이전 질문">←</button><div id="sermon-question-indicator" class="sermon-question-indicator" role="tablist" aria-label="본문 질문 고르기"></div><button id="sermon-question-next" class="sermon-question-arrow secondary" type="button" aria-label="다음 질문" title="다음 질문">→</button></div>
+              <p id="sermon-question-counter" class="visually-hidden" aria-live="polite">질문 1 / 6</p>
+              <div id="sermon-questions"></div>
+              <div id="sermon-memo-panel" class="field sermon-memo-panel hidden"><label for="sermon-memo">묵상·기도 중 떠오른 메모</label><p class="muted">읽고 기도하는 동안 떠오른 것을 그대로 적으세요. 나중에 정리해도 됩니다.</p><textarea data-auto-grow id="sermon-memo"></textarea></div>
+            </div>
+          </section>
+
+          <section class="sermon-step-panel hidden" id="sermon-panel-2" data-sermon-step="2">
+            <div class="field"><label for="sermon-claim">이 본문이 오늘 이 회중에게 건네는 한 문장</label><p class="muted">"이 말을 들을 사람들에게 이 본문이 말하고자 하고 이루고자 하는 것은 …"을 채워 보세요. 본문에서 나온 말이어야 하고, 오늘 이 사람들에게 하는 말이어야 합니다.</p><textarea data-auto-grow id="sermon-claim"></textarea></div>
+            <div class="field"><label for="sermon-focus">설교가 말할 한 가지 (중심 생각)</label><p class="muted">설교 전체를 하나로 묶는 중심. "수정처럼 맑은 한 문장"을 붙드세요. "하나님이 사랑이시다"처럼 어느 본문에서나 나올 말은 아직 아닙니다.</p><textarea data-auto-grow id="sermon-focus"></textarea></div>
+            <div class="field"><label for="sermon-function">설교가 일으킬 변화</label><p class="muted">동사로 적으세요. 예: "위로하고 소망을 준다". "이해하게 한다"는 아직 변화가 아닙니다. 가르치기·느끼기·행동 가운데 무엇인지 분명히 하세요.</p><textarea data-auto-grow id="sermon-function"></textarea></div>
+            <p class="muted">한 문장과 한 가지가 서로 다른 설교를 가리키면 둘 중 하나는 이 설교의 것이 아닙니다. 여러 주제가 섞였으면 하나만 남기고 나머지는 다음 설교로 미루세요.</p>
+          </section>
+
+          <section class="sermon-step-panel hidden" id="sermon-panel-3" data-sermon-step="3">
+            <div class="sermon-goal" id="sermon-goal" aria-label="2단계에서 적은 목적지"></div>
+            <div class="field">
+              <p class="sermon-field-label" id="sermon-form-caption">설교 형태</p>
+              <div id="sermon-form-summary" class="sermon-form-summary hidden"></div>
+              <div id="sermon-form-picker" class="sermon-form-picker">
+                <p class="muted">다섯을 한눈에 견주고 고르세요. 고르면 그 형태의 걸음이 아래에 열립니다.</p>
+                <div id="sermon-form" class="sermon-form-cards" role="radiogroup" aria-labelledby="sermon-form-caption"></div>
+                <p class="muted">한 형태만 계속 쓰면 회중이 복음을 그 틀로만 듣게 됩니다.</p>
+              </div>
+            </div>
+            <div class="toolbar"><button id="copy-sermon-form-prompt" type="button" class="secondary hidden">내 1·2단계 내용으로 형태 추천받기</button><span id="sermon-form-prompt-status" class="status" aria-live="polite"></span></div>
+            <p id="sermon-form-prompt-empty" class="muted">1단계 묵상이나 2단계 한 문장·한 가지·변화를 적으면 여기서 형태 추천 질문을 복사해 다른 AI에 물어볼 수 있습니다.</p>
+            <div id="sermon-form-guide" class="guide"></div>
+            <div id="sermon-stages"></div>
+            <div class="toolbar"><button id="sermon-add-move" class="secondary" type="button">+ 걸음 추가</button></div>
+            <p id="sermon-move-count-note" class="muted">걸음 수는 한 문장·한 가지·변화가 정합니다. 본문 순서대로 나누는 것이 아닙니다.</p>
+            <p class="muted">형태를 바꾸어도 다른 형태에 적은 것은 지워지지 않습니다.</p>
+            <section class="sermon-anchor" id="sermon-anchor" aria-label="뼈대 전체를 본문에 대 보기"></section>
+          </section>
+
+          <section class="sermon-step-panel hidden" id="sermon-panel-4" data-sermon-step="4">
+            <div class="field"><label for="sermon-beginning">서론 — 첫 문장과 약속</label><p class="muted">첫 문장은 의도와 상관없이 회중에게 약속을 겁니다. 회중이 지키고 싶어 하는 약속이어야 하고, 설교 전체와 같은 높이의 말이어야 하며, 바로 다음 단계로 데려가야 합니다.</p><textarea data-auto-grow id="sermon-beginning"></textarea></div>
+            <div class="field"><label for="sermon-ending">결론 — 중심 생각을 다시, 다른 말로</label><p class="muted">중심 생각을 그대로 반복하지 말고 다른 말로 다시 놓고, 회중이 할 일을 분명히 하고, 함께 기도하도록 청하세요. 가르쳤으면 요약, 느끼게 했으면 울림, 행동을 구했으면 구체적인 한 가지로 끝납니다.</p><textarea data-auto-grow id="sermon-ending"></textarea></div>
+            <p class="muted">여기까지가 설교 뼈대입니다. 원고와 강단 메모는 앱 밖에서 직접 씁니다.</p>
+            <section class="sermon-critique" aria-labelledby="sermon-critique-heading">
+              <h4 id="sermon-critique-heading">외부 비판 검토</h4>
+              <div class="guide"><p>뼈대가 서면 이 질문을 다른 AI에 붙여넣으세요. 본문 두 역본, 화면 3·4에서 적은 것, 본문 질문과 묵상, 한 문장·한 가지·변화, 고른 형태와 걸음, 뼈대를 떠받치는 본문 한 줄, 서론·결론이 함께 나갑니다.</p></div>
+              <p id="sermon-critique-empty" class="muted">위에 아직 적은 것이 없습니다. 본문 질문 하나부터 적으면 여기서 외부 비판 검토 질문을 복사할 수 있습니다.</p>
+              <div class="toolbar"><button id="copy-sermon-prompt" type="button" class="hidden">외부 비판 검토 질문 복사</button><span id="sermon-critique-status" class="status" aria-live="polite"></span></div>
+            </section>
+          </section>
+
+          <div class="sermon-step-nav"><button id="sermon-prev-step" class="secondary" type="button">← 이전 단계</button><button id="sermon-next-step" type="button">다음 단계 →</button></div>
+        </div>
+      </div>
     </section>
   </main>
   <script>
@@ -1291,18 +1560,36 @@ function removeSegmentAt(segments, index, confirmed = false) {
 }
 
 function createStickyReferenceState() {
-  return { autoCollapsed: false, manualCollapsed: null };
+  return { autoCollapsed: false, manualCollapsed: null, readingReached: false };
 }
 
 function isStickyReferenceCollapsed(state) {
   return state.manualCollapsed ?? state.autoCollapsed;
 }
 
-// 관찰자는 자동값만 바꾼다. 사용자가 손으로 정한 것은 스크롤이 지나가도 덮지 않는다.
+// "그래서 내가 읽은 것"에 들어가면 카드를 거둔다. 화면 2의 자료가 말한 것까지만 띄운다.
+function isStickyReferenceHidden(state) {
+  return Boolean(state.readingReached);
+}
+
+// 스크롤 자리만 바꾼다. 사용자가 손으로 정한 것은 스크롤이 지나가도 덮지 않는다.
 function updateStickyReferenceTrigger(state, autoCollapsed) {
   const nextAutoCollapsed = Boolean(autoCollapsed);
   if (nextAutoCollapsed === state.autoCollapsed) return state;
   return { ...state, autoCollapsed: nextAutoCollapsed };
+}
+
+// 카드를 거두는 자리를 지나면 손으로 정한 값도 되돌린다. 다시 위로 올라오면 접힌 채로 보인다.
+function updateStickyReferenceReading(state, readingReached) {
+  const nextReadingReached = Boolean(readingReached);
+  if (nextReadingReached === state.readingReached) return state;
+  return { ...state, readingReached: nextReadingReached, manualCollapsed: null };
+}
+
+// 화면 2를 열 때는 화면 1에서 펼쳐 두었어도 접힌 채로 시작한다(사용자 요청).
+function resetStickyReferenceManual(state) {
+  if (state.manualCollapsed === null) return state;
+  return { ...state, manualCollapsed: null };
 }
 
 function toggleStickyReference(state) {
@@ -1558,6 +1845,7 @@ function keptAiQuestions(list = []) {
 
 
 
+
 function createTranslationText(versionName, verses = []) {
   return {
     versionName: String(versionName ?? ""),
@@ -1573,6 +1861,7 @@ function buildPassageMarkdown({
   curiosities = [],
   conclusion = null,
   closing = "",
+  sermon = null,
   version = 1,
   date = new Date(),
 }) {
@@ -1611,6 +1900,9 @@ function buildPassageMarkdown({
     const tail = conclusionMarkdownLines(conclusion, closing);
     if (tail.length) lines.push(...tail, "");
   }
+  // 뼈대 — 적은 것이 있을 때만 절이 생긴다. 원고는 앱 밖에서 쓴다.
+  const sermonLines = sermonMarkdownLines(sermon);
+  if (sermonLines.length) lines.push(...sermonLines, "");
   return `${lines.join("\n").trimEnd()}\n`;
 }
 
@@ -1896,12 +2188,25 @@ const CONCLUSION_LAYERS = [
 const BACKGROUND_WITHOUT_CARDS_MESSAGE =
   "배경 자료가 제시한 것이 아직 하나도 없는데 이 칸이 채워져 있습니다. 자료 없이 내린 판단은 지어낸 것일 수 있습니다.";
 
+// 2단계 — 외부 비평을 받은 같은 대화창에 이어 붙여넣는 오답노트 요청문. 사용자가 확정한 문구라 한 글자도 바꾸지 않는다.
+const CRITIQUE_REVISION_REQUEST = `방금 5축 비평 내용을 나중에 설교문 쓸 때 보기 쉽게 '오답노트(레포트 첨삭)' 형식으로 정리해 줘.
+내 결론 전체를 새로 다시 쓰거나 원래 표현을 몰래 지우지 말고, 고칠 대목마다 아래 4줄로 적어 줘.
+
+- [원문] 내가 쓴 문장 그대로
+- [문제] 무엇이 과했거나 빠졌는지 한 줄 (본문에 없는 말 / 단정 / 층위 혼동 / 반대 독법 누락 중 표시)
+- [근거] 본문 절·원어·반대 독법 출처 (확인 수준 포함)
+- [수정 제안] 틀린 단어만 지우거나 "다만/그러나" 단서를 붙이지 말고, 앞뒤 문맥과 내가 원래 말하려던 의도가 비평에 안 깨지고 살아남도록 '본문 진술 → 그 말에 담긴 전제 → [추론]' 순서로 논리의 다리를 이어 매끄러운 문장으로 써 줘.
+
+다른 본문과 묶어 설명할 땐 "더 넓은 본문"이나 "더 넓은 정경"으로 뭉뚱그리지 말고, 근거가 되는 구체적인 성경 구절 1~2개를 꼭 같이 적어 줘.
+문장은 논문투 없이 짧고 읽기 쉽게 써 줘.`;
+
 // 저장 파일에 있는 칸은 그대로 들고 온다. 이 앱이 모르는 칸도 잃지 않는다.
 function createConclusion(saved = {}) {
   const source = saved !== null && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
   const conclusion = { ...source };
   for (const layer of CONCLUSION_LAYERS) conclusion[layer.key] = String(source[layer.key] ?? "");
   conclusion.basis = String(source.basis ?? "");
+  conclusion.critiqueRevised = String(source.critiqueRevised ?? "");
   return conclusion;
 }
 
@@ -2090,6 +2395,818 @@ function hasWrittenClosing(closing) {
   return Boolean(critiqueText(closing));
 }
 
+// 비판을 반영한 최소 수정본은 결론 세 층을 대신하지 않는다. 따로 적혔는지만 센다.
+function hasWrittenCritiqueRevised(conclusion) {
+  return Boolean(critiqueText(conclusion?.critiqueRevised));
+}
+
+// 화면 5 — 설교 설계. 사용자가 적은 것만 담는다. 접힘·정렬 같은 화면 상태는 넣지 않는다(§5.3-A, C4-N).
+// 단계 이름과 안내는 스토트 《두 세계 사이에서》 6장(한국어판 7장)과 롱 《증언 설교》 4~8장의 말에서 가져왔다.
+// 여섯 질문의 출처는 아래 SERMON_MEDITATION 주석에 적었고, 원서 대조는
+// documents/화면5-6질문-원서근거-대조.md와 documents/본문다리-화면5-원서대조-설계.md에 있다.
+
+
+
+// 뼈대 전체를 본문에 대 보는 한 줄도 사용자가 적는 값이므로 함께 저장한다(설계 7-5).
+const SERMON_ANCHOR_KEY = "textAnchor";
+const SERMON_FIELDS = ["claim", "focus", "function", "beginning", "ending", SERMON_ANCHOR_KEY];
+// 걸음 하나에 담는 값 — ① 할 일 → ② 쓸 것 → ③ 넘기는 말 세 칸(설계 3-9).
+// 옛 파일의 line은 task 뒤에 이어 붙이고, says·illustration은 materialNote로 옮긴다.
+// material(본문/설명/회중의 삶/예화 고르기)은 화면에서 쓰지 않으므로 읽을 때 지운다.
+const SERMON_MOVE_FIELDS = [
+  "task",
+  "materialNote",
+  "illustrationType",
+  "distance",
+  "connector",
+  "connectorType",
+];
+
+// 화면 라벨과 내보내기 소제목이 같은 말을 쓴다.
+const SERMON_HEADINGS = {
+  claim: "이 본문이 오늘 이 회중에게 건네는 한 문장",
+  focus: "설교가 말할 한 가지",
+  function: "설교가 일으킬 변화",
+  beginning: "서론 — 첫 문장과 약속",
+  ending: "결론 — 중심 생각을 다시, 다른 말로",
+};
+
+// 존 스토트·그레그 샤프 《The Challenge of Preaching》(Eerdmans, 2015) 5장 "Preparing Sermons" →
+// "Studying the Text"의 여섯 질문. 한국어판 《존 스토트의 설교》 5장 "설교 준비하기"의 차례를 따르고,
+// 질문마다 원서의 설명을 2~3문장으로 줄여 안내에 붙였다(documents/화면5-6질문-원서근거-대조.md).
+const SERMON_MEDITATION = [
+  {
+    key: "work",
+    number: 1,
+    question: "이 본문은 제 맥락에서 무슨 일을 하고 있나요?",
+    hint: "본문은 명령인가요, 본보기인가요, 설명인가요, 약속인가요? 이 중 하나이거나 그 조합일 수 있습니다. 본문이 말하는 것만이 아니라 하는 일이 설교에 살아야 합니다.",
+  },
+  {
+    key: "content",
+    number: 2,
+    question: "본문의 주제는 무엇이고, 어느 단어·구가 그것을 담고 있나요?",
+    hint: "본문이 무엇에 관해 말하는지 한 낱말이나 짧은 구로 잡아 보세요. 그 주제를 가장 잘 담고 있는 단어·구를 찾으세요.",
+  },
+  {
+    key: "author",
+    number: 3,
+    question: "이 주제에 대해 저자는 무엇을 주장하나요?",
+    hint: "본문의 나머지 부분이 이 주제와 어떻게 이어지는지 보면서, 저자가 이 주제에 대해 무엇이라 말하는지 읽어 보세요. 나머지가 이 주제와 이어지지 않는다면 2번에서 잡은 주제를 다시 살펴보세요.",
+  },
+  {
+    key: "spirit",
+    number: 4,
+    question: "성령은 우리가 어떻게 반응하기를 원하시나요?",
+    hint: "1번에서 찾은 본문이 하는 일이 실마리입니다. 명령이면 그 순종이 무엇을 뜻하는지 찾고, 설명이면 믿음에 이르는 이해를 구하세요. 추측이나 내 경험으로 정하지 말고, 본문과 그 맥락이 답을 정하게 하세요.",
+  },
+  {
+    key: "how",
+    number: 5,
+    question: "이 본문은 그 반응을 어떻게 이끌어 내나요?",
+    hint: "논증으로 설득하나요, 그림을 그려 보여 주나요? 이 질문에 대한 답을 열쇠로 삼아 청중의 반응을 어떻게 이끌어 낼지 정하세요. 본문이 하려는 대로 하게 하세요.",
+  },
+  {
+    key: "christ",
+    number: 6,
+    question: "이 본문은 구속의 큰 이야기 어디에 놓이고, 어떻게 그리스도를 가리키나요?",
+    hint: "구원 역사, 곧 구속의 큰 이야기에서 이 대목이 놓인 자리를 먼저 찾으세요. 이 본문이 성경의 줄거리에 무엇을 기여하는지 살펴보고, 그 자리와 기여에서 어떻게 그리스도를 가리키는지 이끌어 내세요.",
+  },
+];
+
+const SERMON_MEDITATION_KEYS = SERMON_MEDITATION.map((item) => item.key);
+const SERMON_MEMO_KEY = "memo";
+const SERMON_MEMO_LABEL = "묵상·기도 중 떠오른 메모";
+const SERMON_MEMO_HINT = "읽고 기도하는 동안 떠오른 것을 그대로 적으세요. 나중에 정리해도 됩니다.";
+
+// 롱 5장의 다섯 형태. 카드에서 한눈에 견주도록 `tagline`(이런 본문에)과 걸음 수를 함께 둔다.
+// `shape`는 걸음이 도는 순서 한 줄, `sourceNote`는 원서가 남긴 말이다(설계 7-2).
+// 걸음마다 `role`은 그 걸음이 하는 일 한 줄이고, 원서에 예가 있는 걸음만 `example`을 붙인다.
+// `when`은 설교학 용어를 모르는 사람도 고를 수 있게 붙인 쉬운 안내이고,
+// `example`은 특정 본문의 답이 아니라 이 칸에 어떤 종류의 내용을 적는지 보여 주는 일반 예시다.
+const SERMON_FORMS = [
+  {
+    id: "moves",
+    name: "움직임 설교",
+    source: "버트릭·롱",
+    fixed: false,
+    tagline: "본문이 시키는 대로 걸음을 나눈다. 걸음 수를 내가 정한다",
+    shape: "걸음마다 일 하나 → 그 일이 끝나면 회중이 다음 자리로 (걸음 수는 직접 정합니다)",
+    sourceNote: "롱은 로마서 8장 설교에서 여섯 걸음을 나눴습니다. 그중 셋만 본문을 다루고, 나머지는 회중의 경험을 이름 붙이고 위로하고 소망을 일으키는 걸음이었습니다.",
+    hint: "이 걸음에서 회중에게 무슨 일이 일어나야 하는지 한두 문장으로 적으세요. 예: '회중이 당연하게 여기는 것을 흔들어 놓는다'",
+    placeholder: "한두 문장으로",
+    when: "이야기처럼 사건이 차례로 흐르거나 논증이 이어지는 본문을 따라가며, 회중을 한 걸음씩 다음 자리로 옮기고 싶을 때 좋습니다. 걸음마다 회중이 다른 자리에 서게 해야 하는 변화에 맞습니다.",
+    example:
+      "회중이 늘 하는 말을 꺼낸다 → 본문이 그 말을 어떻게 바꾸는지 보여 준다 → 이번 주에 살아낼 한 가지를 남긴다, 처럼 걸음을 나눕니다.",
+    exampleHeading: "이런 걸음을 세울 수 있습니다 (롱이 로마서 8장 설교에서 나눈 예)",
+    exampleTasks: [
+      "본문을 렌즈로 세워 하나님께서 우리 편이심을 보인 자리를 말한다",
+      "하나님의 사랑을 부인하는 것처럼 보이는 경험을 이름 붙인다",
+      "그 본문이 오늘 어떻게 확신을 낳는지 보여 준다",
+      "위로한다",
+      "소망을 일으킨다",
+      "얕은 위로를 반박한다",
+    ],
+    description:
+      "본문이 요구하는 만큼 걸음을 나눕니다. 걸음마다 한 가지 일을 하고, 그 일이 끝나면 회중이 다음 자리로 옮겨 갑니다. 걸음 하나는 대개 4분을 넘기지 않으므로 20분 설교면 대여섯 걸음을 넘지 않습니다.",
+    stages: [],
+  },
+  {
+    id: "threePoints",
+    name: "목적지형 3대지 설교",
+    source: "전통적 개요",
+    fixed: true,
+    tagline: "본문이 이미 셋으로 나뉜다. 논증을 쌓아 결론으로 간다",
+    shape: "대지 1 → 대지 2 → 대지 3 (앞 대지가 뒤 대지를 받친다)",
+    sourceNote: "개요는 본문에서 저절로 나오지 않습니다. 본문을 다시 짜서 설교자가 세운 것입니다.",
+    when: "본문의 논점이 하나의 결론을 향해 차례로 쌓이는 논증 본문에 좋습니다. 설교의 큰 요점 셋(대지)이 서로를 받쳐 주면서 회중을 그 결론까지 데려갑니다.",
+    description:
+      "전통적인 개요입니다. 대지 셋이 하나의 목적지를 향해 차례로 움직여야 하고, 앞 대지가 뒤 대지를 받쳐 주어야 합니다. 서로를 받쳐 주지 않으면 설교 셋을 붙여 놓은 것이 됩니다.",
+    stages: [
+      {
+        title: "대지 1",
+        role: "본문의 첫 나눔을 대지로 세워요.",
+        example: "시 19편이면 '하나님이 자연을 통해 말씀하신다'(19:1-6)가 첫 나눔입니다.",
+      },
+      { title: "대지 2", role: "앞 대지와 다른 말을 해서 생각을 앞으로 밀어요." },
+      { title: "대지 3", role: "이 설교의 '한 가지'가 서는 자리예요. 앞의 둘을 모아 절정으로 갑니다." },
+    ],
+  },
+  {
+    id: "inductive",
+    name: "귀납적 전개",
+    source: "크래독",
+    fixed: true,
+    tagline: "답을 먼저 말하지 않고 회중이 발견하게 한다",
+    shape: "출발 → 본문 탐색 → 발견",
+    sourceNote: "크래독이 이 셋으로 나눈 것이 아니라, 발견의 흐름을 세 자리로 줄인 것입니다.",
+    when: "회중이 결론을 먼저 듣지 않고, 질문에서 출발해 본문의 단서를 따라가며 마지막에 스스로 결론을 붙들게 하고 싶을 때 좋습니다. 아는 답을 확인하는 데 그치지 않고 그 답을 자기 것으로 세우는 변화에 맞습니다.",
+    description:
+      "회중이 설교자가 본문에서 겪은 발견을 함께 겪게 합니다. 처음에 결론을 말하지 않고, 구체적인 질문과 경험에서 출발해 단서를 모아, 마지막에 회중이 중심 진리를 스스로 붙들게 합니다.",
+    stages: [
+      { title: "출발", role: "회중이 품은 질문 하나를 꺼내요. 답은 아직 말하지 않아요." },
+      { title: "본문 탐색", role: "본문의 단서를 하나씩 모아요. '그런데', '그러나'로 넘어가요." },
+      { title: "발견", role: "모인 단서가 만나는 곳에서 회중이 스스로 답을 붙들게 해요." },
+    ],
+  },
+  {
+    id: "plot",
+    name: "구성 설교",
+    source: "라우리",
+    fixed: true,
+    tagline: "회중이 아는 문제를 흔들고, 복음에서 뒤집는다",
+    shape: "문제 꺼내기 → 왜 그런지 파고들기 → 복음에서 답 → 그 답을 경험하기 → 앞날로 밀어내기",
+    sourceNote: "라우리는 뒤에 '복음 경험'을 어느 자리에나 둘 수 있는 네 단계로 줄였습니다. 여기서는 다섯 자리를 그대로 둡니다.",
+    when: "회중이 당연하게 여기는 생각을 흔들어 놓고, 복음에서 예상 밖의 전환을 보여 주고 싶을 때 좋습니다. 회중이 자기 자리에서 불편함을 느끼고 마음을 돌이키는 변화에 잘 맞습니다.",
+    description:
+      "평정을 깨뜨려 갈등을 세우고, 모순을 분석하고, 복음에서 갑작스러운 전환을 보여 주고, 복음을 경험하게 하고, 결말을 열어 둡니다.",
+    stages: [
+      {
+        title: "평정 깨뜨리기 (갈등)",
+        role: "회중이 이미 느끼는 불편 하나를 꺼내 흔들어요. 정답은 아직 말하지 않아요.",
+        criterion: "이 설교의 '한 가지'가 풀어 줄 바로 그 문제여야 하고, 회중이 '내 얘기다' 하고 느낄 만큼 구체적이어야 해요.",
+        example:
+          "\"오늘은 사랑에 대해 말하겠습니다\"(X) → \"우리의 문제는 사랑을 내밀었다가 상한 손으로 되돌려 받는 게 두렵다는 것입니다. 사랑은 거절당할 위험을 무릅쓰는 일입니다.\"(O — 롱이 인용한 라우리)",
+      },
+      { title: "복잡화·모순", role: "왜 그런 문제가 생기는지, 우리가 어떻게 변명하며 사는지 파고들어요. 해결책은 아직 말하지 않아요." },
+      { title: "갑작스러운 전환 (복음의 단서)", role: "본문에서 예상 밖의 답을 꺼내요. 여기서 '설교가 말할 한 가지'가 처음 드러나요." },
+      { title: "복음 경험", role: "그 답이 오늘 우리 삶에 어떻게 닿는지 보여 주세요. 이해에서 멈추지 말고 마음에 와닿게요." },
+      { title: "열린 결말·기대", role: "새로 안 복음을 들고 앞날을 내다보게 해요. 무엇을 기대하고 살 수 있는지로 이어요." },
+    ],
+  },
+  {
+    id: "fourPages",
+    name: "네 페이지 설교",
+    source: "폴 스캇 윌슨",
+    fixed: true,
+    tagline: "문제와 은혜를 성경 안과 오늘 안에서 각각 다룬다",
+    shape: "1쪽 → 2쪽 → 3쪽 → 4쪽 (순서는 바꿀 수 있다)",
+    sourceNote: "네 쪽의 순서는 바꿀 수 있지만 마지막은 대개 세상 속 은혜입니다. 그리고 이 틀은 구원 이야기에 기대고 있어서 모든 본문에 맞지는 않습니다.",
+    when: "성경 속 문제와 오늘 세상의 문제, 성경 속 은혜와 오늘 세상의 은혜를 나란히 놓고 싶을 때 좋습니다. 회중이 오늘의 삶에서 하나님의 은혜를 알아보게 하는 변화에 잘 맞습니다.",
+    description:
+      "문제와 은혜를 성경 안과 오늘 세상 안에서 각각 한 페이지씩 다룹니다.",
+    stages: [
+      { title: "1쪽 · 성경 속 문제", role: "본문 안의 문제를 보여 주세요 (설교 시간의 1/4)." },
+      { title: "2쪽 · 세상 속 문제", role: "같은 문제가 오늘 우리 삶 어디에 있는지 보여 주세요 (1/4)." },
+      { title: "3쪽 · 성경 속 은혜", role: "본문 안의 은혜를 선포하세요 (1/4)." },
+      { title: "4쪽 · 세상 속 은혜", role: "그 은혜가 오늘 삶에서 일어나는 자리를 보여 주세요 (1/4)." },
+    ],
+  },
+];
+
+const SERMON_FORM_IDS = SERMON_FORMS.map((form) => form.id);
+
+// 걸음이 기대는 것 — 롱 6장의 재료 목록은 열려 있고 위계가 없다. 네 칸으로 잘라 고르게 하지 않고
+// '이 걸음에 쓸 것' 한 칸에 자유롭게 적는다. 예화만 '쓴다면 어떤 종류인가'로 따로 묻는다.
+
+// 이 걸음, 회중에게 필요한가요? — 롱 6장 Measuring the Distance.
+// 값 id(unknown/some/knows)는 그대로 두고 화면 이름만 '이 걸음이 시키는 일을 이미 하고 있나'로 바꿨다.
+// 고정 형태에서는 걸음을 지울 수 없으므로 '짧게 지나가기'로만 안내한다(설계 1-3).
+const SERMON_DISTANCES = [
+  {
+    id: "unknown",
+    short: "아직",
+    name: "아직 — 여기서 시작해요",
+    note: "이 걸음이 필요해요. 회중이 처음 만나는 내용이니 차근히 풀어 주세요.",
+  },
+  {
+    id: "some",
+    short: "조금",
+    name: "조금 — 더 밀어 줘요",
+    note: "한 걸음 더 밀어 주면 됩니다. 이미 아는 부분은 짧게 하고, 모르는 쪽에 힘을 주세요.",
+  },
+  {
+    id: "knows",
+    short: "이미",
+    name: "이미 — 짧게 지나가요",
+    noteFixed:
+      "이미 아는 것을 다시 설명하면 지루해집니다. 설명은 한 줄로 줄이고 바로 다음 걸음으로 넘어가세요. 이 형태의 걸음은 지우지 않고 내용만 줄입니다.",
+    noteMovable: "이미 아는 것을 다시 설명하면 지루해집니다. 이 걸음은 줄이거나 지울 수 있어요.",
+  },
+];
+
+// 고른 값에 따른 안내 한 줄. 고정 형태인지에 따라 달라진다 — 지울 수 있는 것은 움직임 설교뿐이다.
+function sermonDistanceNote(id, fixed = false) {
+  const item = SERMON_DISTANCES.find((distance) => distance.id === String(id ?? ""));
+  if (!item) return "";
+  if (item.id !== "knows") return item.note;
+  return fixed ? item.noteFixed : item.noteMovable;
+}
+
+// 넘기는 말의 다섯 관계(롱 7장). 앞의 셋은 접속사, 뒤의 둘은 생각의 움직임이라 두 묶음으로 나눈다.
+// 고르면 원서의 예시 표현을 그대로 보여 준다.
+const SERMON_CONNECTOR_TYPES = [
+  { id: "and", name: "그리고", group: "continue", example: "더하는 말: 게다가 · 또한 · ~뿐 아니라" },
+  { id: "but", name: "그런데", group: "continue", example: "뒤집는 말: 그러나 · 하지만 · 반대로" },
+  { id: "therefore", name: "그러므로", group: "continue", example: "앞 때문에 뒤가 성립: 그래서 · 그러니 · ~이기 때문에" },
+  {
+    id: "reconsider",
+    name: "다시 짚기",
+    group: "turn",
+    example: "같은 것을 다른 각도에서: 다시 보면 · 더 깊이 들어가면 · 어쩌면",
+  },
+  {
+    id: "new",
+    name: "새 질문",
+    group: "turn",
+    example: "앞 흐름을 끊고 새 질문으로: 여기까지 두고 · 그런데 진짜 질문은 · 만약에",
+  },
+];
+
+const SERMON_CONNECTOR_GROUPS = [
+  { id: "continue", name: "이어 가기", hint: "" },
+  {
+    id: "turn",
+    name: "시선 바꾸기",
+    hint: "같은 것을 다른 각도에서 다시 보거나, 앞 흐름을 끊고 새 질문을 꺼낼 때",
+  },
+];
+
+// 예화는 한 이름이 아니라 셋으로 나뉜다(롱 8장). 낱말만으로는 고를 수 없어 정의와 주의를 함께 둔다.
+const SERMON_ILLUSTRATION_TYPES = [
+  {
+    id: "analogy",
+    name: "유추",
+    chip: "유추 — 비유로 이해",
+    label: "무엇을 무엇에 비기나",
+    hint: "같은 점은 어디 하나인가. 그 점만 비교하세요",
+    caution: "같은 점을 늘리면 뜻이 엉뚱해집니다",
+    example: "겨울 끝에 은행 온도 간판이 처음으로 영상으로 올라간 날 — 부활은 겨울이 꺾이는 첫 표시와 같습니다.",
+  },
+  {
+    id: "example",
+    name: "실례",
+    chip: "실례 — 실제 있던 일",
+    label: "실제로 있었던 일인가",
+    hint: "누가, 언제, 무엇을 했나. 그 일이 이 걸음의 말의 한 조각인 이유는 무엇인가",
+    caution: "이 일이 복음 전체인 것처럼 말하지 않습니다. 지금은 미리 맛본 것입니다",
+    example: "장애 아동 넷을 입양한 윌리엄스 가족 — 십자가를 지는 삶의 한 조각.",
+  },
+  {
+    id: "metaphor",
+    name: "은유",
+    chip: "은유 — 설명 없이 나란히",
+    label: "경험과 개념을 나란히",
+    hint: "설명을 붙이지 말고 그대로 두세요. 회중이 이어 붙이게 하세요",
+    caution: "뜻을 정해 주려고 설명하면 힘이 빠집니다",
+    example: "십육 층 창에서 내려다본 도시. 설교의 마지막 줄, '거기 못 박히신 그는 도시를 잘 내려다보셨다.'",
+  },
+];
+
+// 롱 8장이 비판한 "예화는 창문" 정의는 넣지 않는다. 남길 것은 사실 표시와 시험이다.
+const SERMON_ILLUSTRATION_REMINDER =
+  "지어낸 이야기는 '상상해 보세요'로 시작하세요. 빌려온 이야기는 출처를 밝히세요. 나를 주인공으로 세우지 마세요. 예화만 기억나고 이 걸음의 말이 잊히면 다시 고르세요.";
+
+// 걸음 카드의 세 칸. 같은 것을 「단계」와 「걸음」 두 이름으로 부르지 않는다(C4-B).
+const SERMON_STAGE_LABELS = {
+  title: "이 걸음의 이름 (비워 두어도 됩니다)",
+  task: "이 걸음에서 할 일",
+  material: "이 걸음에 쓸 것",
+  distance: "이 걸음, 회중에게 필요한가요?",
+  connector: "다음 걸음으로 넘기는 말",
+};
+
+const SERMON_STAGE_HINTS = {
+  distance: "이 걸음이 시키는 일을 회중이 이미 하고 있으면, 다시 설명하지 말고 짧게 지나가세요.",
+  distanceEmpty: "이미 아는 걸음이면 짧게 지나가요. 모르는 걸음이면 차근히 쌓아요.",
+  material:
+    "본문의 어느 절, 설명할 개념, 오늘 우리의 모습, 예화 가운데 이 걸음에 필요한 것을 자유롭게 적으세요. 예화를 꼭 넣어야 하는 것은 아닙니다. 지금은 비워 두어도 됩니다.",
+  illustration: "예화를 쓴다면 (선택)",
+  connector: "앞 걸음을 한 줄로 닫고, 다음 걸음이 앞과 어떻게 이어지는지 알려 주세요.",
+  connectorLast: "마지막 걸음이라 넘길 곳이 없습니다.",
+  connectorKept: "앞서 적어 둔 말은 지우지 않고 남겨 두었습니다: ",
+};
+
+// 3단계 맨 아래 — 걸음 다섯을 한 번에 본문에 대 보는 자리(설계 7-5).
+const SERMON_ANCHOR_HEADING = "뼈대 전체를 본문에 대 보기";
+const SERMON_ANCHOR_LABEL = "이 뼈대 전체를 받치는 본문 말씀 한 줄";
+const SERMON_ANCHOR_EXPORT_LABEL = "뼈대를 떠받치는 본문 한 줄";
+const SERMON_ANCHOR_HINT =
+  "구성 설교의 1·2단계처럼 본문 없이 지나가는 걸음이 있습니다. 다만 뼈대 전체는 본문에 서 있어야 합니다.";
+
+let stepSequence = 0;
+
+function newStepId() {
+  const uuid = globalThis.crypto?.randomUUID?.();
+  if (uuid) return `step-${uuid}`;
+  stepSequence += 1;
+  return `step-${Date.now()}-${stepSequence}`;
+}
+
+function record(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value) ? value : {};
+}
+
+function text(value) {
+  return String(value ?? "").trim();
+}
+
+// 설계 9-1 — 옛 파일의 line은 ① 뒤에 이어 붙이고, says·illustration은 ②로 옮긴다. 적은 것은 잃지 않는다.
+// 둘 다 있으면 예화로 열고, 본문 근거는 같은 칸 뒤에 이어 붙인다.
+function createStage(saved = {}, title = "") {
+  const source = record(saved);
+  const stage = { ...source };
+  stage.id = String(source.id ?? newStepId());
+  // 고정된 형태의 이름은 형태가 정한다. 저장본에 묻은 옛 이름보다 지금의 정의를 쓴다.
+  stage.title = String(title || source.title || "");
+  for (const key of SERMON_MOVE_FIELDS) stage[key] = String(source[key] ?? "");
+
+  // 옛 두 칸(① 할 일 · ② 할 말)을 ① 한 칸으로 합친다. 적어 둔 줄은 ① 뒤에 그대로 남긴다.
+  const oldTask = String(source.task ?? "").trim();
+  const oldLine = text(source.line);
+  stage.task = oldLine && !oldTask.split("\n").includes(oldLine) ? [oldTask, oldLine].filter(Boolean).join("\n") : oldTask;
+
+  const oldSays = text(source.says);
+  const oldPicture = text(source.illustration);
+  let note = String(source.materialNote ?? "");
+  if (!note.trim()) {
+    if (oldPicture) note = [oldPicture, oldSays].filter(Boolean).join("\n\n");
+    else if (oldSays) note = oldSays;
+  }
+  stage.materialNote = note;
+  // 새 모양으로만 저장한다 — 옛 키는 옮긴 뒤 지운다.
+  delete stage.says;
+  delete stage.illustration;
+  delete stage.line;
+  delete stage.material;
+
+  // 예화 종류는 셋 중 하나만 담는다. 모르는 값은 비워 둔다.
+  stage.illustrationType = SERMON_ILLUSTRATION_TYPES.some((type) => type.id === source.illustrationType)
+    ? String(source.illustrationType)
+    : "";
+  if (!SERMON_DISTANCES.some((item) => item.id === stage.distance)) stage.distance = "";
+  if (!SERMON_CONNECTOR_TYPES.some((item) => item.id === stage.connectorType)) stage.connectorType = "";
+  return stage;
+}
+
+function sermonForm(id) {
+  return SERMON_FORMS.find((form) => form.id === String(id)) ?? null;
+}
+
+function filledStages(form, savedStages) {
+  const saved = Array.isArray(savedStages) ? savedStages.map((item) => record(item)) : [];
+  if (!form.fixed) {
+    // 움직임 설교의 걸음은 이름을 미리 정해 두지 않는다. 화면은 차례대로 "걸음 n"이라 부른다.
+    const stages = saved.length ? saved.map((item) => createStage(item)) : [createStage()];
+    return stages;
+  }
+  // 고정된 형태는 단계 수가 정해져 있다. 적어 둔 것이 모자라면 빈 단계로 채운다.
+  return form.stages.map((definition, index) => createStage(saved[index], definition.title));
+}
+
+// 빈 걸음 하나로 시작한다. 칸을 미리 여러 개 두면 사용자가 본문 순서대로 채운다(5장).
+function createSermon(saved = {}) {
+  const source = record(saved);
+  const sermon = { ...source };
+  for (const key of SERMON_FIELDS) sermon[key] = String(source[key] ?? "");
+
+  const savedMeditation = record(source.meditation);
+  sermon.meditation = {};
+  for (const key of SERMON_MEDITATION_KEYS) sermon.meditation[key] = String(savedMeditation[key] ?? "");
+  sermon.meditation[SERMON_MEMO_KEY] = String(savedMeditation[SERMON_MEMO_KEY] ?? "");
+
+  // 옛 파일은 moves 하나만 갖고 있다. 그대로 움직임 설교의 걸음으로 읽는다.
+  sermon.moves = filledStages(sermonForm("moves"), source.moves);
+  const savedForms = record(source.forms);
+  sermon.forms = {};
+  for (const form of SERMON_FORMS) {
+    if (form.id === "moves") continue;
+    sermon.forms[form.id] = filledStages(form, savedForms[form.id]);
+  }
+
+  const chosen = sermonForm(source.form);
+  sermon.form = chosen ? chosen.id : sermon.moves.some(hasWrittenStage) ? "moves" : "";
+  return sermon;
+}
+
+// 화면에서 바로 고친 상태를 저장할 때는 깊은 복사를 쓴다. 뒤에 배열을 고쳐도 저장본이 흔들리지 않는다.
+function cloneSermon(sermon) {
+  const copy = { ...sermon, meditation: { ...record(sermon?.meditation) } };
+  copy.moves = (Array.isArray(sermon?.moves) ? sermon.moves : []).map((stage) => ({ ...stage }));
+  copy.forms = {};
+  for (const [id, stages] of Object.entries(record(sermon?.forms))) {
+    copy.forms[id] = (Array.isArray(stages) ? stages : []).map((stage) => ({ ...stage }));
+  }
+  for (const key of SERMON_FIELDS) copy[key] = String(sermon?.[key] ?? "");
+  return copy;
+}
+
+function stagesForForm(sermon, formId) {
+  const form = sermonForm(formId);
+  if (!form) return [];
+  const stages = form.id === "moves" ? sermon?.moves : record(sermon?.forms)[form.id];
+  if (Array.isArray(stages) && stages.length) return stages;
+  return filledStages(form, []);
+}
+
+function setSermonForm(sermon, formId) {
+  const form = sermonForm(formId);
+  return { ...sermon, form: form ? form.id : "" };
+}
+
+function replaceStages(sermon, formId, stages) {
+  const form = sermonForm(formId);
+  if (!form) return sermon;
+  if (form.id === "moves") return { ...sermon, moves: stages };
+  return { ...sermon, forms: { ...record(sermon?.forms), [form.id]: stages } };
+}
+
+// 걸음 이름만 적은 것은 적은 것으로 보지 않는다. 내용 칸 가운데 하나가 차 있어야 한다.
+function hasWrittenStage(stage) {
+  return SERMON_MOVE_FIELDS.some((key) => text(stage?.[key]));
+}
+
+function hasWrittenStages(sermon, formId) {
+  return stagesForForm(sermon, formId).some(hasWrittenStage);
+}
+
+function hasWrittenMeditation(meditation) {
+  const source = record(meditation);
+  return [...SERMON_MEDITATION_KEYS, SERMON_MEMO_KEY].some((key) => text(source[key]));
+}
+
+// 형태 추천 프롬프트가 기대는 재료 — 1단계 묵상(여섯 질문과 메모)과 2단계 한 문장·한 가지·변화.
+function hasWrittenSermonBasis(sermon) {
+  if (hasWrittenMeditation(sermon?.meditation)) return true;
+  return ["claim", "focus", "function"].some((key) => text(sermon?.[key]));
+}
+
+function hasWrittenSermon(sermon) {
+  if (SERMON_FIELDS.some((key) => text(sermon?.[key]))) return true;
+  if (hasWrittenMeditation(sermon?.meditation)) return true;
+  return SERMON_FORMS.some((form) => hasWrittenStages(sermon, form.id));
+}
+
+function addSermonMove(sermon) {
+  const moves = Array.isArray(sermon?.moves) ? sermon.moves : [];
+  return replaceStages(sermon, "moves", [...moves.map((stage) => ({ ...stage })), createStage()]);
+}
+
+// 걸음이 하나뿐이면 지우지 않는다. 빈 걸음 하나는 늘 남아 있어야 시작할 자리가 있다.
+function removeSermonMove(sermon, id, confirmed = false) {
+  const moves = Array.isArray(sermon?.moves) ? sermon.moves : [];
+  const unchanged = () => ({ ...sermon, moves: moves.map((stage) => ({ ...stage })) });
+  if (moves.length <= 1) return unchanged();
+  const target = moves.find((stage) => String(stage?.id) === String(id));
+  if (!target) return unchanged();
+  // 적은 것이 있는 걸음은 한 번 묻고 지운다(§10.2, C4-H).
+  if (hasWrittenStage(target) && !confirmed) return unchanged();
+  return replaceStages(
+    sermon,
+    "moves",
+    moves.filter((stage) => String(stage?.id) !== String(id)).map((stage) => ({ ...stage })),
+  );
+}
+
+function updateSermonStage(sermon, formId, id, changes) {
+  const stages = stagesForForm(sermon, formId).map((stage) =>
+    String(stage?.id) === String(id) ? { ...stage, ...changes } : { ...stage },
+  );
+  return replaceStages(sermon, formId, stages);
+}
+
+function updateSermonMeditation(sermon, key, value) {
+  const allowed = SERMON_MEDITATION_KEYS.includes(key) || key === SERMON_MEMO_KEY;
+  if (!allowed) return sermon;
+  return { ...sermon, meditation: { ...record(sermon?.meditation), [key]: String(value ?? "") } };
+}
+
+function illustrationName(id) {
+  return SERMON_ILLUSTRATION_TYPES.find((type) => type.id === String(id))?.name ?? "";
+}
+
+function distanceName(id) {
+  return SERMON_DISTANCES.find((item) => item.id === String(id ?? ""))?.short ?? "";
+}
+
+function connectorName(id) {
+  return SERMON_CONNECTOR_TYPES.find((item) => item.id === String(id ?? ""))?.name ?? "";
+}
+
+// 내보내기 라벨 — 예화 종류를 골랐으면 함께 밝힌다(설계 3-9).
+function stageMaterialHeading(stage) {
+  const type = illustrationName(stage?.illustrationType);
+  return type ? `${SERMON_STAGE_LABELS.material} (예화 · ${type})` : SERMON_STAGE_LABELS.material;
+}
+
+function meditationLines(meditation) {
+  const source = record(meditation);
+  const lines = [];
+  for (const item of SERMON_MEDITATION) {
+    const answer = text(source[item.key]);
+    if (!answer) continue;
+    lines.push(`- ${item.number}) ${item.question}`, `  ${answer}`);
+  }
+  const memo = text(source[SERMON_MEMO_KEY]);
+  if (memo) lines.push(`- ${SERMON_MEMO_LABEL}: ${memo}`);
+  return lines;
+}
+
+function stageLines(lines, form, stage, index) {
+  const stageName = text(stage?.title) || (form.fixed ? form.stages[index]?.title ?? `걸음 ${index + 1}` : `걸음 ${index + 1}`);
+  const heading = form.id === "moves" ? `걸음 ${index + 1}` : stageName;
+  lines.push(`**${heading}**`, "");
+  if (form.id === "moves" && text(stage?.title)) lines.push(`- ${SERMON_STAGE_LABELS.title.replace(" (비워 두어도 됩니다)", "")}: ${text(stage.title)}`);
+  const task = text(stage?.task);
+  if (task) lines.push(`- ${SERMON_STAGE_LABELS.task}: ${task}`);
+  const distance = distanceName(stage?.distance);
+  if (distance) lines.push(`- ${SERMON_STAGE_LABELS.distance}: ${distance}`);
+  const note = text(stage?.materialNote);
+  if (note) lines.push(`- ${stageMaterialHeading(stage)}: ${note}`);
+  const connector = text(stage?.connector);
+  const connectorType = connectorName(stage?.connectorType);
+  if (connector) lines.push(`- ${SERMON_STAGE_LABELS.connector}${connectorType ? ` (${connectorType})` : ""}: ${connector}`);
+  lines.push("");
+}
+
+// §9.1 형식 — 적은 것이 있을 때만 절이 생긴다. 빈 뼈대를 제목만 남겨 내보내지 않는다.
+function sermonMarkdownLines(sermon) {
+  if (!hasWrittenSermon(sermon)) return [];
+  const lines = ["## 설교 설계", ""];
+  const meditation = meditationLines(sermon?.meditation);
+  if (meditation.length) lines.push("### 본문 질문과 묵상", "", ...meditation, "");
+  for (const key of ["claim", "focus", "function"]) {
+    const value = text(sermon?.[key]);
+    if (!value) continue;
+    lines.push(`### ${SERMON_HEADINGS[key]}`, "", value, "");
+  }
+  const chosen = sermonForm(sermon?.form);
+  if (chosen && hasWrittenStages(sermon, chosen.id)) {
+    lines.push("### 설교의 형태", "", `${chosen.name} — ${chosen.source}`, "");
+    stagesForForm(sermon, chosen.id).forEach((stage, index) => stageLines(lines, chosen, stage, index));
+  }
+  // 고르지 않은 형태에 적어 둔 것도 저장된 이상 내보낸다 — 저장만 되고 나가지 않는 칸을 남기지 않는다.
+  for (const other of SERMON_FORMS) {
+    if (chosen && other.id === chosen.id) continue;
+    if (!hasWrittenStages(sermon, other.id)) continue;
+    lines.push(`### ${other.name} (고르지 않은 형태)`, "");
+    stagesForForm(sermon, other.id).forEach((stage, index) => stageLines(lines, other, stage, index));
+  }
+  // 3단계 맨 아래 칸. 적은 것이 있으면 빠뜨리지 않는다(C4-F).
+  const anchor = text(sermon?.[SERMON_ANCHOR_KEY]);
+  if (anchor) {
+    lines.push(`### ${SERMON_ANCHOR_HEADING}`, "");
+    lines.push(`- ${SERMON_ANCHOR_EXPORT_LABEL}: ${anchor}`, "");
+  }
+  for (const key of ["beginning", "ending"]) {
+    const value = text(sermon?.[key]);
+    if (!value) continue;
+    lines.push(`### ${SERMON_HEADINGS[key]}`, "", value, "");
+  }
+  return lines;
+}
+
+// §9.3과 같은 형식. 다만 넘기는 것과 축이 다르다 — 뼈대의 형식을 본다.
+const SERMON_CRITIQUE_AXES = [
+  "1) 본문 질문과 묵상이 본문에서 나왔는가",
+  "   — 답이 본문이 아니라 설교자의 생각이나 오늘 사정에서 나온 자리는 없는가",
+  "   — 중심 생각이 본문의 주된 강조에서 비켜나 비틀리지 않았는가",
+  "2) 한 문장·한 가지·변화가 한 짝으로 물려 있는가",
+  "   — 여러 주제가 섞였는가",
+  "   — '변화'가 \"이해하게 한다\"로 미끄러졌는가",
+  "   — 한 문장과 한 가지가 서로 다른 설교를 가리키는가",
+  "3) 고른 형태가 한 문장·한 가지·변화에서 나왔는가",
+  "   — 걸음이 본문 순서나 3단 틀에 끼워 맞춰졌는가",
+  "   — 앞 걸음이 뒤 걸음을 받쳐 주는가, 아니면 설교 여럿을 붙여 놓았는가",
+  "   — 넘어가는 말이 연결이 아니라 장식인가",
+  "   — 그 형태의 걸음이 제 역할을 하는가(라우리의 전환, 윌슨의 네 쪽, 크래독의 발견)",
+  "   — 걸음마다 회중 쪽에 변화가 있는가, 이미 아는 것을 다시 설명하는 걸음은 없는가",
+  "4) 예화가 주인공이 되지 않는가",
+  "   — 유추·실례·은유를 구별해 썼는가, 유추를 모든 점에서 같은 것처럼 밀지 않았는가",
+  "   — 지어낸 이야기를 사실처럼 적지 않았는가, 빌린 이야기에 출처를 붙였는가",
+  "   — 복음이 문제 해결로만 제시됐는가",
+  "5) 서론과 결론이 약속과 변화를 지키는가",
+  "   — 서론이 회중이 지키고 싶어 하는 약속을 하는가, 설교 전체와 같은 높이의 말인가",
+  "   — 결론이 중심 생각을 다른 말로 다시 놓고, 변화를 분명히 하는가",
+  "   — 회중이 이미 다 들은 뒤에 결론이 이어지지 않는가",
+];
+
+const SERMON_CRITIQUE_PROHIBITIONS = [
+  "- 설교문을 대신 쓰지 마라.",
+  "- 새 문장·예화를 지어 주지 마라.",
+  "- 문제 문장만 인용하고 고칠 방향만 적어라.",
+  "- 확인 가능한 출처만 말하라.",
+];
+
+function versionName(version) {
+  return text(version?.name ?? version?.versionName);
+}
+
+function line(label, value) {
+  return `${label}: ${text(value) || "(아직 비어 있음)"}`;
+}
+
+function stageBlock(form, stage, index) {
+  const stageName = text(stage?.title) || (form.fixed ? form.stages[index]?.title ?? `걸음 ${index + 1}` : `걸음 ${index + 1}`);
+  const lines = [form.id === "moves" ? `걸음 ${index + 1}` : stageName];
+  if (form.id === "moves" && text(stage?.title)) lines.push(`- 이 걸음의 이름: ${text(stage.title)}`);
+  lines.push(`- ${SERMON_STAGE_LABELS.task}: ${text(stage?.task) || "(아직 비어 있음)"}`);
+  lines.push(`- ${SERMON_STAGE_LABELS.distance}: ${distanceName(stage?.distance) || "(아직 비어 있음)"}`);
+  lines.push(`- ${stageMaterialHeading(stage)}: ${text(stage?.materialNote) || "(아직 비어 있음)"}`);
+  const connectorType = connectorName(stage?.connectorType);
+  lines.push(
+    `- ${SERMON_STAGE_LABELS.connector}${connectorType ? ` (${connectorType})` : ""}: ${text(stage?.connector) || "(아직 비어 있음)"}`,
+  );
+  return lines;
+}
+
+// §9.3과 같은 원칙 — 화면 5만 넘기면 무엇을 향한 뼈대인지 판단할 재료가 없다.
+// 화면 3·4에서 적은 것은 요약하지 않고 적힌 그대로 넘긴다(C1).
+function buildSermonPrompt({
+  passage = {},
+  start = null,
+  end = null,
+  versions = [],
+  application = {},
+  conclusion = {},
+  closing = "",
+  sermon = {},
+} = {}) {
+  const lines = [
+    "아래는 내가 성경 한 본문을 주해하고 설교 뼈대를 세운 결과다.",
+    "설교를 대신 쓸 생각은 없다. 뼈대의 형식만 다음 5가지 축으로 검증해줘. 내 뼈대에 동의해 줄 필요 없다.",
+    "",
+    ...SERMON_CRITIQUE_AXES,
+    "",
+    "금지",
+    ...SERMON_CRITIQUE_PROHIBITIONS,
+    "",
+    "출력 (축마다): 축 / 문제가 된 문장 그대로 / 왜 문제인가 / 고칠 방향 한 줄",
+  ];
+
+  const reference = verseReference(passage, start, end);
+  const names = (Array.isArray(versions) ? versions : []).map(versionName).filter(Boolean);
+  lines.push("", "[집중 본문]", names.length ? `${reference} · ${names.join(" / ")}` : reference);
+  for (const version of Array.isArray(versions) ? versions : []) {
+    const name = versionName(version);
+    const verses = (Array.isArray(version?.verses) ? version.verses : [])
+      .filter((item) => text(item?.text))
+      .map((item) => `${item.verse} ${text(item.text)}`);
+    if (!verses.length) continue;
+    if (name) lines.push("", name);
+    lines.push(...verses);
+  }
+
+  lines.push("", "[화면 3·4에서 적은 것]");
+  const carried = [
+    ["저자가 첫 독자에게 바란 것", application?.demand],
+    ["오늘 우리에게는 어떤 말씀인가", application?.todayForMe],
+    ["왜 지금도 그대로 유효할까", application?.timelessBasis],
+    ["오늘 익숙한 개념에 빗댄 것과 본문의 차이", application?.analogyDifference],
+    ...CONCLUSION_LAYERS.map((layer) => [layer.heading, conclusion?.[layer.key]]),
+    ["이 결론에 도달하기까지 근거", conclusion?.basis],
+    ["오늘 하나님께 말하고 싶은 것", closing],
+  ];
+  const carriedLines = carried.filter(([, value]) => text(value)).map(([label, value]) => line(label, value));
+  lines.push(...(carriedLines.length ? carriedLines : ["(아직 비어 있음)"]));
+
+  const meditation = record(sermon?.meditation);
+  lines.push("", "[본문 질문과 묵상]");
+  for (const item of SERMON_MEDITATION) lines.push(line(`${item.number}) ${item.question}`, meditation[item.key]));
+  lines.push(line(SERMON_MEMO_LABEL, meditation[SERMON_MEMO_KEY]));
+
+  lines.push("", "[한 문장·한 가지·변화]");
+  for (const key of ["claim", "focus", "function"]) lines.push(line(SERMON_HEADINGS[key], sermon?.[key]));
+
+  const chosen = sermonForm(sermon?.form);
+  lines.push("", "[고른 형태와 걸음]");
+  if (!chosen) {
+    lines.push("(형태를 아직 고르지 않음)");
+    // 형태를 풀어 두었어도 적어 둔 걸음은 빠뜨리지 않는다.
+    for (const form of SERMON_FORMS) {
+      if (!hasWrittenStages(sermon, form.id)) continue;
+      lines.push("", `형태: ${form.name} — ${form.source}`);
+      stagesForForm(sermon, form.id).forEach((stage, index) => {
+        lines.push("", ...stageBlock(form, stage, index));
+      });
+    }
+  } else {
+    lines.push(line("고른 설교 형태", `${chosen.name} — ${chosen.source}`), line("형태가 하는 일", chosen.description));
+    stagesForForm(sermon, chosen.id).forEach((stage, index) => {
+      lines.push("", ...stageBlock(chosen, stage, index));
+    });
+    const others = SERMON_FORMS.filter((form) => form.id !== chosen.id && hasWrittenStages(sermon, form.id));
+    if (others.length) lines.push("", `다른 형태에 적어 둔 것도 있다: ${others.map((form) => form.name).join(", ")}`);
+  }
+
+  // 3단계 맨 아래 칸 — 저장만 되고 넘기지 않는 칸을 두지 않는다(C4-F).
+  lines.push("", `[${SERMON_ANCHOR_HEADING}]`);
+  lines.push(line(SERMON_ANCHOR_EXPORT_LABEL, sermon?.[SERMON_ANCHOR_KEY]));
+
+  lines.push("", "[서론과 결론]");
+  for (const key of ["beginning", "ending"]) lines.push(line(SERMON_HEADINGS[key], sermon?.[key]));
+
+  return lines.join("\n");
+}
+
+function formListLines() {
+  const lines = [];
+  SERMON_FORMS.forEach((form, index) => {
+    lines.push(`${index + 1}) ${form.name} — ${form.source}`);
+    lines.push(`   - 언제 고르면 좋은가: ${form.when}`);
+    lines.push(`   - 형태 설명: ${form.description}`);
+    if (form.fixed) {
+      const stages = form.stages.map((stage, stageIndex) => `${stageIndex + 1}. ${stage.title} — ${stage.role}`);
+      lines.push(`   - 걸음: ${stages.join(" / ")}`);
+    } else {
+      lines.push("   - 걸음: 걸음 수를 직접 정합니다. 걸음마다 이 걸음에서 할 일, 이 걸음에 쓸 것, 다음 걸음으로 넘기는 말을 적습니다.");
+    }
+  });
+  return lines;
+}
+
+// 화면 4의 외부 비판 검토 질문과 같은 방식 — 1·2단계에 적은 것을 적힌 그대로 넘기고,
+// 설교문 없이 고른 형태를 돕는 뼈대 흐름만 비교해 달라고 묻는다.
+function buildSermonFormPrompt({ passage = {}, start = null, end = null, versions = [], sermon = {} } = {}) {
+  const lines = [
+    "아래는 내가 성경 한 본문을 묵상하고, 설교의 한 문장·한 가지·변화를 잡은 결과다.",
+    "아직 설교 형태를 고르지 못했다. 이 1·2단계 내용에 어떤 설교 형태가 가장 잘 맞는지, 그리고 5가지 형태를 각각 고르면 뼈대가 어떻게 흐르는지 비교해 줘.",
+    "",
+    "해 줄 일",
+    "1) 이 묵상과 중심 생각에 가장 잘 맞는 설교 형태 하나를 고르고, 왜 그것이 이 본문과 이 변화에 맞는지 적어 줘.",
+    "2) 5가지 형태를 각각 고르면 뼈대가 어떻게 흐르는지, 걸음 순서대로 이 본문에 대면 각 걸음에서 무엇을 다루게 되는지 한 줄씩 비교해 줘.",
+    "3) 덜 맞는 형태는 왜 덜 맞는지 한 줄로 적어 줘.",
+    "4) 추천하는 형태를 순서대로 적어 줘.",
+    "",
+    "금지",
+    "- 설교문을 대신 쓰지 마라.",
+    "- 각 걸음에 넣을 설교 문장이나 예화를 지어 주지 마라. 선택을 돕는 뼈대 흐름만 비교해라.",
+    "- 내가 적지 않은 본문 해석을 새로 단정하지 마라.",
+    "- 확인 가능한 출처만 말하라.",
+    "",
+    "출력",
+    "1) 가장 잘 맞는 형태 / 이유",
+    "2) 형태별 뼈대 흐름: 형태 이름 / 걸음마다 이 본문에서 다룰 내용 한 줄",
+    "3) 덜 맞는 형태와 이유",
+    "4) 추천 순서",
+  ];
+
+  const reference = verseReference(passage, start, end);
+  const names = (Array.isArray(versions) ? versions : []).map(versionName).filter(Boolean);
+  lines.push("", "[집중 본문]", names.length ? `${reference} · ${names.join(" / ")}` : reference);
+  for (const version of Array.isArray(versions) ? versions : []) {
+    const name = versionName(version);
+    const verses = (Array.isArray(version?.verses) ? version.verses : [])
+      .filter((item) => text(item?.text))
+      .map((item) => `${item.verse} ${text(item.text)}`);
+    if (!verses.length) continue;
+    if (name) lines.push("", name);
+    lines.push(...verses);
+  }
+
+  const meditation = record(sermon?.meditation);
+  lines.push("", "[1단계 · 본문 질문과 묵상]");
+  for (const item of SERMON_MEDITATION) lines.push(line(`${item.number}) ${item.question}`, meditation[item.key]));
+  lines.push(line(SERMON_MEMO_LABEL, meditation[SERMON_MEMO_KEY]));
+
+  lines.push("", "[2단계 · 한 문장·한 가지·변화]");
+  for (const key of ["claim", "focus", "function"]) lines.push(line(SERMON_HEADINGS[key], sermon?.[key]));
+
+  lines.push("", "[5가지 설교 형태]");
+  lines.push(...formListLines());
+
+  return lines.join("\n");
+}
+
 // §8 Application — 구간 단위가 아니라 본문 전체 하나. 전부 타이핑만 받는다(§6.2).
 // 화면에 있는 칸.
 const APPLICATION_FIELDS = [
@@ -2211,7 +3328,8 @@ function borderWidth(element) {
 
 function fitAutoGrowTextarea(textarea) {
   if (!isTextarea(textarea) || !textarea.style) return null;
-  textarea.style.height = "auto";
+  // 높이를 auto로 두면 그리드·플렉스 안에서 늘어난 높이가 재어진다. 0으로 눌러 내용 높이만 읽는다.
+  textarea.style.height = "0px";
   const height = autoGrowHeight(textarea.scrollHeight, borderWidth(textarea));
   // 숨은 화면 안에서는 잴 수 없다. CSS 기본값(최소 높이)으로 되돌려 두고 화면이 열릴 때 다시 잰다.
   textarea.style.height = height === null ? "" : `${height}px`;
@@ -2251,6 +3369,85 @@ function enableAutoGrow(textarea) {
   return textarea;
 }
 
+// 화면 5 좌우 2단의 경계선(splitter) 폭 계산.
+// 나누는 비율은 사용자 데이터가 아니라 화면 설정이므로 스키마 3 저장 데이터와 분리해
+// localStorage의 별도 키에 둔다.
+
+const SERMON_SPLIT_KEY = "bonmundari.s5SplitPct";
+const SERMON_SPLIT_DEFAULT = 55;
+const SERMON_SPLIT_MIN = 35;
+const SERMON_SPLIT_MAX = 70;
+const SERMON_SPLIT_KEY_STEP = 2;
+const SERMON_SPLIT_LEFT_MIN_PX = 340;
+const SERMON_SPLIT_RIGHT_MIN_PX = 320;
+const SERMON_SPLIT_HANDLE_PX = 22;
+
+// 비율만 안전 범위(35%~70%)로 자른다. 저장된 값이 없거나 깨졌으면 기본값 55%다.
+function clampSermonSplitPct(value) {
+  const number = typeof value === "number" ? value : Number.parseFloat(String(value ?? "").replace("%", "").trim());
+  if (!Number.isFinite(number)) return SERMON_SPLIT_DEFAULT;
+  return Math.min(SERMON_SPLIT_MAX, Math.max(SERMON_SPLIT_MIN, number));
+}
+
+function parseSermonSplitPct(raw) {
+  if (raw === null || raw === undefined || raw === "") return SERMON_SPLIT_DEFAULT;
+  const number = Number.parseFloat(String(raw).replace("%", "").trim());
+  if (!Number.isFinite(number)) return SERMON_SPLIT_DEFAULT;
+  return clampSermonSplitPct(number);
+}
+
+// 화면에 실제로 그릴 왼쪽 비율을 돌려준다.
+// 비율 범위(35%~70%)에 더해, 실제 폭을 잴 수 있으면 왼쪽 340px·오른쪽 320px 아래로
+// 찌그러지지 않게 한 번 더 자른다. 두 최소 너비를 함께 지킬 수 없을 만큼 좁으면
+// 비율 범위만 적용한다.
+function clampSermonSplitPctForWidth(pct, layoutWidth = 0, handleWidth = SERMON_SPLIT_HANDLE_PX) {
+  let next = clampSermonSplitPct(pct);
+  const width = Number(layoutWidth);
+  const handle = Number(handleWidth);
+  const usableHandle = Number.isFinite(handle) && handle > 0 ? handle : SERMON_SPLIT_HANDLE_PX;
+  if (Number.isFinite(width) && width > 0) {
+    const minPct = (SERMON_SPLIT_LEFT_MIN_PX / width) * 100;
+    const maxPct = ((width - usableHandle - SERMON_SPLIT_RIGHT_MIN_PX) / width) * 100;
+    if (maxPct >= minPct) {
+      next = Math.min(Math.max(next, minPct), maxPct);
+    }
+  }
+  return Math.round(next * 10) / 10;
+}
+
+// 화면 5 성경책 글씨 크기 조절.
+// 글씨 크기는 사용자 데이터가 아니라 화면 설정이므로 스키마 3 저장 데이터와 분리해
+// localStorage의 별도 키에 둔다. 값은 px이고, 화면에서는 --sermon-bible-size로 반영한다.
+
+const SERMON_BIBLE_FONT_KEY = "bonmundari.s5BibleFontSize";
+const SERMON_BIBLE_FONT_MIN = 14;
+const SERMON_BIBLE_FONT_MAX = 24;
+const SERMON_BIBLE_FONT_STEP = 1.5;
+const SERMON_BIBLE_FONT_DEFAULT = 17.6;
+
+// 범위(14~24px) 안으로 자르고 소수 첫째 자리까지 둔다. 숫자가 아니면 기본값 17.6px.
+function clampSermonBibleFontSize(value) {
+  const number = typeof value === "number" ? value : Number.parseFloat(String(value ?? "").replace(/px$/iu, "").trim());
+  if (!Number.isFinite(number)) return SERMON_BIBLE_FONT_DEFAULT;
+  return Math.round(Math.min(SERMON_BIBLE_FONT_MAX, Math.max(SERMON_BIBLE_FONT_MIN, number)) * 10) / 10;
+}
+
+function parseSermonBibleFontSize(raw) {
+  if (raw === null || raw === undefined || String(raw).trim() === "") return SERMON_BIBLE_FONT_DEFAULT;
+  return clampSermonBibleFontSize(raw);
+}
+
+// direction이 양수면 크게, 음수면 작게. 한 번에 1.5px 옮기고 양끝에서 멈춘다.
+function stepSermonBibleFontSize(current, direction) {
+  const base = clampSermonBibleFontSize(current);
+  const amount = Number(direction);
+  if (!Number.isFinite(amount) || amount === 0) return base;
+  return clampSermonBibleFontSize(base + Math.sign(amount) * SERMON_BIBLE_FONT_STEP);
+}
+
+
+
+
 
 
 
@@ -2281,6 +3478,7 @@ const elements = {
   rangeMessage: byId("range-message"), contexts: byId("contexts"), reason: byId("range-reason"), build: byId("build"),
   buildMessage: byId("build-message"), screen1: byId("screen-1"), screen2: byId("screen-2"), sticky: byId("sticky-columns"),
   stickyShell: byId("sticky-shell"), stickyToggle: byId("sticky-toggle"), stickyTrigger: byId("translation-observation-trigger"),
+  myReading: byId("my-reading"),
   segments: byId("segments"), verseCuriosities: byId("verse-curiosities"),
   bookSelect: byId("book-select"), chapterSelect: byId("chapter-select"), passageMessage: byId("passage-message"),
   questionList: byId("question-list"), questionEmpty: byId("question-empty"),
@@ -2306,6 +3504,35 @@ const elements = {
   showConclusionParagraph: byId("show-conclusion-paragraph"), conclusionParagraphArea: byId("conclusion-paragraph"),
   conclusionParagraphStatus: byId("conclusion-paragraph-status"), copyCritiquePrompt: byId("copy-critique-prompt"),
   critiqueEmpty: byId("critique-empty"), critiqueStatus: byId("critique-status"),
+  screen5: byId("screen-5"), openSermon: byId("open-sermon"), sermonMessage: byId("sermon-open-message"),
+  sermonClaim: byId("sermon-claim"), sermonFocus: byId("sermon-focus"), sermonFunction: byId("sermon-function"),
+  sermonBeginning: byId("sermon-beginning"), sermonEnding: byId("sermon-ending"),
+  sermonQuestions: byId("sermon-questions"), sermonMemo: byId("sermon-memo"),
+  sermonForm: byId("sermon-form"), sermonFormGuide: byId("sermon-form-guide"), sermonStages: byId("sermon-stages"),
+  sermonFormSummary: byId("sermon-form-summary"), sermonFormPicker: byId("sermon-form-picker"),
+  sermonFormToggle: byId("sermon-form-toggle"),
+  sermonMoveCountNote: byId("sermon-move-count-note"),
+  sermonGoal: byId("sermon-goal"), sermonAnchor: byId("sermon-anchor"),
+  copySermonFormPrompt: byId("copy-sermon-form-prompt"), sermonFormPromptStatus: byId("sermon-form-prompt-status"),
+  sermonFormPromptEmpty: byId("sermon-form-prompt-empty"),
+  addSermonMove: byId("sermon-add-move"),
+  sermonSticky: byId("sermon-sticky-columns"), sermonStickyShell: byId("sermon-sticky-shell"),
+  sermonStickyTexts: byId("sermon-sticky-texts"),
+  sermonStickyToggle: byId("sermon-sticky-toggle"), sermonTabs: byId("sermon-translation-tabs"),
+  sermonFontDecrease: byId("sermon-font-decrease"), sermonFontIncrease: byId("sermon-font-increase"),
+  sermonReferenceTabs: byId("sermon-reference-tabs"), sermonFocusBadge: byId("sermon-focus-badge"),
+  sermonPriorSummary: byId("sermon-prior-summary"),
+  sermonWork: byId("sermon-work"), sermonStepBar: byId("sermon-stepbar"),
+  sermonLayout: byId("sermon-layout"), sermonSplitter: byId("sermon-splitter"),
+  sermonPrevStep: byId("sermon-prev-step"), sermonNextStep: byId("sermon-next-step"),
+  sermonQuestionCounter: byId("sermon-question-counter"), sermonQuestionIndicator: byId("sermon-question-indicator"),
+  sermonQuestionPrev: byId("sermon-question-prev"), sermonQuestionNext: byId("sermon-question-next"),
+  sermonMemoPanel: byId("sermon-memo-panel"),
+  copySermonPrompt: byId("copy-sermon-prompt"), sermonCritiqueEmpty: byId("sermon-critique-empty"),
+  sermonCritiqueStatus: byId("sermon-critique-status"),
+  conclusionCritiqueRevised: byId("conclusion-critique-revised"),
+  copyCritiqueRevisionRequest: byId("copy-critique-revision-request"),
+  critiqueRevisionStatus: byId("critique-revision-status"),
 };
 
 const state = {
@@ -2326,16 +3553,116 @@ const state = {
   application: createApplication(),
   conclusion: createConclusion(),
   closing: "",
+  sermon: createSermon(),
   comparison: null,
 };
 
 let stickyReferenceState = createStickyReferenceState();
+let sermonStickyState = createStickyReferenceState();
+// 화면 5의 번역본 탭. 화면 상태이지 사용자 데이터가 아니므로 저장하지 않는다(명세 §: 화면 상태는 데이터 모델에 넣지 않는다).
+// 기본은 첫 번째 번역본 하나를 전체 폭으로 보는 것이다.
+const SERMON_TRANSLATIONS_BOTH = "both";
+let sermonTranslationMode = "a";
+// 화면 5 좌우 경계선으로 맞춘 왼쪽 폭. 화면 설정이므로 스키마 3 저장 데이터가 아니라
+// localStorage의 별도 키에 둔다.
+function loadSermonSplitPct() {
+  try {
+    const storage = globalThis.localStorage;
+    if (!storage || typeof storage.getItem !== "function") return SERMON_SPLIT_DEFAULT;
+    return parseSermonSplitPct(storage.getItem(SERMON_SPLIT_KEY));
+  } catch {
+    return SERMON_SPLIT_DEFAULT;
+  }
+}
+
+function storeSermonSplitPct(pct) {
+  try {
+    const storage = globalThis.localStorage;
+    if (storage && typeof storage.setItem === "function") storage.setItem(SERMON_SPLIT_KEY, String(pct));
+  } catch {
+    // 저장소를 막아 둔 브라우저에서도 끌어서 조절하는 동안은 그대로 동작한다.
+  }
+}
+
+let sermonSplitPreferred = loadSermonSplitPct();
+let sermonSplitEffective = sermonSplitPreferred;
+let sermonSplitDrag = null;
+
+// 화면 5 성경책 글씨 크기. 화면 설정이므로 스키마 3 저장 데이터가 아니라
+// localStorage의 별도 키에 둔다. 값은 px이고 --sermon-bible-size로 본문·머리말에 반영한다.
+function loadSermonBibleFontSize() {
+  try {
+    const storage = globalThis.localStorage;
+    if (!storage || typeof storage.getItem !== "function") return SERMON_BIBLE_FONT_DEFAULT;
+    return parseSermonBibleFontSize(storage.getItem(SERMON_BIBLE_FONT_KEY));
+  } catch {
+    return SERMON_BIBLE_FONT_DEFAULT;
+  }
+}
+
+function storeSermonBibleFontSize(size) {
+  try {
+    const storage = globalThis.localStorage;
+    if (storage && typeof storage.setItem === "function") storage.setItem(SERMON_BIBLE_FONT_KEY, String(size));
+  } catch {
+    // 저장소를 막아 둔 브라우저에서도 이번 화면에서는 그대로 동작한다.
+  }
+}
+
+let sermonBibleFontSize = loadSermonBibleFontSize();
+
+function renderSermonBibleFontSize() {
+  const shell = elements.sermonStickyShell;
+  if (shell?.style) {
+    const value = `${sermonBibleFontSize}px`;
+    if (typeof shell.style.setProperty === "function") shell.style.setProperty("--sermon-bible-size", value);
+    else shell.style["--sermon-bible-size"] = value;
+  }
+  const atMin = sermonBibleFontSize <= SERMON_BIBLE_FONT_MIN;
+  const atMax = sermonBibleFontSize >= SERMON_BIBLE_FONT_MAX;
+  for (const [button, disabled, label] of [
+    [elements.sermonFontDecrease, atMin, "성경 글씨 작게"],
+    [elements.sermonFontIncrease, atMax, "성경 글씨 크게"],
+  ]) {
+    if (!button) continue;
+    button.disabled = disabled;
+    button.setAttribute("aria-disabled", String(disabled));
+    button.title = `${label} (${sermonBibleFontSize}px)`;
+  }
+}
+
+function handleSermonBibleFontStep(direction) {
+  const next = stepSermonBibleFontSize(sermonBibleFontSize, direction);
+  if (next === sermonBibleFontSize) return;
+  sermonBibleFontSize = next;
+  storeSermonBibleFontSize(sermonBibleFontSize);
+  renderSermonBibleFontSize();
+}
+
+// 화면 5의 오른쪽 작업 영역과 1단계 질문은 한 번에 하나만 펼친다. 어느 단계·질문을 보고 있었는지도
+// 화면 상태이지 사용자 데이터가 아니므로 저장하지 않는다.
+const SERMON_STEPS = [
+  { number: 1, label: "본문 묵상", title: "1단계 · 본문 질문과 묵상" },
+  { number: 2, label: "중심 생각", title: "2단계 · 중심 생각과 초점·기능" },
+  { number: 3, label: "설교 뼈대", title: "3단계 · 설교 형태 고르기와 걸음별 뼈대" },
+  { number: 4, label: "서론·결론", title: "4단계 · 서론·결론·마무리" },
+];
+const SERMON_REFERENCE_PASSAGE = "passage";
+const SERMON_REFERENCE_SUMMARY = "summary";
+let sermonStep = 1;
+// 3단계 설교 형태 카드의 펼침 상태. 화면 상태이므로 저장하지 않는다(C4-N).
+let sermonFormExpanded = false;
+let sermonReferenceMode = SERMON_REFERENCE_PASSAGE;
+let sermonQuestionIndex = 0;
 const verseRows = new Map();
 
 function renderStickyReferenceVisibility() {
   const collapsed = isStickyReferenceCollapsed(stickyReferenceState);
+  // 화면 1·2가 모두 닫혀 있으면 카드도 거둔다. 화면 0·3·4에서는 뜨지 않는다.
+  const noScope = elements.screen1.classList.contains("hidden") && elements.screen2.classList.contains("hidden");
+  elements.stickyShell.classList.toggle("hidden", isStickyReferenceHidden(stickyReferenceState) || noScope);
   elements.stickyShell.classList.toggle("is-collapsed", collapsed);
-  elements.stickyToggle.textContent = collapsed ? "▼" : "▲";
+  elements.stickyToggle.textContent = collapsed ? "살펴볼 대목 펼치기 ▼" : "▲";
   elements.stickyToggle.setAttribute("aria-expanded", String(!collapsed));
   elements.stickyToggle.setAttribute("aria-label", collapsed ? "고정 본문 펼치기" : "고정 본문 접기");
   elements.stickyToggle.title = collapsed ? "고정 본문 펼치기" : "고정 본문 접기";
@@ -2346,18 +3673,458 @@ function handleStickyReferenceToggle() {
   renderStickyReferenceVisibility();
 }
 
-function handleStickyReferenceTrigger(entries) {
-  const entry = entries[0];
-  if (!entry) return;
-  const passedTrigger = entry.isIntersecting || entry.boundingClientRect.top < 0;
-  stickyReferenceState = updateStickyReferenceTrigger(stickyReferenceState, passedTrigger);
+// 뷰포트 위쪽 45% 안에 들어온 자리를 '지나간' 자리로 본다(예전 IntersectionObserver rootMargin -55%와 같다).
+const STICKY_PASSED_RATIO = 0.45;
+
+function stickyPassedViewportTop(element) {
+  if (!element || typeof element.getBoundingClientRect !== "function") return null;
+  const view = document.defaultView;
+  const height = Number(view?.innerHeight);
+  if (!Number.isFinite(height) || height <= 0) return null;
+  return element.getBoundingClientRect().top < height * STICKY_PASSED_RATIO;
+}
+
+// 스크롤·창 크기 변화·화면 전환 때마다 지금 자리로 카드의 접힘·거둠을 다시 정한다.
+// collapseTrigger는 화면 2를 여는 순간, 화면 1의 위치와 무관하게 접힌 채로 시작하게 한다.
+function refreshStickyReferencePlacement({ collapseTrigger = false } = {}) {
+  const screen1Visible = !elements.screen1.classList.contains("hidden");
+  const screen2Visible = !elements.screen2.classList.contains("hidden");
+  if (screen1Visible && !collapseTrigger) {
+    const triggerPassed = stickyPassedViewportTop(elements.stickyTrigger);
+    if (triggerPassed !== null) stickyReferenceState = updateStickyReferenceTrigger(stickyReferenceState, triggerPassed);
+  } else if (collapseTrigger || screen2Visible) {
+    // 화면 2에서는 접힌 채로 시작하고, 화면 1을 건너뛰고 화면 2만 열려도 이미 지난 것으로 본다.
+    stickyReferenceState = updateStickyReferenceTrigger(stickyReferenceState, true);
+  }
+  // 화면 2의 "그래서 내가 읽은 것"에 이르면 카드를 거둔다.
+  if (screen2Visible) {
+    const readingPassed = stickyPassedViewportTop(elements.myReading);
+    if (readingPassed !== null) stickyReferenceState = updateStickyReferenceReading(stickyReferenceState, readingPassed);
+  } else {
+    stickyReferenceState = updateStickyReferenceReading(stickyReferenceState, false);
+  }
   renderStickyReferenceVisibility();
 }
 
-function setupStickyReferenceObserver() {
-  if (typeof globalThis.IntersectionObserver !== "function") return;
-  const observer = new globalThis.IntersectionObserver(handleStickyReferenceTrigger, { rootMargin: "0px 0px -55% 0px" });
-  observer.observe(elements.stickyTrigger);
+function setupStickyReferencePlacement() {
+  const view = document.defaultView;
+  if (view && typeof view.addEventListener === "function") {
+    view.addEventListener("scroll", refreshStickyReferencePlacement, { passive: true });
+    view.addEventListener("resize", refreshStickyReferencePlacement);
+  }
+  refreshStickyReferencePlacement();
+}
+
+// 화면 5도 적는 동안 본문이 남아 있어야 한다(C4-K). 다만 고정하지 않고 종이처럼 위에 펼쳐 둔다.
+// 접는 것은 사용자가 손으로 정한다. 지나가는 스크롤이 접지 않는다.
+function renderSermonStickyVisibility() {
+  const collapsed = isStickyReferenceCollapsed(sermonStickyState);
+  elements.sermonStickyShell.classList.toggle("is-collapsed", collapsed);
+  elements.sermonStickyToggle.textContent = collapsed ? "본문 펼치기" : "본문 접기";
+  elements.sermonStickyToggle.setAttribute("aria-expanded", String(!collapsed));
+  elements.sermonStickyToggle.title = collapsed ? "본문 펼치기" : "본문 접기";
+}
+
+function handleSermonStickyToggle() {
+  sermonStickyState = toggleStickyReference(sermonStickyState);
+  renderSermonStickyVisibility();
+}
+
+// ── 화면 5의 좌우 2단 ──────────────────────────────────────────
+
+// 경계선을 끌어 왼쪽(성경책)·오른쪽(작업) 폭을 조절한다.
+// 계산은 split-layout.mjs에 두고, 여기서는 실제 화면 폭을 재어 CSS 변수와 저장소에 반영한다.
+function sermonSplitWidths() {
+  const layout = elements.sermonLayout;
+  const splitter = elements.sermonSplitter;
+  let layoutWidth = 0;
+  if (layout) {
+    const rect = typeof layout.getBoundingClientRect === "function" ? layout.getBoundingClientRect() : null;
+    layoutWidth = Number(rect?.width);
+    if (!Number.isFinite(layoutWidth) || layoutWidth <= 0) layoutWidth = Number(layout.clientWidth);
+  }
+  let handleWidth = 0;
+  if (splitter) {
+    const rect = typeof splitter.getBoundingClientRect === "function" ? splitter.getBoundingClientRect() : null;
+    handleWidth = Number(rect?.width);
+    if (!Number.isFinite(handleWidth) || handleWidth <= 0) {
+      const box = Number(splitter.offsetWidth || splitter.clientWidth);
+      handleWidth = Number.isFinite(box) && box > 0 ? box : SERMON_SPLIT_HANDLE_PX;
+    }
+  }
+  return {
+    layoutWidth: Number.isFinite(layoutWidth) && layoutWidth > 0 ? layoutWidth : 0,
+    handleWidth: Number.isFinite(handleWidth) && handleWidth > 0 ? handleWidth : SERMON_SPLIT_HANDLE_PX,
+  };
+}
+
+function renderSermonSplit() {
+  const { layoutWidth, handleWidth } = sermonSplitWidths();
+  sermonSplitEffective = clampSermonSplitPctForWidth(sermonSplitPreferred, layoutWidth, handleWidth);
+  const layout = elements.sermonLayout;
+  if (layout?.style) {
+    const value = `${sermonSplitEffective}%`;
+    if (typeof layout.style.setProperty === "function") layout.style.setProperty("--sermon-left-pct", value);
+    else layout.style["--sermon-left-pct"] = value;
+  }
+  const splitter = elements.sermonSplitter;
+  if (splitter) {
+    splitter.setAttribute("aria-valuenow", String(Math.round(sermonSplitEffective)));
+    splitter.setAttribute("aria-valuetext", `왼쪽 ${Math.round(sermonSplitEffective)}%`);
+  }
+  return sermonSplitEffective;
+}
+
+function setSermonSplitPct(pct, { save = false, fit = false } = {}) {
+  sermonSplitPreferred = clampSermonSplitPct(pct);
+  renderSermonSplit();
+  if (save) {
+    // 화면 폭 때문에 잘린 실제 비율을 저장해 둔다. 넓은 화면에서 다시 열었을 때 보이던 자리 그대로다.
+    sermonSplitPreferred = sermonSplitEffective;
+    storeSermonSplitPct(sermonSplitEffective);
+  }
+  if (fit) fitAutoGrowTextareas(document);
+  return sermonSplitEffective;
+}
+
+function sameSermonSplitPointer(event) {
+  if (!sermonSplitDrag) return false;
+  if (event?.pointerId === undefined || sermonSplitDrag.pointerId === undefined) return true;
+  return event.pointerId === sermonSplitDrag.pointerId;
+}
+
+function handleSermonSplitterPointerDown(event) {
+  if (event?.button !== undefined && event.button !== 0) return;
+  if (sermonSplitDrag) return;
+  event?.preventDefault?.();
+  const clientX = Number(event?.clientX);
+  sermonSplitDrag = {
+    pointerId: event?.pointerId,
+    startX: Number.isFinite(clientX) ? clientX : 0,
+    startPct: sermonSplitEffective,
+  };
+  elements.sermonSplitter.classList.add("is-dragging");
+  document.body.classList.add("is-sermon-resizing");
+  try {
+    elements.sermonSplitter.setPointerCapture?.(event?.pointerId);
+  } catch {
+    // 포인터 캡처를 지원하지 않아도 경계선 위 pointermove로 계속 조절된다.
+  }
+}
+
+function handleSermonSplitterPointerMove(event) {
+  if (!sameSermonSplitPointer(event)) return;
+  const { layoutWidth } = sermonSplitWidths();
+  if (!layoutWidth) return;
+  const clientX = Number(event?.clientX);
+  if (!Number.isFinite(clientX)) return;
+  event?.preventDefault?.();
+  const deltaPct = ((clientX - sermonSplitDrag.startX) / layoutWidth) * 100;
+  setSermonSplitPct(sermonSplitDrag.startPct + deltaPct, { fit: true });
+}
+
+function finishSermonSplitDrag(event) {
+  if (!sameSermonSplitPointer(event)) return;
+  const pointerId = sermonSplitDrag.pointerId;
+  sermonSplitDrag = null;
+  elements.sermonSplitter.classList.remove("is-dragging");
+  document.body.classList.remove("is-sermon-resizing");
+  try {
+    if (pointerId !== undefined) elements.sermonSplitter.releasePointerCapture?.(pointerId);
+  } catch {
+    // 이미 풀린 캡처는 무시한다.
+  }
+  sermonSplitPreferred = sermonSplitEffective;
+  storeSermonSplitPct(sermonSplitEffective);
+  fitAutoGrowTextareas(document);
+}
+
+function handleSermonSplitterDoubleClick(event) {
+  event?.preventDefault?.();
+  setSermonSplitPct(SERMON_SPLIT_DEFAULT, { save: true, fit: true });
+}
+
+function handleSermonSplitterKeyDown(event) {
+  let delta = 0;
+  if (event?.key === "ArrowLeft") delta = -SERMON_SPLIT_KEY_STEP;
+  else if (event?.key === "ArrowRight") delta = SERMON_SPLIT_KEY_STEP;
+  else if (event?.key === "Home") delta = SERMON_SPLIT_MIN - sermonSplitEffective;
+  else if (event?.key === "End") delta = SERMON_SPLIT_MAX - sermonSplitEffective;
+  else return;
+  event?.preventDefault?.();
+  setSermonSplitPct(sermonSplitEffective + delta, { save: true, fit: true });
+}
+
+function setupSermonSplitter() {
+  const splitter = elements.sermonSplitter;
+  if (!splitter) return;
+  splitter.addEventListener("pointerdown", handleSermonSplitterPointerDown);
+  splitter.addEventListener("pointermove", handleSermonSplitterPointerMove);
+  splitter.addEventListener("pointerup", finishSermonSplitDrag);
+  splitter.addEventListener("pointercancel", finishSermonSplitDrag);
+  splitter.addEventListener("lostpointercapture", finishSermonSplitDrag);
+  splitter.addEventListener("dblclick", handleSermonSplitterDoubleClick);
+  splitter.addEventListener("keydown", handleSermonSplitterKeyDown);
+  if (typeof globalThis.addEventListener === "function") {
+    // 창 폭이 바뀌면 최소 너비 계산을 다시 해 실제 비율만 맞춘다. 저장한 비율은 그대로 둔다.
+    globalThis.addEventListener("resize", () => {
+      if (!elements.screen5?.classList.contains("hidden")) renderSermonSplit();
+    });
+  }
+}
+
+// ── 화면 5의 좌우 2단 ──────────────────────────────────────────
+// 왼쪽은 참고(성경 본문 · 앞 단계 요약), 오른쪽은 작업(네 단계 중 하나 · 1단계는 질문 하나).
+// 어느 단계·질문을 보고 있는지는 화면 상태이므로 저장하지 않는다.
+
+// 1단계의 카드 차례: 질문 1~6 다음에 메모. 질문 여섯을 한 화면에 늘어놓지 않는다.
+function sermonQuestionSlots() {
+  return [
+    ...SERMON_MEDITATION.map((item) => ({
+      key: item.key,
+      short: String(item.number),
+      label: `질문 ${item.number}`,
+    })),
+    { key: SERMON_MEMO_KEY, short: "메모", label: "묵상 메모" },
+  ];
+}
+
+function renderSermonStepBar() {
+  elements.sermonStepBar.replaceChildren();
+  for (const step of SERMON_STEPS) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "sermon-step-tab";
+    button.dataset.sermonStep = String(step.number);
+    button.textContent = `${step.number}. ${step.label}`;
+    button.setAttribute("aria-label", step.title);
+    button.setAttribute("aria-current", step.number === sermonStep ? "step" : "false");
+    button.classList.toggle("is-on", step.number === sermonStep);
+    button.addEventListener("click", () => handleSermonStepSelect(step.number));
+    elements.sermonStepBar.appendChild(button);
+  }
+}
+
+// 한 번에 한 단계만 펼친다. 지워지지 않고 자리만 감춰진다 — 적은 것은 state에 그대로 있다.
+function applySermonStepVisibility() {
+  for (const step of SERMON_STEPS) {
+    byId(`sermon-panel-${step.number}`).classList.toggle("hidden", step.number !== sermonStep);
+  }
+  const atFirst = sermonStep === 1;
+  const atLast = sermonStep === SERMON_STEPS.length;
+  elements.sermonPrevStep.disabled = atFirst;
+  elements.sermonNextStep.disabled = atLast;
+  elements.sermonPrevStep.setAttribute("aria-disabled", String(atFirst));
+  elements.sermonNextStep.setAttribute("aria-disabled", String(atLast));
+}
+
+function renderSermonReferenceTabs() {
+  if (sermonStep < 2) sermonReferenceMode = SERMON_REFERENCE_PASSAGE;
+  elements.sermonReferenceTabs.replaceChildren();
+  const tabs = [{ key: SERMON_REFERENCE_PASSAGE, label: "성경 본문" }];
+  // 앞 단계가 있어야 앞 단계 요약도 있다.
+  if (sermonStep > 1) tabs.push({ key: SERMON_REFERENCE_SUMMARY, label: "앞 단계 요약" });
+  for (const tab of tabs) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "sermon-reference-tab";
+    button.dataset.sermonReference = tab.key;
+    button.textContent = tab.label;
+    button.setAttribute("role", "tab");
+    button.setAttribute("aria-selected", String(tab.key === sermonReferenceMode));
+    button.classList.toggle("is-on", tab.key === sermonReferenceMode);
+    button.addEventListener("click", () => handleSermonReferenceSelect(tab.key));
+    elements.sermonReferenceTabs.appendChild(button);
+  }
+}
+
+function handleSermonReferenceSelect(key) {
+  sermonReferenceMode = key === SERMON_REFERENCE_SUMMARY ? SERMON_REFERENCE_SUMMARY : SERMON_REFERENCE_PASSAGE;
+  renderSermonLeftColumn();
+  fitAutoGrowTextareas(document);
+}
+
+function hasSermonFocusSummary() {
+  return sermonStep >= 3 && ["claim", "focus", "function"].some((key) => String(state.sermon[key] ?? "").trim());
+}
+
+// 3단계로 가면 2단계의 한 문장·한 가지·변화를 왼쪽에 늘 달아 둈다.
+function renderSermonFocusBadge() {
+  elements.sermonFocusBadge.replaceChildren();
+  if (!hasSermonFocusSummary()) return;
+  for (const [key, label] of [["claim", "한 문장"], ["focus", "한 가지"], ["function", "변화"]]) {
+    const written = String(state.sermon[key] ?? "").trim();
+    if (!written) continue;
+    const line = document.createElement("p");
+    const tag = document.createElement("strong");
+    tag.textContent = label;
+    line.appendChild(tag);
+    line.appendChild(document.createTextNode(written));
+    elements.sermonFocusBadge.appendChild(line);
+  }
+}
+
+// 앞 단계에 내가 적은 것. 지금 단계보다 앞선 단계만 모은다.
+function sermonPriorGroups() {
+  const groups = [];
+  const meditation = state.sermon.meditation ?? {};
+  if (sermonStep > 1) {
+    const answers = SERMON_MEDITATION.map((item) => ({
+      label: `질문 ${item.number}`,
+      text: String(meditation[item.key] ?? "").trim(),
+    })).filter((item) => item.text);
+    const memo = String(meditation[SERMON_MEMO_KEY] ?? "").trim();
+    if (memo) answers.push({ label: "메모", text: memo });
+    if (answers.length) groups.push({ title: "1단계 · 본문 질문과 묵상", items: answers });
+  }
+  if (sermonStep > 2) {
+    const items = [["claim", "한 문장"], ["focus", "한 가지"], ["function", "변화"]]
+      .map(([key, label]) => ({ label, text: String(state.sermon[key] ?? "").trim() }))
+      .filter((item) => item.text);
+    if (items.length) groups.push({ title: "2단계 · 중심 생각과 초점·기능", items });
+  }
+  if (sermonStep > 3) {
+    const form = sermonForm(state.sermon.form);
+    const stages = stagesForForm(state.sermon, state.sermon.form);
+    const items = stages.map((stage, index) => {
+      const lines = [stage.task, stage.materialNote, stage.connector]
+        .map((value) => String(value ?? "").trim())
+        .filter(Boolean);
+      if (!lines.length) return null;
+      return { label: sermonStageName(form, index), text: lines.join(" · ") };
+    }).filter(Boolean);
+    if (form && items.length) groups.push({ title: `3단계 · ${form.name}`, items });
+  }
+  return groups;
+}
+
+function renderSermonPriorSummary() {
+  elements.sermonPriorSummary.replaceChildren();
+  const groups = sermonPriorGroups();
+  if (!groups.length) {
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.textContent = "앞 단계에 적은 것이 아직 없습니다.";
+    elements.sermonPriorSummary.appendChild(empty);
+    return;
+  }
+  for (const group of groups) {
+    const section = document.createElement("section");
+    const heading = document.createElement("h4");
+    heading.textContent = group.title;
+    const list = document.createElement("dl");
+    for (const item of group.items) {
+      const term = document.createElement("dt");
+      term.textContent = item.label;
+      const value = document.createElement("dd");
+      value.textContent = item.text;
+      list.append(term, value);
+    }
+    section.append(heading, list);
+    elements.sermonPriorSummary.appendChild(section);
+  }
+}
+
+function renderSermonLeftColumn() {
+  renderSermonReferenceTabs();
+  renderSermonFocusBadge();
+  const showSummary = sermonReferenceMode === SERMON_REFERENCE_SUMMARY && sermonStep > 1;
+  if (showSummary) renderSermonPriorSummary();
+  // 탭줄(성경 본문 / 앞 단계 요약)은 늘 남기고, 그 아래 내용만 바꿔 끼운다. 탭줄까지 감추면 돌아올 길이 없다.
+  elements.sermonStickyShell.classList.toggle("is-summary", showSummary);
+  elements.sermonStickyTexts.classList.toggle("hidden", showSummary);
+  elements.sermonPriorSummary.classList.toggle("hidden", !showSummary);
+  elements.sermonFocusBadge.classList.toggle("hidden", showSummary || !hasSermonFocusSummary());
+}
+
+function renderSermonQuestionIndicator() {
+  elements.sermonQuestionIndicator.replaceChildren();
+  sermonQuestionSlots().forEach((slot, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "sermon-question-dot";
+    dot.dataset.sermonQuestion = slot.key;
+    dot.classList.toggle("is-memo", slot.key === SERMON_MEMO_KEY);
+    dot.textContent = slot.short;
+    dot.title = slot.label;
+    dot.setAttribute("aria-label", slot.label);
+    dot.setAttribute("role", "tab");
+    dot.addEventListener("click", () => handleSermonQuestionSelect(index));
+    elements.sermonQuestionIndicator.appendChild(dot);
+  });
+  updateSermonQuestionDots();
+}
+
+function updateSermonQuestionDots() {
+  const slots = sermonQuestionSlots();
+  [...elements.sermonQuestionIndicator.children].forEach((dot, index) => {
+    const written = String(state.sermon.meditation?.[slots[index].key] ?? "").trim();
+    dot.classList.toggle("is-written", Boolean(written));
+    dot.classList.toggle("is-on", index === sermonQuestionIndex);
+    dot.setAttribute("aria-selected", String(index === sermonQuestionIndex));
+  });
+}
+
+function applySermonQuestionVisibility() {
+  const previous = [...elements.sermonQuestions.children];
+  previous.forEach((card, index) => card.classList.toggle("hidden", index !== sermonQuestionIndex));
+  const memoIndex = sermonQuestionSlots().length - 1;
+  elements.sermonMemoPanel.classList.toggle("hidden", sermonQuestionIndex !== memoIndex);
+  elements.sermonQuestionCounter.textContent = sermonQuestionIndex === memoIndex
+    ? "메모"
+    : `질문 ${sermonQuestionIndex + 1} / ${SERMON_MEDITATION.length}`;
+  elements.sermonQuestionPrev.disabled = sermonQuestionIndex === 0;
+  elements.sermonQuestionNext.disabled = sermonQuestionIndex === memoIndex;
+  elements.sermonQuestionPrev.setAttribute("aria-disabled", String(sermonQuestionIndex === 0));
+  elements.sermonQuestionNext.setAttribute("aria-disabled", String(sermonQuestionIndex === memoIndex));
+}
+
+function firstTextarea(node) {
+  for (const child of node?.children ?? []) {
+    if (String(child?.tagName ?? "").toUpperCase() === "TEXTAREA") return child;
+    const found = firstTextarea(child);
+    if (found) return found;
+  }
+  return null;
+}
+
+function currentSermonQuestionInput() {
+  const memoIndex = sermonQuestionSlots().length - 1;
+  if (sermonQuestionIndex === memoIndex) return elements.sermonMemo;
+  const card = [...elements.sermonQuestions.children][sermonQuestionIndex];
+  return card ? firstTextarea(card) : null;
+}
+
+function focusCurrentSermonQuestion() {
+  const input = currentSermonQuestionInput();
+  if (input && typeof input.focus === "function") input.focus();
+}
+
+function handleSermonQuestionSelect(index) {
+  const last = sermonQuestionSlots().length - 1;
+  const next = Math.min(Math.max(Number(index) || 0, 0), last);
+  sermonQuestionIndex = next;
+  updateSermonQuestionDots();
+  applySermonQuestionVisibility();
+  // 감춰져 있던 카드의 칸은 잴 수 없어 높이가 비어 있다. 보이는 지금 다시 잰다.
+  fitAutoGrowTextareas(document);
+  fitAfterLayout(currentSermonQuestionInput());
+  focusCurrentSermonQuestion();
+}
+
+function handleSermonStepSelect(step) {
+  const next = Math.min(Math.max(Number(step) || 1, 1), SERMON_STEPS.length);
+  sermonStep = next;
+  renderSermonStepState();
+  fitAutoGrowTextareas(document);
+  const work = elements.sermonWork;
+  if (work && typeof work.scrollIntoView === "function") work.scrollIntoView({ block: "start", behavior: "smooth" });
+}
+
+function renderSermonStepState() {
+  renderSermonStepBar();
+  applySermonStepVisibility();
+  renderSermonLeftColumn();
 }
 
 function currentNames() {
@@ -2469,7 +4236,9 @@ function saveState() {
     readings: state.readings.map((item) => ({ ...item })),
     application: { ...state.application },
     cards: state.cards.map((item) => ({ ...item })),
-    conclusion: { ...state.conclusion }, closing: state.closing, status: "작성 중", retraction: null,
+    conclusion: { ...state.conclusion }, closing: state.closing,
+    sermon: cloneSermon(state.sermon),
+    status: "작성 중", retraction: null,
     translationTexts,
     uiState: {
       rawTextA: elements.textA.value,
@@ -2628,6 +4397,7 @@ function parsePastedTextsUnsafe({ preserveSaved = false } = {}) {
   renderCandidates();
   renderContexts();
   elements.rangeArea.classList.remove("hidden");
+  fitAutoGrowTextareas(document);
   elements.rangeMessage.textContent = `공통 ${common.length}절을 찾았습니다. 오늘 살펴볼 대목을 고르세요.`;
   elements.parseMessage.className = "status";
   elements.parseMessage.textContent = allCandidates().length
@@ -2732,6 +4502,7 @@ function renderSegments() {
     textarea.setAttribute("aria-label", `구간 ${index + 1} 내용`);
     textarea.value = segment.text;
     textarea.addEventListener("input", () => { segment.text = textarea.value; renderQuestionList(); saveState(); });
+    enableAutoGrow(textarea);
     fields.append(range, textarea);
     row.append(heading, remove, fields);
     elements.segments.appendChild(row);
@@ -2780,6 +4551,8 @@ function updateVerseRow(verse) {
   parts.row.classList.toggle("is-collapsed", !expanded);
   parts.texts.classList.toggle("hidden", !expanded);
   parts.right.classList.toggle("hidden", !shows);
+  // 접혀 있거나 체크가 풀려 감춰 두었던 칸을 지금 보여 준다면, 그릴 때 잴 수 없었으니 다시 잰다.
+  if (shows) fitAutoGrowTextarea(parts.textarea);
   parts.disclosure.textContent = expanded ? "▾" : "▸";
   parts.disclosure.setAttribute("aria-expanded", String(expanded));
   parts.disclosure.setAttribute("aria-label", `${verse}절 본문 ${expanded ? "접기" : "펼치기"}`);
@@ -2888,6 +4661,7 @@ function buildVerseRow(curiosity, rankByVerse, nameA, nameB) {
   textarea.dataset.verse = String(curiosity.verse);
   textarea.value = curiosity.text;
   textarea.addEventListener("input", handleVerseCuriosityText);
+  enableAutoGrow(textarea);
   const noClue = document.createElement("label");
   noClue.className = "no-clue";
   const noClueBox = document.createElement("input");
@@ -2899,7 +4673,7 @@ function buildVerseRow(curiosity, rankByVerse, nameA, nameB) {
   noClue.append(noClueBox, document.createTextNode(" 뭔가 있어 보이는데 그게 뭔지 짐작조차 안 간다"));
   right.append(prompt, textarea, noClue);
   row.append(left, right);
-  return { row, texts, right, prompt, disclosure, checkbox, badge };
+  return { row, texts, right, prompt, disclosure, checkbox, badge, textarea };
 }
 
 // 정렬은 노드를 옮겨 붙이기만 한다. 새로 만들면 방금 누른 컨트롤이 사라져 초점이 날아간다.
@@ -2952,6 +4726,9 @@ function buildScreenOne() {
   renderVerseCuriosities();
   renderQuestionList();
   elements.screen1.classList.remove("hidden");
+  refreshStickyReferencePlacement();
+  // 숨은 채로 그린 칸은 잴 수 없었다. 화면을 연 지금 다시 잰다.
+  fitAutoGrowTextareas(document);
   elements.buildMessage.textContent = "문자 분석 영역을 열었습니다. 첫 구간의 내용을 적어 보세요.";
   // 초점을 옮기지 않는다. 화면이 아래로 튀면 사용자가 방금 정한 대목을 잃는다.
   saveState();
@@ -3038,6 +4815,7 @@ function renderQuestionCard(item, index) {
       syncResearchCards();
       saveState();
     });
+    enableAutoGrow(textarea);
     const splitNote = document.createElement("p");
     splitNote.className = "muted";
     splitNote.textContent = "붙여넣은 것을 이렇게 나눴습니다. 아니면 고치세요.";
@@ -3124,7 +4902,7 @@ function renderQuestionList() {
   syncResearchCards();
 }
 
-async function copyText(text, statusElement) {
+async function copyText(text, statusElement, successMessage = "복사했습니다.") {
   if (!text.trim()) {
     statusElement.textContent = "복사할 내용이 없습니다.";
     return;
@@ -3139,7 +4917,7 @@ async function copyText(text, statusElement) {
     document.execCommand("copy");
     helper.remove();
   }
-  statusElement.textContent = "복사했습니다.";
+  statusElement.textContent = successMessage;
 }
 
 // §6.2 — 두 번째 구역과 화면 3은 붙여넣기를 막는다. 막을 때는 왜 막는지 알린다.
@@ -3382,12 +5160,16 @@ function syncResearchCards() {
   renderCards();
 }
 
-// 화면 2·3의 긴 글 칸이 쓴 만큼 늘어나게 한다(사용자 요청). 화면 1의 칸은 격자가 정해져 있어 두지 않는다.
+// 화면 0~5의 모든 입력 칸이 쓴 만큼 늘어나게 한다(사용자 요청).
 // 화면이 열려야 잴 수 있으므로, 칸을 만들 때와 화면을 열 때 둘 다 높이를 다시 잰다.
 function setupAutoGrowFields() {
-  for (const textarea of [elements.frameAuthor, elements.frameFirstReader, elements.frameSharedSituation, elements.frameNewQuestions, elements.frameUnconfirmed]) enableAutoGrow(textarea);
+  for (const textarea of document.querySelectorAll(AUTO_GROW_SELECTOR)) enableAutoGrow(textarea);
   for (const input of applicationInputs()) enableAutoGrow(input);
   for (const [, input] of conclusionLayerInputs()) enableAutoGrow(input);
+  // §9.2 마무리 두 칸도 쓴 만큼 늘어난다. 저장·검증 규칙은 그대로다.
+  enableAutoGrow(elements.conclusionBasis);
+  enableAutoGrow(elements.closing);
+  for (const [, input] of sermonInputs()) enableAutoGrow(input);
   // 창 너비가 바뀌면 같은 글도 줄 수가 달라진다. 그대로 두면 글이 잘린다.
   const view = document.defaultView;
   if (view && typeof view.addEventListener === "function") {
@@ -3399,6 +5181,9 @@ function openResearch() {
   state.cards = reconcileCards(curiositiesForCards(), state.cards, { sessionId: DRAFT_ID });
   renderResearchCards();
   elements.screen2.classList.remove("hidden");
+  // 화면 2에서는 구절 카드를 접힌 채로 띄운다. 화면 1에서 펼쳐 두었어도 다시 접는다(사용자 요청).
+  stickyReferenceState = resetStickyReferenceManual(stickyReferenceState);
+  refreshStickyReferencePlacement({ collapseTrigger: true });
   // 숨은 채로 그린 칸은 잴 수 없었다. 화면을 연 지금 다시 잰다.
   fitAutoGrowTextareas(document);
   elements.researchMessage.textContent = "배경지식 구축 영역을 열었습니다. 자료가 답한 것부터 정리하세요.";
@@ -3509,6 +5294,7 @@ function renderConclusionFields() {
   for (const [key, input] of conclusionLayerInputs()) input.value = state.conclusion[key] ?? "";
   elements.conclusionBasis.value = state.conclusion.basis ?? "";
   elements.closing.value = state.closing ?? "";
+  elements.conclusionCritiqueRevised.value = state.conclusion.critiqueRevised ?? "";
   renderBackgroundWarning();
   renderCritiqueAvailability();
   fitAutoGrowTextareas(document);
@@ -3558,6 +5344,12 @@ function handleClosingInput() {
   saveState();
 }
 
+// 주해 오답노트. 기존 결론 세 층을 건드리지 않고 따로 저장한다.
+function handleCritiqueRevisionInput() {
+  state.conclusion.critiqueRevised = elements.conclusionCritiqueRevised.value;
+  saveState();
+}
+
 function openConclusion() {
   renderConclusionFields();
   elements.screen4.classList.remove("hidden");
@@ -3567,7 +5359,7 @@ function openConclusion() {
 }
 
 function hasScreenFourContent() {
-  return hasWrittenConclusion(state.conclusion) || hasWrittenClosing(state.closing);
+  return hasWrittenConclusion(state.conclusion) || hasWrittenClosing(state.closing) || hasWrittenCritiqueRevised(state.conclusion);
 }
 
 // §9.3 — 결론만 넘기지 않는다. 본문·골격·틀·카드·읽은 것·적용을 함께 넘긴다.
@@ -3591,6 +5383,827 @@ function copyCritiquePrompt() {
   copyText(prompt, elements.critiqueStatus);
 }
 
+// ── 화면 5 설교 설계 ────────────────────────────────────────────
+// 이 화면은 빈 칸에서 시작한다. 화면 3·4에서 적은 문장을 끌어오지 않는다 —
+// 설교문 구상은 사용자가 직접 한다.
+
+// 걸음 이름 — 고정된 형태는 그 형태의 이름, 움직임 설교는 차례대로 "걸음 n".
+function sermonStageName(form, index) {
+  return form.stages[index]?.title ?? `걸음 ${index + 1}`;
+}
+
+function renderSermonStickyTexts() {
+  const translations = sermonTranslationEntries();
+  const mode = currentSermonTranslationMode(translations);
+  renderSermonTranslationTabs(translations, mode);
+  elements.sermonSticky.replaceChildren();
+  // 한 번에 하나만 읽는 것이 기본이다. 나란히 볼 때만 두 칸으로 나뉜다.
+  const sideBySide = mode === SERMON_TRANSLATIONS_BOTH && translations.length > 1;
+  elements.sermonSticky.classList.toggle("is-both", sideBySide);
+  const shown = sideBySide ? translations : translations.filter((entry) => entry.key === mode);
+  for (const entry of shown) elements.sermonSticky.appendChild(sermonTranslationArticle(entry));
+  renderSermonStickyVisibility();
+}
+
+// 두 역본 중 살펴볼 대목에 절이 있는 것만 탭거리로 센다.
+function sermonTranslationEntries() {
+  if (!state.documents) return [];
+  const [nameA, nameB] = currentNames();
+  return [
+    { key: "a", name: nameA, verses: focusVerses(state.documents.a) },
+    { key: "b", name: nameB, verses: focusVerses(state.documents.b) },
+  ].filter((entry) => entry.verses.length);
+}
+
+function currentSermonTranslationMode(translations) {
+  if (sermonTranslationMode === SERMON_TRANSLATIONS_BOTH && translations.length > 1) return SERMON_TRANSLATIONS_BOTH;
+  if (translations.some((entry) => entry.key === sermonTranslationMode)) return sermonTranslationMode;
+  return translations[0]?.key ?? "a";
+}
+
+// 종이 성경책의 장·절 표시: 장을 알면 `2장 1–11절`, 모르면 `1–11절`. 한 절이면 `3절`.
+function sermonReferenceLabel(verses) {
+  const first = verses[0]?.verse;
+  const last = verses.at(-1)?.verse;
+  if (!Number.isInteger(first)) return "";
+  const range = Number.isInteger(last) && last > first ? `${first}–${last}` : `${first}`;
+  const chapter = isKnownChapter(state.passage.book, state.passage.chapter) ? Number(state.passage.chapter) : null;
+  return chapter ? `${chapter}장 ${range}절` : `${range}절`;
+}
+
+// 본문 맨 위 가운데: 책 이름(작게) 아래 장·절(조금 크게). 나란히 볼 때만 역본 이름을 그 위에 보인다.
+// 문서의 <header>를 쓰면 페이지 머리 규칙(너비·테두리)이 함께 걸리므로 div로 둔다.
+function sermonPassageTitle(entry) {
+  const header = document.createElement("div");
+  header.className = "sermon-passage-title";
+  const version = document.createElement("span");
+  version.className = "sermon-passage-version";
+  version.textContent = entry.name;
+  header.appendChild(version);
+  const bookName = state.passage.book?.trim();
+  if (bookName) {
+    const book = document.createElement("span");
+    book.className = "sermon-passage-book";
+    book.textContent = bookName;
+    header.appendChild(book);
+  }
+  const reference = document.createElement("span");
+  reference.className = "sermon-passage-ref";
+  reference.textContent = sermonReferenceLabel(entry.verses);
+  header.appendChild(reference);
+  return header;
+}
+
+function sermonTranslationArticle(entry) {
+  const article = document.createElement("article");
+  article.className = "sermon-passage-text";
+  article.dataset.sermonTranslation = entry.key;
+  article.appendChild(sermonPassageTitle(entry));
+  for (const item of entry.verses) {
+    // 절 번호는 왼쪽 고정 열에 작게, 본문은 둘째 열에 두어 둘째 줄도 본문 시작선에 맞춘다.
+    const paragraph = document.createElement("p");
+    paragraph.className = "sermon-verse";
+    paragraph.dataset.verse = String(item.verse);
+    const number = document.createElement("span");
+    number.className = "sermon-verse-num";
+    number.textContent = String(item.verse);
+    const text = document.createElement("span");
+    text.className = "sermon-verse-text";
+    text.textContent = item.text;
+    paragraph.append(number, text);
+    article.appendChild(paragraph);
+  }
+  return article;
+}
+
+// 번역본이 하나뿐이면 탭 없이 그 하나만 보여 준다.
+function renderSermonTranslationTabs(translations, mode) {
+  elements.sermonTabs.replaceChildren();
+  elements.sermonTabs.classList.toggle("hidden", translations.length < 2);
+  if (translations.length < 2) return;
+  for (const entry of translations) {
+    elements.sermonTabs.appendChild(sermonTranslationTab(entry.key, entry.name, entry.key === mode));
+  }
+  elements.sermonTabs.appendChild(sermonTranslationTab(SERMON_TRANSLATIONS_BOTH, "나란히", mode === SERMON_TRANSLATIONS_BOTH));
+}
+
+function sermonTranslationTab(key, label, selected) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "sermon-tab";
+  button.dataset.sermonTranslation = key;
+  button.textContent = label;
+  button.setAttribute("role", "tab");
+  button.setAttribute("aria-selected", String(selected));
+  button.classList.toggle("is-on", selected);
+  button.addEventListener("click", () => handleSermonTranslationSelect(key));
+  return button;
+}
+
+function handleSermonTranslationSelect(key) {
+  sermonTranslationMode = key;
+  renderSermonStickyTexts();
+}
+
+function sermonInputs() {
+  return [
+    ["claim", elements.sermonClaim],
+    ["focus", elements.sermonFocus],
+    ["function", elements.sermonFunction],
+    ["beginning", elements.sermonBeginning],
+    ["ending", elements.sermonEnding],
+  ];
+}
+
+function sermonFieldBox(labelText, hintText, inputId, ariaLabel) {
+  const field = document.createElement("div");
+  field.className = "field";
+  const label = document.createElement("label");
+  label.setAttribute("for", inputId);
+  label.textContent = labelText;
+  field.appendChild(label);
+  if (hintText) {
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = hintText;
+    field.appendChild(note);
+  }
+  const textarea = document.createElement("textarea");
+  textarea.id = inputId;
+  textarea.setAttribute("aria-label", ariaLabel);
+  field.appendChild(textarea);
+  return { field, textarea };
+}
+
+// 1단계 — 스토트의 여섯 질문. 질문마다 답을 적게 두어 질문을 읽고 지나가지 않게 한다.
+function renderSermonQuestions() {
+  elements.sermonQuestions.replaceChildren();
+  for (const item of SERMON_MEDITATION) {
+    const card = document.createElement("div");
+    card.className = "sermon-question";
+    const { field, textarea } = sermonFieldBox(
+      `질문 ${item.number} — ${item.question}`,
+      item.hint,
+      `sermon-q-${item.key}`,
+      `질문 ${item.number}`,
+    );
+    textarea.value = state.sermon.meditation[item.key] ?? "";
+    textarea.addEventListener("input", () => {
+      state.sermon = updateSermonMeditation(state.sermon, item.key, textarea.value);
+      updateSermonQuestionDots();
+      renderSermonPromptAvailability();
+      saveState();
+    });
+    enableAutoGrow(textarea);
+    card.appendChild(field);
+    elements.sermonQuestions.appendChild(card);
+  }
+  // 질문 여섯을 한 번에 그려 두고 지금 질문 하나만 보인다. 오가도 적은 칸이 사라지지 않는다.
+  applySermonQuestionVisibility();
+}
+
+// 3단계 맨 위 — 2단계에서 적은 목적지를 읽기만 한다. 걸음을 적는 동안 눈에 들어오게(설계 7-1).
+function renderSermonGoal() {
+  const goal = elements.sermonGoal;
+  if (!goal) return;
+  goal.replaceChildren();
+  const items = [
+    [SERMON_HEADINGS.focus, state.sermon.focus],
+    [SERMON_HEADINGS.function, state.sermon.function],
+  ]
+    .map(([label, value]) => ({ label, value: String(value ?? "").trim() }))
+    .filter((item) => item.value);
+  goal.classList.toggle("is-empty", !items.length);
+  if (!items.length) {
+    goal.appendChild(sermonNoteLine("2단계에서 한 문장과 변화를 적으면 여기에 뜹니다. 걸음을 적을 때마다 맨 위의 '설교가 말할 한 가지'와 '설교가 일으킬 변화'를 다시 보세요."));
+    return;
+  }
+  for (const item of items) {
+    const line = document.createElement("p");
+    const label = document.createElement("strong");
+    label.textContent = `${item.label} `;
+    const value = document.createElement("span");
+    value.textContent = item.value;
+    line.append(label, value);
+    goal.appendChild(line);
+  }
+}
+
+// 고르면 접는다 — 형태는 고르는 도구다. 고른 뒤 작업 화면은 걸음이 중심이어야 한다(설계 3-3).
+// 펼침·접힘은 화면 상태이지 저장 값이 아니다(C4-N).
+function formCardLabel(form) {
+  return `${form.name} — ${form.source}`;
+}
+
+function formStepCount(form) {
+  return form.fixed ? `걸음 ${form.stages.length}개` : "걸음 수는 내가 정함";
+}
+
+function renderSermonFormPicker() {
+  const container = elements.sermonForm;
+  if (!container) return;
+  container.replaceChildren();
+  for (const form of SERMON_FORMS) {
+    const chosen = state.sermon.form === form.id;
+    const card = document.createElement("label");
+    card.className = "sermon-form-card";
+    card.classList.toggle("is-on", chosen);
+    card.dataset.sermonForm = form.id;
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "sermon-form";
+    radio.value = form.id;
+    radio.checked = chosen;
+    radio.setAttribute("aria-label", `설교 형태 ${form.name}`);
+    radio.addEventListener("change", () => handleSermonFormChange(form.id));
+    const name = document.createElement("strong");
+    name.className = "sermon-form-name";
+    name.textContent = formCardLabel(form);
+    const tagline = document.createElement("span");
+    tagline.className = "sermon-form-tagline";
+    tagline.textContent = `이런 본문에: ${form.tagline}`;
+    const steps = document.createElement("span");
+    steps.className = "sermon-form-steps";
+    steps.textContent = form.fixed ? `걸음 ${form.stages.length}` : "걸음 수는 내가 정함";
+    card.append(radio, name, tagline, steps);
+    container.appendChild(card);
+  }
+}
+
+// 고른 뒤의 한 줄 요약. 다시 고르려면 '형태 바꾸기'를 누른다.
+function renderSermonFormSummary(form) {
+  const host = elements.sermonFormSummary;
+  if (!host) return false;
+  host.replaceChildren();
+  if (!form) return false;
+  const line = document.createElement("span");
+  line.className = "sermon-form-summary-line";
+  line.textContent = `${formCardLabel(form)} · ${formStepCount(form)}`;
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.id = "sermon-form-toggle";
+  toggle.className = "secondary sermon-form-toggle";
+  toggle.textContent = sermonFormExpanded ? "닫기" : "형태 바꾸기";
+  toggle.setAttribute("aria-expanded", String(sermonFormExpanded));
+  toggle.setAttribute("aria-controls", "sermon-form-picker");
+  toggle.addEventListener("click", handleSermonFormToggle);
+  host.append(line, toggle);
+  elements.sermonFormToggle = toggle;
+  return true;
+}
+
+// 고른 형태가 있으면 접힌 채로 시작한다. 고르지 않았으면 카드를 늘 펼쳐 둔다.
+function renderSermonFormState() {
+  const form = sermonForm(state.sermon.form);
+  if (!form) sermonFormExpanded = true;
+  const summaryShown = renderSermonFormSummary(form);
+  elements.sermonFormSummary?.classList.toggle("hidden", !summaryShown);
+  elements.sermonFormPicker?.classList.toggle("hidden", Boolean(form) && !sermonFormExpanded);
+  elements.sermonFormGuide?.classList.toggle("hidden", Boolean(form) && !sermonFormExpanded);
+}
+
+function handleSermonFormToggle() {
+  sermonFormExpanded = !sermonFormExpanded;
+  renderSermonFormState();
+  focusFormToggle();
+}
+
+function renderSermonFormGuide(form) {
+  elements.sermonFormGuide.replaceChildren();
+  if (!form) {
+    const note = document.createElement("p");
+    note.textContent = "형식을 고르면 그 형태가 무엇을 하는지, 어떤 걸음으로 도는지, 언제 맞는지가 나옵니다. 이 본문과 이 회중에 맞는 형태를 고르세요.";
+    elements.sermonFormGuide.appendChild(note);
+    return;
+  }
+  const summary = document.createElement("p");
+  summary.className = "sermon-form-summary";
+  summary.textContent = `${form.name} — ${form.source}${form.fixed ? ` · 걸음 ${form.stages.length}` : " · 걸음 수는 직접 정합니다"}`;
+  const description = document.createElement("p");
+  description.textContent = form.description;
+  const shape = document.createElement("p");
+  shape.className = "sermon-form-shape";
+  shape.textContent = `어떻게 도는가 — ${form.shape}`;
+  const when = document.createElement("p");
+  when.className = "sermon-form-when";
+  when.textContent = `언제 고르면 좋은가 — ${form.when}`;
+  const sourceNote = document.createElement("p");
+  sourceNote.className = "sermon-form-source";
+  sourceNote.textContent = `원서가 남긴 말 — ${form.sourceNote}`;
+  elements.sermonFormGuide.append(summary, description, shape, when, sourceNote);
+  if (!form.fixed) {
+    if (form.example) {
+      const example = document.createElement("p");
+      example.className = "sermon-stage-example";
+      example.textContent = `예: ${form.example}`;
+      elements.sermonFormGuide.appendChild(example);
+    }
+    if (form.exampleHeading && form.exampleTasks?.length) {
+      const heading = document.createElement("p");
+      heading.className = "sermon-form-shape";
+      heading.textContent = form.exampleHeading;
+      const list = document.createElement("ul");
+      list.className = "sermon-form-tasklist";
+      for (const task of form.exampleTasks) {
+        const item = document.createElement("li");
+        item.textContent = task;
+        list.appendChild(item);
+      }
+      elements.sermonFormGuide.append(heading, list);
+    }
+  }
+}
+
+// 칸 하나 — 라벨과 안내를 입력칸 위에 두고, 입력은 그대로 저장한다(C4-E).
+function sermonStageTextField({ id, label, hint, placeholder, ariaLabel, value, onInput, className = "" }) {
+  const field = document.createElement("div");
+  field.className = `field${className ? ` ${className}` : ""}`;
+  // 라벨이 없으면 칸 이름은 box의 라벨이 한다. 입력칸에는 aria-label만 붙인다.
+  if (label) {
+    const labelEl = document.createElement("label");
+    labelEl.setAttribute("for", id);
+    labelEl.textContent = label;
+    field.appendChild(labelEl);
+  }
+  if (hint) {
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = hint;
+    field.appendChild(note);
+  }
+  const textarea = document.createElement("textarea");
+  textarea.id = id;
+  textarea.setAttribute("aria-label", ariaLabel);
+  if (placeholder) textarea.placeholder = placeholder;
+  textarea.value = value ?? "";
+  textarea.addEventListener("input", () => onInput(textarea.value));
+  enableAutoGrow(textarea);
+  field.appendChild(textarea);
+  return field;
+}
+
+function sermonNoteLine(text, className = "muted") {
+  const note = document.createElement("p");
+  note.className = className;
+  note.textContent = text;
+  return note;
+}
+
+// 고르기 — 접기가 아니라 고르기다. 고르기 전에도 무엇이 나올지 라벨이 말한다(C3·C4-E).
+function sermonChipRow({ ariaLabel, options, current, datasetKey, onPick, textOf }) {
+  const row = document.createElement("div");
+  row.className = "sermon-chips";
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", ariaLabel);
+  for (const option of options) {
+    const chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "sermon-chip";
+    const pressed = current === option.id;
+    chip.classList.toggle("is-on", pressed);
+    chip.setAttribute("aria-pressed", String(pressed));
+    chip.dataset[datasetKey] = option.id;
+    chip.textContent = textOf ? textOf(option) : option.name;
+    chip.addEventListener("click", () => onPick(option.id));
+    row.appendChild(chip);
+  }
+  return row;
+}
+
+// 예화를 '쓴다면' 고르는 선택 줄. 고르면 그 종류의 힌트·주의·원서 예가 위에 뜨고,
+// 적는 곳은 ② '이 걸음에 쓸 것' 한 칸이다(설계 3-4·3-6).
+function sermonIllustrationPicker(form, stage, index, ariaName) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "sermon-example";
+  const chipsLabel = document.createElement("p");
+  chipsLabel.className = "sermon-field-label";
+  chipsLabel.textContent = SERMON_STAGE_HINTS.illustration;
+  wrapper.appendChild(chipsLabel);
+  wrapper.appendChild(sermonChipRow({
+    ariaLabel: `${ariaName} 예화 종류`,
+    options: SERMON_ILLUSTRATION_TYPES,
+    current: stage.illustrationType,
+    datasetKey: "sermonIllustration",
+    onPick: (id) => handleSermonStagePick(form.id, stage.id, { illustrationType: stage.illustrationType === id ? "" : id }, { datasetKey: "sermonIllustration", id }),
+    textOf: (option) => option.chip,
+  }));
+  const type = SERMON_ILLUSTRATION_TYPES.find((item) => item.id === stage.illustrationType) ?? null;
+  if (!type) return wrapper;
+
+  const label = document.createElement("p");
+  label.className = "sermon-field-label";
+  label.textContent = `${type.name} — ${type.label}`;
+  wrapper.appendChild(label);
+  wrapper.appendChild(sermonNoteLine(type.hint));
+  wrapper.appendChild(sermonNoteLine(type.caution, "sermon-caution"));
+  wrapper.appendChild(sermonNoteLine(`원서의 예 — ${type.example}`, "sermon-stage-example"));
+  wrapper.appendChild(sermonNoteLine(SERMON_ILLUSTRATION_REMINDER));
+  return wrapper;
+}
+
+// 넘기는 말의 칩 — 접속사 셋('이어 가기')과 생각의 움직임 둘('시선 바꾸기')을 나누어 놓는다.
+function sermonConnectorChips(form, stage, ariaName) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "sermon-connector-groups";
+  for (const group of SERMON_CONNECTOR_GROUPS) {
+    const row = document.createElement("div");
+    row.className = "sermon-connector-group";
+    const groupLabel = document.createElement("p");
+    groupLabel.className = "sermon-group-label";
+    groupLabel.textContent = group.name;
+    row.appendChild(groupLabel);
+    if (group.hint) row.appendChild(sermonNoteLine(group.hint));
+    row.appendChild(sermonChipRow({
+      ariaLabel: `${ariaName} ${group.name}`,
+      options: SERMON_CONNECTOR_TYPES.filter((type) => type.group === group.id),
+      current: stage.connectorType,
+      datasetKey: "sermonConnector",
+      onPick: (id) => handleSermonStagePick(form.id, stage.id, { connectorType: stage.connectorType === id ? "" : id }, { datasetKey: "sermonConnector", id }),
+    }));
+    wrapper.appendChild(row);
+  }
+  return wrapper;
+}
+
+// 걸음 카드 — ① 할 일 → ② 쓸 것 → ③ 넘기는 말, 세 칸(설계 3-4).
+// 롱의 '걸음'은 과제 하나를 적는 한 칸이다. 할 일과 할 말을 나누지 않는다(5장 Moves).
+function sermonStageCard(form, stage, index, total) {
+  const ariaName = sermonStageName(form, index);
+  const card = document.createElement("section");
+  card.className = "sermon-stage";
+  card.dataset.stageId = stage.id;
+  card.dataset.sermonForm = form.id;
+  const heading = document.createElement("h4");
+  heading.textContent = ariaName;
+  card.appendChild(heading);
+  // 걸음이 하나만 남으면 지우는 버튼을 두지 않는다. 빈 걸음 하나는 늘 있어야 한다.
+  if (form.id === "moves" && total > 1) {
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "sermon-stage-remove";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", `${ariaName} 지우기`);
+    remove.addEventListener("click", () => handleRemoveSermonMove(stage.id));
+    card.appendChild(remove);
+  }
+  if (form.id === "moves") {
+    const { field, textarea } = sermonFieldBox(
+      SERMON_STAGE_LABELS.title,
+      "",
+      `sermon-stage-moves-${index + 1}-title`,
+      `${ariaName} ${SERMON_STAGE_LABELS.title}`,
+    );
+    textarea.value = stage.title ?? "";
+    textarea.addEventListener("input", () => {
+      state.sermon = updateSermonStage(state.sermon, form.id, stage.id, { title: textarea.value });
+      saveState();
+    });
+    enableAutoGrow(textarea);
+    card.appendChild(field);
+  }
+
+  // ① 이 걸음에서 할 일 — 고정 형태는 그 걸음의 역할이 곧 안내다.
+  const taskBox = document.createElement("div");
+  taskBox.className = "sermon-box sermon-box-task";
+  const taskLabel = document.createElement("p");
+  taskLabel.className = "sermon-field-label";
+  taskLabel.textContent = `① ${SERMON_STAGE_LABELS.task}`;
+  taskBox.appendChild(taskLabel);
+  const stageDefinition = form.fixed ? form.stages[index] ?? {} : {};
+  if (form.fixed) {
+    if (stageDefinition.role) taskBox.appendChild(sermonNoteLine(stageDefinition.role));
+    if (stageDefinition.criterion) taskBox.appendChild(sermonNoteLine(`기준 — ${stageDefinition.criterion}`));
+    if (stageDefinition.example) taskBox.appendChild(sermonNoteLine(`예 — ${stageDefinition.example}`, "sermon-stage-example"));
+  } else {
+    taskBox.appendChild(sermonNoteLine(form.hint));
+  }
+
+  // ①-점검 이 걸음, 회중에게 필요한가요? — 고른 값에 따라 안내가 달라진다(롱 6장).
+  const distance = SERMON_DISTANCES.find((item) => item.id === stage.distance) ?? null;
+  const distanceBlock = document.createElement("div");
+  distanceBlock.className = "sermon-distance";
+  const distanceLabel = document.createElement("p");
+  distanceLabel.className = "sermon-field-label";
+  distanceLabel.textContent = SERMON_STAGE_LABELS.distance;
+  distanceBlock.appendChild(distanceLabel);
+  distanceBlock.appendChild(sermonNoteLine(SERMON_STAGE_HINTS.distance));
+  distanceBlock.appendChild(sermonChipRow({
+    ariaLabel: `${ariaName} ${SERMON_STAGE_LABELS.distance}`,
+    options: SERMON_DISTANCES,
+    current: stage.distance,
+    datasetKey: "sermonDistance",
+    onPick: (id) => handleSermonStagePick(form.id, stage.id, { distance: stage.distance === id ? "" : id }, { datasetKey: "sermonDistance", id }),
+  }));
+  const distanceText = distance ? sermonDistanceNote(distance.id, form.fixed) : SERMON_STAGE_HINTS.distanceEmpty;
+  distanceBlock.appendChild(sermonNoteLine(distanceText, distance?.id === "knows" ? "sermon-caution" : "muted"));
+  taskBox.appendChild(distanceBlock);
+
+  taskBox.appendChild(sermonStageTextField({
+    id: `sermon-stage-${form.id}-${index + 1}-task`,
+    label: "",
+    placeholder: form.fixed ? "" : form.placeholder,
+    ariaLabel: `${ariaName} ${SERMON_STAGE_LABELS.task}`,
+    value: stage.task ?? "",
+    onInput: (value) => handleSermonStageInput(form.id, stage.id, { task: value }),
+  }));
+  card.appendChild(taskBox);
+
+  // ② 이 걸음에 쓸 것 — 자유 입력 한 칸. 네 재료 칩 대신 예화만 '쓴다면'으로 묻는다.
+  const materialBox = document.createElement("div");
+  materialBox.className = "sermon-box sermon-box-material";
+  const materialLabel = document.createElement("p");
+  materialLabel.className = "sermon-field-label";
+  materialLabel.textContent = `② ${SERMON_STAGE_LABELS.material}`;
+  materialBox.appendChild(materialLabel);
+  materialBox.appendChild(sermonNoteLine(SERMON_STAGE_HINTS.material));
+  materialBox.appendChild(sermonIllustrationPicker(form, stage, index, ariaName));
+  materialBox.appendChild(sermonStageTextField({
+    id: `sermon-stage-${form.id}-${index + 1}-material`,
+    label: "",
+    ariaLabel: `${ariaName} ${SERMON_STAGE_LABELS.material}`,
+    value: stage.materialNote ?? "",
+    onInput: (value) => handleSermonStageInput(form.id, stage.id, { materialNote: value }),
+  }));
+  card.appendChild(materialBox);
+
+  // ③ 다음 걸음으로 넘기는 말 — 마지막 걸음에는 넘길 곳이 없어 칸을 감추고 이유를 적는다(C4-J).
+  const last = index === total - 1;
+  const connectorBox = document.createElement("div");
+  connectorBox.className = "sermon-box sermon-box-connector";
+  const connectorLabel = document.createElement("p");
+  connectorLabel.className = "sermon-field-label";
+  connectorLabel.textContent = `③ ${SERMON_STAGE_LABELS.connector}`;
+  connectorBox.appendChild(connectorLabel);
+  if (last) {
+    connectorBox.appendChild(sermonNoteLine(SERMON_STAGE_HINTS.connectorLast));
+    if (String(stage.connector ?? "").trim()) {
+      connectorBox.appendChild(sermonNoteLine(`${SERMON_STAGE_HINTS.connectorKept}${stage.connector}`));
+    }
+  } else {
+    connectorBox.appendChild(sermonNoteLine(SERMON_STAGE_HINTS.connector));
+    connectorBox.appendChild(sermonConnectorChips(form, stage, ariaName));
+    const connectorType = SERMON_CONNECTOR_TYPES.find((item) => item.id === stage.connectorType) ?? null;
+    if (connectorType) connectorBox.appendChild(sermonNoteLine(connectorType.example, "sermon-connector-example"));
+    connectorBox.appendChild(sermonStageTextField({
+      id: `sermon-stage-${form.id}-${index + 1}-connector`,
+      label: "넘기는 말",
+      ariaLabel: `${ariaName} ${SERMON_STAGE_LABELS.connector}`,
+      value: stage.connector ?? "",
+      onInput: (value) => handleSermonStageInput(form.id, stage.id, { connector: value }),
+    }));
+  }
+  card.appendChild(connectorBox);
+  return card;
+}
+
+function renderSermonStages() {
+  elements.sermonStages.replaceChildren();
+  const form = sermonForm(state.sermon.form);
+  elements.addSermonMove.classList.toggle("hidden", !form || form.fixed);
+  if (!form) {
+    const note = document.createElement("p");
+    note.className = "muted";
+    note.textContent = "아직 형태를 고르지 않았습니다. 위에서 형태를 고르면 걸음이 나옵니다.";
+    elements.sermonStages.appendChild(note);
+    renderSermonAnchor();
+    return;
+  }
+  const stages = stagesForForm(state.sermon, form.id);
+  stages.forEach((stage, index) => {
+    elements.sermonStages.appendChild(sermonStageCard(form, stage, index, stages.length));
+  });
+  renderSermonAnchor();
+}
+
+// 3단계 맨 아래 — 걸음 다섯을 한 번에 본문에 대 본다. 벌점이 아니라 확인이다(설계 7-5).
+function renderSermonAnchor() {
+  const host = elements.sermonAnchor;
+  if (!host) return;
+  host.replaceChildren();
+  const form = sermonForm(state.sermon.form);
+  if (!form) return;
+  const heading = document.createElement("h4");
+  heading.textContent = SERMON_ANCHOR_HEADING;
+  host.appendChild(heading);
+  const reference = verseReference(state.passage, state.start, state.end);
+  const summary = document.createElement("div");
+  summary.className = "sermon-anchor-summary";
+  const rows = [["이 뼈대가 선 본문", reference || "(본문 범위를 아직 정하지 않았습니다)"]];
+  for (const [labelText, valueText] of rows) {
+    const row = document.createElement("p");
+    const label = document.createElement("strong");
+    label.textContent = `${labelText} `;
+    const value = document.createElement("span");
+    value.textContent = valueText;
+    row.append(label, value);
+    summary.appendChild(row);
+  }
+  host.appendChild(summary);
+  host.appendChild(sermonNoteLine(SERMON_ANCHOR_HINT));
+  host.appendChild(sermonStageTextField({
+    id: "sermon-anchor-line",
+    label: SERMON_ANCHOR_LABEL,
+    ariaLabel: SERMON_ANCHOR_LABEL,
+    value: state.sermon[SERMON_ANCHOR_KEY] ?? "",
+    onInput: (value) => handleSermonAnchorInput(value),
+  }));
+}
+
+function renderSermonFields() {
+  for (const [key, input] of sermonInputs()) input.value = state.sermon[key] ?? "";
+  elements.sermonMemo.value = state.sermon.meditation[SERMON_MEMO_KEY] ?? "";
+  renderSermonQuestions();
+  renderSermonGoal();
+  renderSermonFormPicker();
+  renderSermonFormGuide(sermonForm(state.sermon.form));
+  renderSermonFormState();
+  renderSermonMoveCountNote();
+  renderSermonStages();
+  renderSermonQuestionIndicator();
+  renderSermonStepState();
+  renderSermonPromptAvailability();
+  fitAutoGrowTextareas(document);
+}
+
+// 움직임 설교에만 '걸음 수는 한 문장·한 가지·변화가 정한다' 두 문장을 남긴다(설계 3-5).
+function renderSermonMoveCountNote() {
+  const form = sermonForm(state.sermon.form);
+  elements.sermonMoveCountNote?.classList.toggle("hidden", Boolean(form?.fixed));
+}
+
+function handleSermonFormChange(formId = "") {
+  state.sermon = setSermonForm(state.sermon, formId);
+  // 고르면 접는다 — 고른 뒤의 작업 화면은 걸음이 중심이다(설계 3-3).
+  sermonFormExpanded = false;
+  renderSermonFormPicker();
+  renderSermonFormGuide(sermonForm(state.sermon.form));
+  renderSermonFormState();
+  renderSermonMoveCountNote();
+  renderSermonStages();
+  fitAutoGrowTextareas(document);
+  renderSermonPromptAvailability();
+  saveState();
+  // 접힌 뒤 초점은 '형태 바꾸기' 버튼에 둔다 — 감춘 라디오에 두면 초점이 사라진다.
+  focusFormToggle();
+}
+
+function focusFormToggle() {
+  const toggle = [...(elements.sermonFormSummary?.children ?? [])].find((child) => child?.id === "sermon-form-toggle");
+  if (toggle) elements.sermonFormToggle = toggle;
+  if (sermonFormExpanded) {
+    const first = [...(elements.sermonForm?.children ?? [])][0]?.children?.[0];
+    if (typeof first?.focus === "function") first.focus();
+    return;
+  }
+  if (typeof elements.sermonFormToggle?.focus === "function") elements.sermonFormToggle.focus();
+}
+
+// 글자를 칠 때는 카드를 다시 그리지 않는다 — 커서가 튀지 않게 상태만 저장한다.
+function handleSermonStageInput(formId, stageId, changes) {
+  state.sermon = updateSermonStage(state.sermon, formId, stageId, changes);
+  renderSermonPromptAvailability();
+  saveState();
+}
+
+// 고르기는 화면을 바꾼다 — 고른 칸이 열리고 닫히므로 카드를 다시 그린다.
+// 다시 그린 뒤에도 누른 칩으로 초점을 돌려 둔다 — 키보드로 고를 때 초점을 잃지 않게.
+function handleSermonStagePick(formId, stageId, changes, focus = null) {
+  state.sermon = updateSermonStage(state.sermon, formId, stageId, changes);
+  renderSermonStages();
+  fitAutoGrowTextareas(document);
+  if (focus) focusStageChip(stageId, focus.datasetKey, focus.id);
+  renderSermonPromptAvailability();
+  saveState();
+}
+
+function focusStageChip(stageId, datasetKey, id) {
+  const find = (node) => {
+    for (const child of node.children ?? []) {
+      if (child?.dataset?.[datasetKey] === id) return child;
+      const found = find(child);
+      if (found) return found;
+    }
+    return null;
+  };
+  const card = [...elements.sermonStages.children].find((item) => String(item?.dataset?.stageId) === String(stageId));
+  const chip = card ? find(card) : null;
+  if (typeof chip?.focus === "function") chip.focus();
+}
+
+function handleSermonAnchorInput(value) {
+  state.sermon = { ...state.sermon, [SERMON_ANCHOR_KEY]: String(value ?? "") };
+  renderSermonPromptAvailability();
+  saveState();
+}
+
+function handleAddSermonMove() {
+  if (state.sermon.form !== "moves") return;
+  state.sermon = addSermonMove(state.sermon);
+  renderSermonStages();
+  fitAutoGrowTextareas(document);
+  renderSermonPromptAvailability();
+  saveState();
+  elements.sermonStages.lastElementChild?.querySelector("textarea")?.focus();
+}
+
+function handleRemoveSermonMove(id) {
+  // 버튼이 만들어진 뒤에 그 걸음에 적었을 수 있다. 지금 상태에서 다시 찾아 내용을 본다(C4-H).
+  const stage = state.sermon.moves.find((item) => String(item.id) === String(id));
+  if (!stage) return;
+  if (hasWrittenStage(stage) && !globalThis.confirm("이 걸음에 적은 내용도 함께 지울까요?")) return;
+  state.sermon = removeSermonMove(state.sermon, id, true);
+  renderSermonStages();
+  renderSermonPromptAvailability();
+  saveState();
+}
+
+function handleSermonFieldInput(key, input) {
+  if (!key) return;
+  state.sermon[key] = input.value;
+  if (key === "focus" || key === "function") renderSermonGoal();
+  renderSermonPromptAvailability();
+  saveState();
+}
+
+function handleSermonMemoInput(input) {
+  state.sermon = updateSermonMeditation(state.sermon, SERMON_MEMO_KEY, input.value);
+  updateSermonQuestionDots();
+  renderSermonPromptAvailability();
+  saveState();
+}
+
+// §9.3과 같은 원칙 — 넘길 것이 없으면 버튼을 두지 않고, 지금 왜 없는지 화면에 적는다(C4-J).
+function renderSermonPromptAvailability() {
+  const ready = hasWrittenSermon(state.sermon);
+  elements.copySermonPrompt.classList.toggle("hidden", !ready);
+  elements.sermonCritiqueEmpty.classList.toggle("hidden", ready);
+  if (!ready) elements.sermonCritiqueStatus.textContent = "";
+  // 형태 추천 질문은 1·2단계에 적은 것이 있어야 넘길 재료가 생긴다.
+  const basisReady = hasWrittenSermonBasis(state.sermon);
+  elements.copySermonFormPrompt.classList.toggle("hidden", !basisReady);
+  elements.sermonFormPromptEmpty.classList.toggle("hidden", basisReady);
+  if (!basisReady) elements.sermonFormPromptStatus.textContent = "";
+}
+
+function hasScreenFiveContent() {
+  return hasWrittenSermon(state.sermon);
+}
+
+function openSermon() {
+  renderSermonFields();
+  renderSermonStickyTexts();
+  elements.screen5.classList.remove("hidden");
+  // 성경책을 넓게 펴려고 이 화면에서만 바깥 틀을 넓힌다.
+  document.body.classList.add("is-sermon");
+  renderSermonSplit();
+  fitAutoGrowTextareas(document);
+  elements.sermonMessage.textContent = "설교 설계 영역을 열었습니다. 1단계 본문 질문부터 시작하세요.";
+  // 화면이 실제로 펼쳐진 뒤에 한 번 더 잰다. 그 전에는 칸의 줄이 서지 않는다.
+  fitAfterLayout(currentSermonQuestionInput());
+  saveState();
+}
+
+// §9.3과 같은 방식 — 뼈대만 넘기지 않고 본문 두 역본과 화면 3·4에서 적은 것을 함께 넘긴다.
+function copySermonPrompt() {
+  const [nameA, nameB] = currentNames();
+  const prompt = buildSermonPrompt({
+    passage: state.passage,
+    start: state.start,
+    end: state.end,
+    versions: state.documents
+      ? [{ name: nameA, verses: state.documents.a.verses }, { name: nameB, verses: state.documents.b.verses }]
+      : [],
+    application: state.application,
+    conclusion: state.conclusion,
+    closing: state.closing,
+    sermon: state.sermon,
+  });
+  copyText(prompt, elements.sermonCritiqueStatus);
+}
+
+// 3단계 — 고르기 전에, 1·2단계에 적은 것으로 외부 AI에게 형태 추천을 받는 질문을 복사한다.
+function copySermonFormPrompt() {
+  const [nameA, nameB] = currentNames();
+  const prompt = buildSermonFormPrompt({
+    passage: state.passage,
+    start: state.start,
+    end: state.end,
+    versions: state.documents
+      ? [{ name: nameA, verses: state.documents.a.verses }, { name: nameB, verses: state.documents.b.verses }]
+      : [],
+    sermon: state.sermon,
+  });
+  copyText(prompt, elements.sermonFormPromptStatus);
+}
+// 외부 비평을 받은 같은 대화창에 이어 붙여넣는 오답노트 요청문을 복사한다.
+function copyCritiqueRevisionRequest() {
+  return copyText(
+    CRITIQUE_REVISION_REQUEST,
+    elements.critiqueRevisionStatus,
+    "복사했습니다. 비평을 받은 같은 대화창에 붙여넣으세요.",
+  );
+}
+
 function updateNames() {
   const [nameA, nameB] = currentNames();
   elements.labelA.textContent = `${nameA} 본문`;
@@ -3603,6 +6216,7 @@ function updateNames() {
       renderVerseCuriosities();
     }
     if (!elements.screen2.classList.contains("hidden")) renderResearchCards();
+    if (!elements.screen5.classList.contains("hidden")) renderSermonStickyTexts();
     saveState();
   }
 }
@@ -3645,8 +6259,11 @@ function restoreFromStore(store) {
   state.application = createApplication(session.application);
   state.conclusion = createConclusion(session.conclusion);
   state.closing = String(session.closing ?? "");
+  // 설교 뼈대가 없는 스키마 3 파일은 빈 걸음 하나로 연다. 스키마는 올리지 않는다(§10.1).
+  state.sermon = createSermon(session.sermon);
   renderFrameFields();
   renderConclusionFields();
+  renderSermonFields();
   updateNames();
   if (elements.textA.value.trim() && elements.textB.value.trim()) {
     parsePastedTexts({ preserveSaved: true });
@@ -3656,6 +6273,8 @@ function restoreFromStore(store) {
   if (hasScreenTwoContent()) openResearch();
   if (hasScreenThreeContent()) openApplication();
   if (hasScreenFourContent()) openConclusion();
+  if (hasScreenFiveContent()) openSermon();
+  fitAutoGrowTextareas(document);
 }
 
 // 새로 시작 — 적힌 것을 전부 비우고 화면 0으로 돌아간다.
@@ -3679,6 +6298,7 @@ function resetSessionState() {
   state.application = createApplication();
   state.conclusion = createConclusion();
   state.closing = "";
+  state.sermon = createSermon();
   state.comparison = null;
   state.store = createEmptyStore();
 }
@@ -3710,15 +6330,22 @@ function clearScreenAreas() {
   elements.readingSummary.replaceChildren();
   elements.conclusionParagraphArea.replaceChildren();
   elements.conclusionParagraphArea.classList.add("hidden");
+  elements.sermonStages.replaceChildren();
+  elements.sermonQuestions.replaceChildren();
+  elements.sermonSticky.replaceChildren();
+  elements.sermonTabs.replaceChildren();
+  elements.sermonTabs.classList.add("hidden");
+  elements.sermonSticky.classList.remove("is-both");
   renderQuestionList();
   renderReadings();
   renderCards();
 }
 
-function hideScreensOneToFour() {
-  for (const screen of [elements.screen1, elements.screen2, elements.screen3, elements.screen4]) {
+function hideScreensOneToFive() {
+  for (const screen of [elements.screen1, elements.screen2, elements.screen3, elements.screen4, elements.screen5]) {
     screen.classList.add("hidden");
   }
+  document.body.classList.remove("is-sermon");
 }
 
 function resetNavHighlight() {
@@ -3737,6 +6364,10 @@ function resetStatuses() {
   elements.conclusionMessage.textContent = "";
   elements.conclusionParagraphStatus.textContent = "";
   elements.critiqueStatus.textContent = "";
+  elements.sermonMessage.textContent = "";
+  elements.sermonCritiqueStatus.textContent = "";
+  elements.sermonFormPromptStatus.textContent = "";
+  elements.critiqueRevisionStatus.textContent = "";
   elements.readingTransfer.textContent = "";
   elements.applicationTransfer.textContent = "";
 }
@@ -3753,16 +6384,26 @@ function handleResetSession() {
   renderFrameFields();
   renderApplication();
   renderConclusionFields();
+  renderSermonFields();
   for (const radio of document.querySelectorAll('[name="has-code"]')) radio.checked = false;
   elements.usedAnalogy.checked = false;
   elements.analogyField.classList.add("hidden");
   elements.cardGradesNotice.classList.add("hidden");
   elements.cardGradesNotice.textContent = "";
-  hideScreensOneToFour();
+  hideScreensOneToFive();
   resetNavHighlight();
   resetStatuses();
   stickyReferenceState = createStickyReferenceState();
   renderStickyReferenceVisibility();
+  sermonStickyState = createStickyReferenceState();
+  renderSermonStickyVisibility();
+  sermonTranslationMode = "a";
+  sermonStep = 1;
+  sermonReferenceMode = SERMON_REFERENCE_PASSAGE;
+  sermonQuestionIndex = 0;
+  renderSermonStepState();
+  applySermonQuestionVisibility();
+  fitAutoGrowTextareas(document);
   // 브라우저 저장소에서도 지운다. 빈 저장을 써 두어 다음에 열 때 옛 초안이 되살아나지 않게 한다.
   try {
     state.store = saveToLocalStorage(state.store);
@@ -3793,6 +6434,7 @@ function downloadMarkdown() {
     curiosities: curiositiesForCards(),
     conclusion: state.conclusion,
     closing: state.closing,
+    sermon: state.sermon,
   });
   const url = URL.createObjectURL(new Blob([markdown], { type: "text/markdown;charset=utf-8" }));
   const anchor = document.createElement("a");
@@ -3831,6 +6473,21 @@ elements.conclusionBasis.addEventListener("input", () => { state.conclusion.basi
 elements.closing.addEventListener("input", handleClosingInput);
 elements.showConclusionParagraph.addEventListener("click", renderConclusionParagraph);
 elements.copyCritiquePrompt.addEventListener("click", copyCritiquePrompt);
+elements.openSermon.addEventListener("click", openSermon);
+for (const [key, input] of sermonInputs()) input.addEventListener("input", () => handleSermonFieldInput(key, input));
+elements.sermonMemo.addEventListener("input", () => handleSermonMemoInput(elements.sermonMemo));
+elements.addSermonMove.addEventListener("click", handleAddSermonMove);
+elements.copySermonFormPrompt.addEventListener("click", copySermonFormPrompt);
+elements.copySermonPrompt.addEventListener("click", copySermonPrompt);
+elements.sermonStickyToggle.addEventListener("click", handleSermonStickyToggle);
+elements.sermonFontDecrease.addEventListener("click", () => handleSermonBibleFontStep(-1));
+elements.sermonFontIncrease.addEventListener("click", () => handleSermonBibleFontStep(1));
+elements.sermonPrevStep.addEventListener("click", () => handleSermonStepSelect(sermonStep - 1));
+elements.sermonNextStep.addEventListener("click", () => handleSermonStepSelect(sermonStep + 1));
+elements.sermonQuestionPrev.addEventListener("click", () => handleSermonQuestionSelect(sermonQuestionIndex - 1));
+elements.sermonQuestionNext.addEventListener("click", () => handleSermonQuestionSelect(sermonQuestionIndex + 1));
+elements.copyCritiqueRevisionRequest.addEventListener("click", copyCritiqueRevisionRequest);
+elements.conclusionCritiqueRevised.addEventListener("input", handleCritiqueRevisionInput);
 document.querySelectorAll('[name="has-code"]').forEach((radio) => radio.addEventListener("change", handleHasCodeChange));
 for (const input of applicationInputs()) {
   input.addEventListener("input", () => { state.application[input.dataset.application] = input.value; saveState(); });
@@ -3854,8 +6511,10 @@ elements.importFile.addEventListener("change", async () => {
 });
 
 globalThis.__bonmundariReady = true;
-setupStickyReferenceObserver();
+setupStickyReferencePlacement();
 setupAutoGrowFields();
+setupSermonSplitter();
+renderSermonBibleFontSize();
 renderPassagePicker();
 renderFrameFields();
 try {

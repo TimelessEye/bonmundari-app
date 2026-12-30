@@ -319,7 +319,9 @@
     .segment-insert:hover,.segment-insert:focus-visible{background:#ff8a62}
     .segment-insert-row{height:auto;margin:14px 0}
     .next-screen{margin-top:26px;font-weight:600}
-    .sticky-shell .sticky-texts{border:0;border-bottom:5px solid var(--deep);border-radius:0 0 12px 12px;box-shadow:0 0 0 1px #12303926,0 16px 26px -6px #12303973}
+    .sticky-shell .sticky-texts{padding-bottom:0;border:0;border-bottom:1px solid #d3c9b4;border-radius:0 0 12px 12px;box-shadow:0 10px 22px -4px #12303938}
+    /* 판 맨 아래는 늘 비워 둔다. 스크롤하는 글이 선에 붙어 잘려 보이지 않는다. */
+    .sticky-shell .sticky-texts::after{content:"";position:sticky;bottom:0;display:block;height:30px;background:linear-gradient(#fffdf700,var(--card) 50%);pointer-events:none}
     .sticky-toggle{border:0}
     /* 화면 0 */
     .range-heading{border-top:3px dotted #cbc1aa}
@@ -1026,7 +1028,7 @@ function compareTranslations(aInput, bInput, options = {}) {
 
 const CURRENT_SCHEMA_VERSION = 3;
 // 배포할 때마다 날짜와 그날의 순번으로 올린다. 화면 맨 아래와 저장 파일의 appVersion이 이 값을 함께 쓴다.
-const CURRENT_APP_VERSION = "2026.12.31-8";
+const CURRENT_APP_VERSION = "2026.12.31-9";
 const DEFAULT_STORAGE_KEY = "bonmundari";
 const DEFAULT_EXPORT_FILENAME = "bonmundari.json";
 

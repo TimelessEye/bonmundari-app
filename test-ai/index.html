@@ -271,7 +271,7 @@
       <p class="muted">살펴볼 대목의 앞뒤까지 넉넉히 붙여넣으세요.</p>
       <div class="grid"><div class="field"><label for="version-name-a">왼쪽 역본 이름</label><input id="version-name-a" value="개역개정"><label id="text-a-label" for="text-a">개역개정 본문</label><textarea data-auto-grow id="text-a"></textarea></div><div class="field"><label for="version-name-b">오른쪽 역본 이름</label><input id="version-name-b" value="새번역"><label id="text-b-label" for="text-b">새번역 본문</label><textarea data-auto-grow id="text-b"></textarea></div></div>
       <button id="parse" type="button">두 번역 맞춰 보기</button>
-      <section id="reparse-choice" class="notice reparse-choice hidden" aria-labelledby="reparse-heading"><p id="reparse-heading"><strong>이미 적은 글이 있습니다. 어떻게 할까요?</strong></p><p>비우면 구간, 궁금증, 자료 카드, AI 1차 초안, 내가 읽은 것, 이 대목을 고른 이유가 지워지고 되돌릴 수 없습니다. 화면 3~5에 적은 글은 어느 쪽을 골라도 남습니다.</p><div class="toolbar"><button id="reparse-keep" type="button">적은 글은 두고 본문만 바꾸기</button><button id="reparse-clear" class="secondary" type="button">비우고 새로 시작하기</button><button id="reparse-cancel" class="secondary" type="button">취소</button></div></section><p id="parse-message" class="status" aria-live="polite"></p>
+      <section id="reparse-choice" class="notice reparse-choice hidden" aria-labelledby="reparse-heading"><p id="reparse-heading"><strong>이미 적은 글이 있습니다. 어떻게 할까요?</strong></p><p>비우면 구간, 궁금증, 자료 카드, AI 1차 초안, 더 확인할 물음, 내가 읽은 것, 이 대목을 고른 이유가 지워지고 되돌릴 수 없습니다. 화면 3~5에 적은 글은 어느 쪽을 골라도 남습니다.</p><div class="toolbar"><button id="reparse-keep" type="button">적은 글은 두고 본문만 바꾸기</button><button id="reparse-clear" class="secondary" type="button">비우고 새로 시작하기</button><button id="reparse-cancel" class="secondary" type="button">취소</button></div></section><p id="parse-message" class="status" aria-live="polite"></p>
       <section id="candidate-area" class="hidden" tabindex="-1"><div class="toolbar"><h3 id="candidate-heading">본문 외 후보</h3><button id="exclude-all-candidates" class="secondary" type="button">보이는 후보 전부 제외</button></div><p class="muted">본문인지 아닌지는 앱이 정하지 않습니다. 제외할 줄을 표시하세요.</p><div id="candidates"></div></section>
       <section id="range-area" class="hidden" tabindex="-1">
         <div class="range-heading"><h3>살펴볼 대목</h3><div class="range-controls"><label class="compact-field" for="focus-start">시작 절<select id="focus-start"><option value="">고르세요</option></select></label><label class="compact-field" for="focus-end">끝 절<select id="focus-end"><option value="">고르세요</option></select></label><button id="build" type="button">이 대목으로 정하기</button></div></div>
@@ -327,7 +327,7 @@
         </div>
         <div class="draft-step">
           <div class="critique-step-head"><span class="step-badge" aria-hidden="true">3</span><h4>궁금한 것만 자료에 묻기</h4></div>
-          <p class="critique-step-desc">초안 끝의 ‘확인할 질문’이나 읽다가 생긴 물음을 적으세요. NotebookLM에 물어보고, 답을 읽은 뒤 2번 칸을 직접 고치세요. 받은 답을 붙여넣는 칸은 따로 없습니다.</p>
+          <p class="critique-step-desc">초안을 나눠 넣으면 AI가 뽑은 질문이 아래 칸에 들어옵니다. 덜 것은 덜고 더 궁금한 것을 덧붙이세요. NotebookLM에 물어보고, 답을 읽은 뒤 2번 칸을 직접 고치세요. 받은 답을 붙여넣는 칸은 따로 없습니다.</p>
           <div class="field"><label for="frame-new-questions">더 확인할 물음 <span class="optional">비워도 넘어갑니다</span></label><textarea data-auto-grow id="frame-new-questions"></textarea></div>
           <div class="toolbar"><button id="copy-follow-up-prompt" type="button" class="secondary">이 물음 복사</button><span id="follow-up-prompt-status" class="status" aria-live="polite"></span></div>
         </div>
@@ -859,7 +859,7 @@ function compareTranslations(aInput, bInput, options = {}) {
 
 const CURRENT_SCHEMA_VERSION = 3;
 // 배포할 때마다 날짜와 그날의 순번으로 올린다. 화면 맨 아래와 저장 파일의 appVersion이 이 값을 함께 쓴다.
-const CURRENT_APP_VERSION = "2026.12.31-2";
+const CURRENT_APP_VERSION = "2026.12.31-3";
 const DEFAULT_STORAGE_KEY = "bonmundari";
 const DEFAULT_EXPORT_FILENAME = "bonmundari.json";
 
@@ -2248,14 +2248,14 @@ function buildFollowUpPrompt(frame, passage = {}, range = {}) {
 
 const DRAFT_REQUEST_OPENING = "아래 성경 본문을 읽고 1차 초안을 써 줘.";
 
-// 요청문에 쓰는 제목과 받은 답을 넣을 칸. field가 같은 둘은 한 칸에 이어 넣는다.
+// 요청문에 쓰는 제목과 받은 답을 넣을 칸.
 const DRAFT_SECTIONS = [
   { heading: "저자", field: "author", label: "성경을 쓴 저자" },
   { heading: "첫 독자", field: "firstReader", label: "첫 독자" },
   { heading: "상황", field: "sharedSituation", label: "둘의 상황" },
   { heading: "확인 안 된 부분", field: "unconfirmed", label: "확인되지 않은 부분" },
   { heading: "1차 정리", field: "aiDraft", label: "AI 1차 초안" },
-  { heading: "확인할 질문", field: "aiDraft", label: "AI 1차 초안", keepHeading: true },
+  { heading: "확인할 질문", field: "newQuestions", label: "더 확인할 물음" },
 ];
 
 function buildFirstDraftPrompt(passage = {}, range = {}, versions = []) {
@@ -2289,7 +2289,8 @@ function buildFirstDraftPrompt(passage = {}, range = {}, versions = []) {
     "저자가 이 본문으로 첫 독자에게 무엇을 말하는 것 같은지 5~8문장. 오늘의 적용이나 설교 문구는 쓰지 마.",
     "",
     "[확인할 질문]",
-    "내가 자료에서 더 찾아볼 질문 1~2개. 책·장·절을 넣어 그대로 물을 수 있는 문장으로.",
+    "내가 자료에서 더 찾아볼 질문 3~4개. 이 본문의 원어 표현, 고대 근동이나 역사 배경, 주석가나 전통마다 해석이 갈리는 지점에서 뽑아 줘.",
+    "책·장·절을 넣어 NotebookLM에 그대로 물을 수 있는 문장으로, 한 줄에 하나씩. 답은 쓰지 마.",
     "",
     "[저자], [첫 독자], [상황], [1차 정리]에서는 아래 셋을 구분해 문장 앞에 적어 줘.",
     "- 본문에 적힌 것: 절 번호를 같이 적기",
@@ -2343,20 +2344,19 @@ function fillEmptyFrame(frame, text) {
   const { problem, sections, preface } = splitFirstDraft(text);
   if (problem) return { frame, problem, filled: [], skipped: [], leftover: String(text ?? "") };
   const next = { ...frame };
-  const filled = new Set();
-  const skipped = new Set();
+  const filled = [];
+  const skipped = [];
   const leftover = preface ? [preface] : [];
-  for (const field of new Set(sections.map((item) => item.field))) {
-    const items = sections.filter((item) => item.field === field);
+  for (const { heading, field, label, text: value } of sections) {
     if (String(frame?.[field] ?? "").trim()) {
-      skipped.add(items[0].label);
-      for (const item of items) leftover.push(`[${item.heading}]\n${item.text}`);
+      skipped.push(label);
+      leftover.push(`[${heading}]\n${value}`);
       continue;
     }
-    next[field] = items.map((item) => (item.keepHeading ? `${item.heading}\n${item.text}` : item.text)).join("\n\n");
-    filled.add(items[0].label);
+    next[field] = value;
+    filled.push(label);
   }
-  return { frame: next, problem: "", filled: [...filled], skipped: [...skipped], leftover: leftover.join("\n\n") };
+  return { frame: next, problem: "", filled, skipped, leftover: leftover.join("\n\n") };
 }
 
 function fillResultMessage({ problem, filled, skipped, leftover }) {
@@ -4808,7 +4808,7 @@ function hasWritingClearedByParse() {
     || state.curiosities.some((item) => hasWrittenContent(item) || String(item.aiQuestions ?? "").trim() || item.aiQuestionList?.length)
     || state.cards.some(cardHasContent)
     || state.readings.some(hasWrittenReading)
-    || Boolean(state.frame.aiDraft.trim())
+    || Boolean(state.frame.aiDraft.trim() || state.frame.newQuestions.trim())
     || Boolean(elements.reason.value.trim());
 }
 
@@ -4912,8 +4912,9 @@ function parsePastedTextsUnsafe({ preserveSaved = false, keepWriting = false } =
     state.cards = [];
     state.readings = [];
     state.expandedVerses = [];
-    // 저자와 첫 독자는 책에 딸린 것이라 두고, 이 대목을 풀어 쓴 초안만 비운다.
+    // 저자와 첫 독자는 책에 딸린 것이라 두고, 이 대목에 딸린 초안과 물음만 비운다.
     state.frame.aiDraft = "";
+    state.frame.newQuestions = "";
     renderFrameFields();
     clearAiDraftPaste();
     elements.reason.value = "";
